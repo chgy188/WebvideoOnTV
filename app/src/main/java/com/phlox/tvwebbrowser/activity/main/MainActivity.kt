@@ -819,6 +819,8 @@ class MainActivity : AppCompatActivity(), BrowserShell.Host {
         }
 
         override fun onPageScrolled(scrollY: Int, dy: Int) = shell.onPageScrolled(scrollY, dy)
+
+        override fun openSettings() = shell.showSettings()
     }
 
     private fun openInNewTabAfterCurrent(url: String) {

@@ -63,6 +63,10 @@ class AppHomePagePortDelegate(val port: WebExtension.Port, val webEngine: GeckoW
                     port.postMessage(pageCall("applySearchEngine",
                         JSONObject().put("engine", cfg.guessSearchEngineName()).put("url", cfg.searchEngineURL.value)))
                 }
+                "openSettings" -> {
+                    val callback = webEngine.callback ?: return
+                    callback.getActivity().runOnUiThread { callback.onOpenSettingsRequested() }
+                }
                 "onEditBookmark" -> {
                     val index = msgJson.getInt("data")
                     val callback = webEngine.callback ?: return

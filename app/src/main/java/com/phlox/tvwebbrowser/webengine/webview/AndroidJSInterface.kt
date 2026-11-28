@@ -42,6 +42,11 @@ class AndroidJSInterface(private val webEngine: WebViewWebEngine) {
     }
 
     @JavascriptInterface
+    fun openSettings() {
+        onHomePage { callback -> callback.onOpenSettingsRequested() }
+    }
+
+    @JavascriptInterface
     fun onEditBookmark(index: Int) {
         onHomePage { callback -> callback.onEditHomePageBookmarkSelected(index) }
     }

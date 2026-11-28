@@ -90,6 +90,8 @@ class TabUiHost(
         /** The engine shows or hides its fullscreen view (the system bars are already handled) */
         fun onFullscreenChanged(fullscreen: Boolean)
         fun onPageScrolled(scrollY: Int, dy: Int)
+        /** Opens the settings of the app (the config button of the home page) */
+        fun openSettings()
     }
 
     private val config = AppContext.provideConfig()
@@ -201,6 +203,8 @@ class TabUiHost(
     }
 
     override fun onPageScrolled(scrollY: Int, dy: Int) = screen.onPageScrolled(scrollY, dy)
+
+    override fun onOpenSettingsRequested() = screen.openSettings()
 
     override fun onExitFullscreen() {
         if (!config.keepScreenOn) {

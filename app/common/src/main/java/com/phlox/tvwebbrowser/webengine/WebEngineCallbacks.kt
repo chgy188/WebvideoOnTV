@@ -80,6 +80,8 @@ interface EngineUiHost {
     fun onOpenInExternalAppRequested(url: String)
     fun initiateVoiceSearch()
     fun onEditHomePageBookmarkSelected(index: Int)
+    /** The home page's config button: the UI opens the settings of the app */
+    fun onOpenSettingsRequested() {}
     fun onPrepareForFullscreen()
     fun onExitFullscreen()
 

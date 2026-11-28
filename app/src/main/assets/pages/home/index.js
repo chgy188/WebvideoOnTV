@@ -20,6 +20,7 @@ if (!window.TVBro && typeof browser !== "undefined" && browser.runtime && browse
     };
     window.TVBro = {
         startVoiceSearch: function () { postToApp("startVoiceSearch"); },
+        openSettings: function () { postToApp("openSettings", null); },
         setSearchEngine: function (engine, customSearchEngineURL) {
             postToApp("setSearchEngine", { engine: engine, customSearchEngineURL: customSearchEngineURL });
         },
@@ -229,7 +230,9 @@ function promptCustomSearchEngineUrl() {
 }
 
 function applySearchEngine(engine, searchEngineUrl, notifyTVBro) {
-    document.getElementById("search-engines-list").classList.remove("active");
+    //the home page has no search bar any more: the app still tells the engine it uses, keep it for the page
+    var list = document.getElementById("search-engines-list");
+    if (list) list.classList.remove("active");
 
     searchEngineUrl = searchEngineUrl ? searchEngineUrl : searchEngineUrlMap[engine];
 
@@ -243,7 +246,8 @@ function applySearchEngine(engine, searchEngineUrl, notifyTVBro) {
     } else {
         iconUrl = "favicons/" + engine + ".png";
     }
-    document.getElementsByClassName("default_option")[0].style.backgroundImage = "url('" + iconUrl + "')";    
+    var option = document.getElementsByClassName("default_option")[0];
+    if (option) option.style.backgroundImage = "url('" + iconUrl + "')";    
 
     if (window.hasOwnProperty( "TVBro" ) && notifyTVBro) {
         TVBro.setSearchEngine(engine, searchEngineUrl ? searchEngineUrl : searchEngineUrlMap[engine]);
@@ -268,8 +272,10 @@ function onFaviconLoaded(url, data) {
 }
 
 function hideVoiceSearchUI() {
-    document.getElementsByClassName("mic")[0].style.display = "none";
-    document.getElementsByClassName("lenz")[0].style.display = "block";
+    var mic = document.getElementsByClassName("mic")[0];
+    var lenz = document.getElementsByClassName("lenz")[0];
+    if (mic) mic.style.display = "none";
+    if (lenz) lenz.style.display = "block";
 }
 
 //initialization
@@ -309,30 +315,15 @@ for (var i = 0; i < PAGE_SIZE; i++) {
     if (left) left.addEventListener("mouseenter", function () { flipPage(-1); });
     if (right) right.addEventListener("mouseenter", function () { flipPage(1); });
 })();
-document.getElementsByClassName("default_option")[0].addEventListener("click", onSearchEngineDropDownClick);
-var engineItems = document.querySelectorAll("#search-engines-list li");
-for (var j = 0; j < engineItems.length; j++) {
-    engineItems[j].addEventListener("click", function (e) {
-        var engine = e.currentTarget.getAttribute("data-engine");
-        applySearchEngine(engine, engine == "custom" ? promptCustomSearchEngineUrl() : null, true);
+//the config button is the only control of the home page: it opens the settings of the app
+(function () {
+    var button = document.getElementById("configButton");
+    if (!button) return;
+    button.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (window.hasOwnProperty("TVBro") && TVBro.openSettings) TVBro.openSettings();
     });
-}
-
-document.getElementById("search-input").addEventListener("keydown", function(e) {
-    if (e.keyCode == 13) {
-        performSearch(document.getElementById("search-input").value);
-    }
-});
-
-document.getElementsByClassName("search_action_container")[0].onclick = function() {
-    if (document.getElementsByClassName("mic")[0].style.display == "none") {
-        performSearch(document.getElementById("search-input").value);
-    } else {
-        if (window.hasOwnProperty( "TVBro" )) {
-            TVBro.startVoiceSearch();
-        }
-    }
-};
+})();
 
 //there are three modes this page can run in:
 //1. Running inside ordinary web page - TVBro variable is not installed - no bookmarks, no voice search
@@ -341,11 +332,11 @@ document.getElementsByClassName("search_action_container")[0].onclick = function
 
 if (window.hasOwnProperty( "TVBro" )) {
     console.log("Running inside TVBro");
-    //the center of the search bar in device pixels of the page view: the browser may put its cursor there
-    var searchBar = document.getElementById("search-input").getBoundingClientRect();
+    //the center of the config button in device pixels of the page view: the browser may put its cursor there
+    var anchor = document.getElementById("configButton").getBoundingClientRect();
     var ratio = window.devicePixelRatio || 1;
-    TVBro.onHomePageLoaded(Math.round((searchBar.left + searchBar.width / 2) * ratio),
-        Math.round((searchBar.top + searchBar.height / 2) * ratio));
+    TVBro.onHomePageLoaded(Math.round((anchor.left + anchor.width / 2) * ratio),
+        Math.round((anchor.top + anchor.height / 2) * ratio));
 } else {
     hideVoiceSearchUI();
     applySearchEngine(searchEngine, searchEngineUrl, false);
