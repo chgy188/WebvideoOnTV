@@ -83,6 +83,7 @@ import com.phlox.tvwebbrowser.profile.ProfilePolicy
 import com.phlox.tvwebbrowser.profile.kidsTitle
 import com.phlox.tvwebbrowser.utils.ExternalVideoPlayer
 import com.phlox.tvwebbrowser.activity.main.view.VideosPanelView
+import com.phlox.tvwebbrowser.model.FavoriteItem
 import com.phlox.tvwebbrowser.widgets.NotificationView
 import com.phlox.tvwebbrowser.widgets.cursor.CursorDrawerDelegate
 import kotlinx.coroutines.Job
@@ -555,6 +556,9 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     /** Under the ⋮ button, its end under the end of the group of the button, as the panels of the bar */
     override fun showMoreMenu() {
         val items = arrayListOf(
+            PopupMenuView.Item(R.drawable.ic_favorites, activity.getString(R.string.add_bookmark)) {
+                addCurrentPageToHome()
+            },
             PopupMenuView.Item(R.drawable.ic_search, activity.getString(R.string.find_in_page)) { showFindInPage() },
             PopupMenuView.Item(R.drawable.ic_history, activity.getString(R.string.history)) { showHistory() }
         )
@@ -579,6 +583,28 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
 
     override fun showFavorites() {
         vb.vBookmarksPanel.show(vb.vActionBar.favoritesButton, vb.vActionBar.functionsGroup)
+    }
+
+    /**
+     * 收藏本站：把当前页加进首页卡片（首页书签文件夹的最后一位，卡片首页随之刷新）。
+     * 地址已经是书签时不重复添加，只提示。
+     */
+    private fun addCurrentPageToHome() {
+        vb.vPopupMenu.hide()
+        val state = controller.currentTabState.value
+        if (!state.hasTab || !state.url.startsWith("http")) return
+        controller.modelScope.launch {
+            if (TVBro.container.data.favorites.findByUrl(state.url) != null) {
+                NotificationView.show(vb.rlRoot, R.drawable.ic_star, activity.getString(R.string.bookmarked))
+                return@launch
+            }
+            val item = FavoriteItem()
+            item.title = state.title.ifEmpty { state.host.ifEmpty { state.url } }
+            item.url = state.url
+            //id = 0：由 HomePageLinks.onBookmarkEdited 放进首页书签文件夹并刷新卡片
+            controller.homePageLinks.onBookmarkEdited(item)
+            NotificationView.show(vb.rlRoot, R.drawable.ic_favorites, activity.getString(R.string.bookmark_added))
+        }
     }
 
     private val bookmarksCallback = object : BookmarksNavigator.ShellCallback {
