@@ -54,6 +54,24 @@ class HomePageLinks(
         }
     }
 
+    /**
+     * Moves [link] one place to the left ([delta] -1) or right (+1) among the home page bookmarks, then
+     * writes the whole dense order: the page shows the first of them on the first tile.
+     */
+    suspend fun move(link: HomePageLink, delta: Int) {
+        val folder = favorites.existingFolder(config.homePageBookmarksFolder)
+        val items = favorites.homePageLinkBookmarks(folder).toMutableList()
+        val id = link.favoriteId ?: return
+        val from = items.indexOfFirst { it.id == id }
+        val to = from + delta
+        if (from < 0 || to < 0 || to >= items.size) return
+        val moved = items.removeAt(from)
+        items.add(to, moved)
+        items.forEachIndexed { i, item -> item.order = i }
+        favorites.saveAll(items)
+        load()
+    }
+
     /** The links that follow the removed one move up a place */
     suspend fun remove(link: HomePageLink) {
         _links.update { it - link }

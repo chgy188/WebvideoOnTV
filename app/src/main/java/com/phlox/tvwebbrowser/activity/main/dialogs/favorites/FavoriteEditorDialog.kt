@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import com.phlox.tvwebbrowser.R
 import com.phlox.tvwebbrowser.model.FavoriteItem
 
@@ -30,10 +31,13 @@ class FavoriteEditorDialog(
         etTitle.setText(item.title)
         etUrl.setText(item.url)
 
-        val dialog = AlertDialog.Builder(context)
+        val builder = AlertDialog.Builder(context)
             .setTitle(if (item.id == 0L) R.string.new_bookmark else R.string.edit)
             .setView(view)
             .setNegativeButton(R.string.cancel, null)
+        //新增卡片时可以扫码用手机输入（编辑时不需要）
+        if (item.id == 0L) builder.setNeutralButton(R.string.qr_add_card_short, null)
+        val dialog = builder
             .setPositiveButton(R.string.done) { _, _ ->
                 item.title = etTitle.text.toString()
                 var urlStr = etUrl.text.toString().trim()
@@ -48,6 +52,16 @@ class FavoriteEditorDialog(
         dialog.show()
 
         val btnDone = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+        val btnQr = dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
+        if (item.id == 0L && context is AppCompatActivity) {
+            btnQr?.setOnClickListener {
+                AddCardQrDialog(context) { title, url ->
+                    if (title.isNotEmpty()) etTitle.setText(title)
+                    etUrl.setText(url)
+                    btnDone.isEnabled = true
+                }.show()
+            }
+        }
         btnDone.isEnabled = etUrl.text.isNotBlank()
         etUrl.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}

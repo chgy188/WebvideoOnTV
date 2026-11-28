@@ -175,17 +175,33 @@ class TabUiHost(
                 // (HomePageLinks.onBookmarkEdited)
                 editHomePageBookmark(favoriteItem)
             } else {
+                val items = arrayOf(activity.getString(R.string.edit),
+                    activity.getString(R.string.move_left), activity.getString(R.string.move_right),
+                    activity.getString(R.string.delete))
                 AlertDialog.Builder(activity)
                     .setTitle(R.string.bookmarks)
-                    .setItems(arrayOf(activity.getString(R.string.edit), activity.getString(R.string.delete))) { _, which ->
+                    .setItems(items) { _, which ->
                         when (which) {
                             0 -> editHomePageBookmark(favoriteItem)
-                            1 -> controller.modelScope.launch { controller.homePageLinks.remove(bookmark!!) }
+                            1 -> controller.modelScope.launch { controller.homePageLinks.move(bookmark!!, -1) }
+                            2 -> controller.modelScope.launch { controller.homePageLinks.move(bookmark!!, 1) }
+                            3 -> confirmDelete(bookmark!!)
                         }
                     }
                     .show()
             }
         }
+    }
+
+    /** Deletes a home page bookmark after the user confirms it */
+    private fun confirmDelete(link: com.phlox.tvwebbrowser.model.HomePageLink) {
+        AlertDialog.Builder(activity)
+            .setMessage(activity.getString(R.string.delete_bookmark_confirm, link.title))
+            .setPositiveButton(R.string.delete) { _, _ ->
+                controller.modelScope.launch { controller.homePageLinks.remove(link) }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun editHomePageBookmark(favoriteItem: FavoriteItem) {

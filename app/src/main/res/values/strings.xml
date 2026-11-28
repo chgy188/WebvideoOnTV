@@ -813,4 +813,9 @@
     <string name="settings_kids_add_site_hint" translatable="false">example.com</string>
     <string name="settings_kids_add_site_invalid">This is not an address of a site</string>
     <string name="settings_kids_site_added">%s is allowed</string>
+    <string name="delete_bookmark_confirm">Delete “%s” from the home page?</string>
+    <string name="qr_add_card_short">Scan</string>
+    <string name="qr_add_card_title">Add a card from your phone</string>
+    <string name="qr_add_card_hint">Scan the code with your phone, type “name URL” in the page it opens (for example: YouTube https://www.youtube.com), and the card fills this window.</string>
+    <string name="qr_add_card_no_network">The TV is not on a local network, so it can not show the code: type the card on the TV.</string>
 </resources>

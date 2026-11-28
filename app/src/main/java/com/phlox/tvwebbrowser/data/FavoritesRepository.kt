@@ -283,6 +283,11 @@ class FavoritesRepository(private val dao: FavoritesDao) {
     /**
      * Inserts (id 0, the id is set to the item) or updates the bookmark.
      */
+    /** Saves items whose places changed together (the home page order) */
+    suspend fun saveAll(items: List<FavoriteItem>) {
+        dao.update(items)
+    }
+
     suspend fun save(item: FavoriteItem) {
         if (item.id == 0L) {
             item.id = dao.insert(item)
