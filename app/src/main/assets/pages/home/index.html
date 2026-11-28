@@ -15,17 +15,66 @@ body {
     }    
 }
 
+/* cards home: 3 columns x 2 rows, one page of 6 tiles */
 #suggestions {
-    width: 65vw;
+    width: 78vw;
     margin: auto;
-    table-layout: fixed;
     outline: none;
     position: relative;
-    top: 18vh;
-    -webkit-border-horizontal-spacing: 1vw;
-    -webkit-border-vertical-spacing: 2vh !important;
-    border-spacing: 1vw;
+    top: 20vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 2vh 1.5vw;
 }
+.cell {
+    min-height: 15vh;
+}
+#pager {
+    position: relative;
+    top: 26vh;
+    width: 78vw;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3vw;
+    font-size: 15px;
+}
+.pager-arrow {
+    width: 5vw;
+    height: 4.5vh;
+    line-height: 4.2vh;
+    text-align: center;
+    font-size: 26px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #4F4F4F;
+    background: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0px 1px 12px rgb(134 192 255 / 16%);
+}
+.pager-arrow.disabled {
+    opacity: .25;
+    cursor: default;
+}
+@media (prefers-color-scheme: dark) {
+    .pager-arrow {
+        color: #f8f9fa;
+        background: #1e2122;
+        border-color: #343a3c;
+        box-shadow: 0px 1px 12px rgb(0 0 0 / 16%);
+    }
+}
+/* invisible hotspots at the screen edges: moving the cursor there turns the page */
+.edge {
+    position: fixed;
+    top: 16vh;
+    bottom: 12vh;
+    width: 4vw;
+    z-index: 5;
+}
+#edgeLeft { left: 0; }
+#edgeRight { right: 0; }
 
 td {
     overflow: hidden;
@@ -35,6 +84,9 @@ td {
 }
 
 .sugg {
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
     padding: 1vh 1vw;
     white-space: nowrap;
     word-wrap: break-word;
@@ -343,13 +395,30 @@ the logo and the search bar in the flow, the speed dial in two columns of 56px t
 */
 @media (max-width: 600px), (max-height: 420px) {
     #suggestions {
-        width: calc(100% - 8px);
+        width: calc(100% - 16px);
         max-width: 600px;
         top: 0;
         margin: 4px auto 16px;
-        -webkit-border-horizontal-spacing: 12px;
-        -webkit-border-vertical-spacing: 12px !important;
-        border-spacing: 12px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 12px;
+    }
+    .cell {
+        min-height: 0;
+    }
+    #pager {
+        top: 0;
+        width: 100%;
+        margin: 8px auto 16px;
+        gap: 24px;
+    }
+    .pager-arrow {
+        width: 56px;
+        height: 40px;
+        line-height: 36px;
+        font-size: 22px;
+    }
+    .edge {
+        display: none;
     }
     .sugg {
         box-sizing: border-box;
@@ -484,80 +553,63 @@ of a tile, its padding taken back by margins so the tile keeps its layout.
             </div>
         </div>
     </div>
-    <table cellspacing="32" id="suggestions">
-        <tr>
-            <td data-index="0">
-                <div class="sugg" style="margin-left: 0;" id="sugg0">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>                    
-                </div>
-            </td>
-            <td data-index="1">
-                <div class="sugg" style="margin-left: 0;" id="sugg1">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td data-index="2">
-                <div class="sugg" style="margin-left: 0;" id="sugg2">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-            <td data-index="3">
-                <div class="sugg" style="margin-left: 0;" id="sugg3">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td data-index="4">
-                <div class="sugg" style="margin-left: 0;" id="sugg4">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-            <td data-index="5">
-                <div class="sugg" style="margin-left: 0;" id="sugg5">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td data-index="6">
-                <div class="sugg" style="margin-left: 0;" id="sugg6">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-            <td data-index="7">
-                <div class="sugg" style="margin-left: 0;" id="sugg7">
-                    <img class="sugg-ico" />
-                    <img src="more.svg" class="more" />
-                    <div class="sugg-title">&nbsp;</div>
-                    <div class="sugg-desk">&nbsp;</div>
-                </div>
-            </td>
-        </tr>
-    </table>
+    <div id="suggestions">
+        <div class="cell">
+            <div class="sugg" id="sugg0">
+                <img class="sugg-ico" />
+                <img src="more.svg" class="more" />
+                <div class="sugg-title">&nbsp;</div>
+                <div class="sugg-desk">&nbsp;</div>
+            </div>
+        </div>
+        <div class="cell">
+            <div class="sugg" id="sugg1">
+                <img class="sugg-ico" />
+                <img src="more.svg" class="more" />
+                <div class="sugg-title">&nbsp;</div>
+                <div class="sugg-desk">&nbsp;</div>
+            </div>
+        </div>
+        <div class="cell">
+            <div class="sugg" id="sugg2">
+                <img class="sugg-ico" />
+                <img src="more.svg" class="more" />
+                <div class="sugg-title">&nbsp;</div>
+                <div class="sugg-desk">&nbsp;</div>
+            </div>
+        </div>
+        <div class="cell">
+            <div class="sugg" id="sugg3">
+                <img class="sugg-ico" />
+                <img src="more.svg" class="more" />
+                <div class="sugg-title">&nbsp;</div>
+                <div class="sugg-desk">&nbsp;</div>
+            </div>
+        </div>
+        <div class="cell">
+            <div class="sugg" id="sugg4">
+                <img class="sugg-ico" />
+                <img src="more.svg" class="more" />
+                <div class="sugg-title">&nbsp;</div>
+                <div class="sugg-desk">&nbsp;</div>
+            </div>
+        </div>
+        <div class="cell">
+            <div class="sugg" id="sugg5">
+                <img class="sugg-ico" />
+                <img src="more.svg" class="more" />
+                <div class="sugg-title">&nbsp;</div>
+                <div class="sugg-desk">&nbsp;</div>
+            </div>
+        </div>
+    </div>
+    <div id="edgeLeft" class="edge"></div>
+    <div id="edgeRight" class="edge"></div>
+    <div id="pager">
+        <div class="pager-arrow" id="pagePrev">‹</div>
+        <div id="pageIndicator">1 / 1</div>
+        <div class="pager-arrow" id="pageNext">›</div>
+    </div>
 </div>
 
 <script src="index.js"></script>

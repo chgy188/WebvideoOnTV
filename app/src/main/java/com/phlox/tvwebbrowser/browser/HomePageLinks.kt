@@ -48,18 +48,8 @@ class HomePageLinks(
             Config.HomePageLinksMode.BOOKMARKS -> {
                 val folder = favorites.existingFolder(config.homePageBookmarksFolder)
                 val bookmarks = favorites.homePageLinkBookmarks(folder)
-                //the first start fills the Home page folder only, a chosen folder stays as the user left it
-                if (folder == FavoritesRepository.HOME_PAGE && bookmarks.isEmpty() &&
-                    !config.initialBookmarksSuggestionsLoaded) {
-                    val suggestions = initialBookmarksSuggestions() ?: return
-                    for (s in suggestions) {
-                        favorites.save(s)
-                    }
-                    config.initialBookmarksSuggestionsLoaded = true
-                    _links.value = suggestions.mapIndexed { i, item -> HomePageLink.fromBookmarkItem(item, i) }
-                } else {
-                    _links.value = bookmarks.mapIndexed { i, item -> HomePageLink.fromBookmarkItem(item, i) }
-                }
+                //a fresh install starts with the empty cards home page (an "add" tile only): no default cards
+                _links.value = bookmarks.mapIndexed { i, item -> HomePageLink.fromBookmarkItem(item, i) }
             }
         }
     }

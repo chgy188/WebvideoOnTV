@@ -79,21 +79,53 @@ function setIcon(element, src, kind) {
     element.classList.toggle("add", kind === "add");
 }
 
-function onSuggestionClicked(index) {
-    var bookmark = null;
-    if (homePageLinksMode === "BOOKMARKS" && window.hasOwnProperty( "TVBro" )) {
-        bookmark = recommendationsToDisplay.find(function (b) { return b.order === index; });
-    } else {
-        if (index >= recommendationsToDisplay.length) return;
-        bookmark = recommendationsToDisplay[index];
+var PAGE_SIZE = 6;
+var currentPage = 0;
+var totalPages = 1;
+/** Every link the app sent: the page shows the six of them of the current page */
+var linksToShow = [];
+/** Page with the "add" tile: only the bookmarks grid has it, at the free place after the last one */
+function isBookmarkGrid() {
+    return homePageLinksMode === "BOOKMARKS" && window.hasOwnProperty("TVBro");
+}
+
+/** The link of a place of the whole grid (not only of the page shown) */
+function linkOfSlot(slot) {
+    if (isBookmarkGrid()) {
+        return linksToShow.find(function (c) { return c.order === slot; }) || null;
     }
+    return linksToShow[slot] || null;
+}
+
+function countPages() {
+    if (isBookmarkGrid()) {
+        var maxOrder = -1;
+        linksToShow.forEach(function (c) {
+            if (typeof c.order === "number" && c.order > maxOrder) maxOrder = c.order;
+        });
+        //the free place after the last bookmark holds the "add" tile
+        return Math.max(1, Math.ceil((maxOrder + 2) / PAGE_SIZE));
+    }
+    return Math.max(1, Math.ceil(linksToShow.length / PAGE_SIZE));
+}
+
+function onSuggestionClicked(slot) {
+    var bookmark = linkOfSlot(slot);
     if (!bookmark) {
-        //an empty place of a bookmark: a click adds one there
-        if (homePageLinksMode === "BOOKMARKS" && window.hasOwnProperty( "TVBro" )) TVBro.onEditBookmark(index);
+        //an empty place of the bookmarks grid: a click adds a bookmark there
+        if (isBookmarkGrid() && TVBro.onEditBookmark) TVBro.onEditBookmark(slot);
         return;
     }
     var url = bookmark.dest_url ? bookmark.dest_url : bookmark.url;
     window.location.href = url;
+}
+
+function flipPage(delta) {
+    var next = currentPage + delta;
+    if (next < 0 || next >= totalPages) return;
+    currentPage = next;
+    paintPage();
+    console.log("Home page: page " + (currentPage + 1) + " of " + totalPages);
 }
 
 function loadRecommendations() {
@@ -113,14 +145,14 @@ function renderLinks(mode, linksArray) {
     //both parameters are optional
     console.log("Rendering links: mode=" + mode + ", linksArray=" + JSON.stringify(linksArray));
     homePageLinksMode = mode ? mode : "RECOMMENDATIONS";
-    recommendationsToDisplay = linksArray ? linksArray : loadRecommendations();
+    linksToShow = (linksArray ? linksArray : loadRecommendations()).slice();
 
-    recommendationsToDisplay.map(function(c, i, arr) {
+    linksToShow.map(function (c) {
         if (!c.favicon) {
             var urlStr = c.url;
             try {
                 var url = new URL(urlStr);
-                if (window.hasOwnProperty( "TVBro" ) && !TVBro.requestFavicon) {
+                if (window.hasOwnProperty("TVBro") && !TVBro.requestFavicon) {
                     //WebView serves the icon the app has for the site
                     c.favicon = "favicon://" + url.host;
                 } else {
@@ -132,59 +164,56 @@ function renderLinks(mode, linksArray) {
             }
         }
         return c;
-    })
-    
-    console.log("Rendering links: recommendationsToDisplay=" + JSON.stringify(recommendationsToDisplay));
-    
-    for (var i = 0; i < 8; i++) {
-        var suggElement = document.getElementById("sugg" + i);
-        if (suggElement) {
-            var link;
-            if (homePageLinksMode == "BOOKMARKS" && window.hasOwnProperty( "TVBro" )) {
-                link = recommendationsToDisplay.find(function(c) { return c.order == i; });
+    });
+
+    currentPage = 0;
+    totalPages = countPages();
+    paintPage();
+}
+
+/** Draws the six tiles of [currentPage] */
+function paintPage() {
+    for (var i = 0; i < PAGE_SIZE; i++) {
+        var tile = document.getElementById("sugg" + i);
+        if (!tile) continue;
+        var slot = currentPage * PAGE_SIZE + i;
+        var link = linkOfSlot(slot);
+
+        var titleElement = tile.getElementsByClassName("sugg-title")[0];
+        var descriptionElement = tile.getElementsByClassName("sugg-desk")[0];
+        var icon = tile.getElementsByClassName("sugg-ico")[0];
+        var moreElement = tile.getElementsByClassName("more")[0];
+        //an answer to an earlier request would be for another link
+        icon.dataset.faviconRequest = "";
+        if (link) {
+            //the icon of the app is the last resort, not tried again
+            icon.dataset.pageUrl = link.favicon && link.favicon.indexOf("favicon://") === 0 ? "" : link.url;
+            setIcon(icon, link.favicon, "");
+            //titles come from the pages: text, not markup
+            titleElement.textContent = link.title;
+            descriptionElement.textContent = link.description ? link.description : link.url;
+            if (moreElement) moreElement.style.display = isBookmarkGrid() ? "block" : "none";
+        } else {
+            icon.dataset.pageUrl = "";
+            if (isBookmarkGrid()) {
+                setIcon(icon, "ic_add.svg", "add");
             } else {
-                link = recommendationsToDisplay[i];
+                setIcon(icon, "ic_not_available.svg", "no-icon");
             }
-
-            //console.log("Rendering link: " + link);
-
-            var titleElement = suggElement.getElementsByClassName("sugg-title")[0];
-            var descriptionElement = suggElement.getElementsByClassName("sugg-desk")[0];
-            var icon = suggElement.getElementsByClassName("sugg-ico")[0];
-            //an answer to an earlier request would be for another link
-            icon.dataset.faviconRequest = "";
-            if (link) {
-                //the icon of the app is the last resort, not tried again
-                icon.dataset.pageUrl = link.favicon && link.favicon.indexOf("favicon://") === 0 ? "" : link.url;
-                setIcon(icon, link.favicon, "");
-                //titles come from the pages: text, not markup
-                titleElement.textContent = link.title;
-                descriptionElement.textContent = link.description ? link.description : link.url;
-            } else {
-                icon.dataset.pageUrl = "";
-                if (homePageLinksMode == "BOOKMARKS" && window.hasOwnProperty( "TVBro" )) {
-                    setIcon(icon, "ic_add.svg", "add");
-                } else {
-                    setIcon(icon, "ic_not_available.svg", "no-icon");
-                }
-                titleElement.textContent = "\u00a0";
-                descriptionElement.textContent = "\u00a0";
-            }
-
-            titleElement.classList.toggle("empty", !link);
-            descriptionElement.classList.toggle("empty", !link);
-
-            if (homePageLinksMode == "BOOKMARKS" && window.hasOwnProperty( "TVBro" )) {
-                var moreElement = suggElement.getElementsByClassName("more")[0]; 
-                moreElement.style.display = "block";
-                moreElement.onclick = function(e) {
-                    var index = parseInt(e.target.parentElement.id.substring(4));
-                    TVBro.onEditBookmark(index);
-                    e.stopPropagation();
-                };
-            }
+            titleElement.textContent = "\u00a0";
+            descriptionElement.textContent = "\u00a0";
+            if (moreElement) moreElement.style.display = "none";
         }
+        titleElement.classList.toggle("empty", !link);
+        descriptionElement.classList.toggle("empty", !link);
     }
+
+    var indicator = document.getElementById("pageIndicator");
+    if (indicator) indicator.textContent = (currentPage + 1) + " / " + totalPages;
+    var prevArrow = document.getElementById("pagePrev");
+    var nextArrow = document.getElementById("pageNext");
+    if (prevArrow) prevArrow.classList.toggle("disabled", currentPage <= 0);
+    if (nextArrow) nextArrow.classList.toggle("disabled", currentPage >= totalPages - 1);
 }
 
 function onSearchEngineDropDownClick() {
@@ -250,15 +279,36 @@ var searchEngineUrl = localStorage.getItem('search-engine-url') ? localStorage.g
 
 //the page has no inline handlers: TV Bro also shows it as a page of its GeckoView extension,
 //where only scripts from files run
-for (var i = 0; i < 8; i++) {
+for (var i = 0; i < PAGE_SIZE; i++) {
     (function (index) {
-        var suggElement = document.getElementById("sugg" + index);
-        suggElement.parentElement.addEventListener("click", function () { onSuggestionClicked(index); });
-        suggElement.getElementsByClassName("sugg-ico")[0].addEventListener("error", function (e) {
+        var tile = document.getElementById("sugg" + index);
+        if (!tile) return;
+        tile.addEventListener("click", function (e) {
+            var slot = currentPage * PAGE_SIZE + index;
+            //the menu of a tile does not open the link
+            if (e.target && e.target.className && String(e.target.className).indexOf("more") === 0) {
+                if (isBookmarkGrid() && TVBro.onEditBookmark) TVBro.onEditBookmark(slot);
+                e.stopPropagation();
+                return;
+            }
+            onSuggestionClicked(slot);
+        });
+        tile.getElementsByClassName("sugg-ico")[0].addEventListener("error", function (e) {
             onIcoLoadError(e.target);
         });
     })(i);
 }
+(function () {
+    var prevArrow = document.getElementById("pagePrev");
+    var nextArrow = document.getElementById("pageNext");
+    if (prevArrow) prevArrow.addEventListener("click", function () { flipPage(-1); });
+    if (nextArrow) nextArrow.addEventListener("click", function () { flipPage(1); });
+    //the screen edges turn the page: the cursor reaches them before the tiles
+    var left = document.getElementById("edgeLeft");
+    var right = document.getElementById("edgeRight");
+    if (left) left.addEventListener("mouseenter", function () { flipPage(-1); });
+    if (right) right.addEventListener("mouseenter", function () { flipPage(1); });
+})();
 document.getElementsByClassName("default_option")[0].addEventListener("click", onSearchEngineDropDownClick);
 var engineItems = document.querySelectorAll("#search-engines-list li");
 for (var j = 0; j < engineItems.length; j++) {
