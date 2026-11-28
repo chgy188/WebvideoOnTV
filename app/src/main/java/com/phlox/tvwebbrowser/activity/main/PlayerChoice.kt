@@ -144,9 +144,15 @@ class PlayerChoice(private val host: Host, private val now: () -> Long) {
     }
 
     companion object {
-        /** Milliseconds after the video went fullscreen in which the rules may still give it to the built-in player */
-        const val WINDOW_MS = 1000L
-        /** Seconds: shorter videos (ads, previews) stay with the page */
-        const val MIN_DURATION = 60.0
+        /**
+         * 毫秒：视频全屏后仍允许把播放交给内置播放器的窗口。改造版放宽到 30 秒，
+         * 让需要稍晚才嗅探到 m3u8 的站点也能进 ExoPlayer（不再像上游那样只有 1 秒）。
+         */
+        const val WINDOW_MS = 30_000L
+        /**
+         * 秒：短于该时长的视频（广告、预告）留在页面。改造版降到 0，即一律接管；
+         * 想保留上游行为把它调回 60.0。
+         */
+        const val MIN_DURATION = 0.0
     }
 }

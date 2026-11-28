@@ -1,6 +1,7 @@
 package com.phlox.tvwebbrowser.activity.main
 
 import android.Manifest
+import android.app.ActivityManager
 import android.app.ActivityOptions
 import android.annotation.SuppressLint
 import android.content.Context
@@ -777,7 +778,27 @@ class MainActivity : AppCompatActivity(), BrowserShell.Host {
         openInNewTab(intent.data.toString(), controller.tabsStates.size)
     }
 
+    /** 内存自适应上限：低内存设备 3 页、2.5G 档 5 页、更大 8 页 */
+    private val maxTabs: Int by lazy {
+        val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val info = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+        val gb = 1024L * 1024 * 1024
+        when {
+            am.isLowRamDevice || info.totalMem < gb * 15 / 10 -> 3
+            info.totalMem < gb * 3 -> 5
+            else -> 8
+        }
+    }
+
+    /** @return true 表示已经到上限，调用方不要再建页 */
+    private fun refuseWhenTabsFull(): Boolean {
+        if (controller.tabsStates.size < maxTabs) return false
+        Utils.showToast(this, getString(R.string.tab_limit, maxTabs))
+        return true
+    }
+
     override fun openInNewTab(url: String, index: Int): BrowserTab? {
+        if (refuseWhenTabsFull()) return null
         val tab = controller.openInNewTab(url, index, navigateImmediately = true) ?: return null
         shell.showPage()
         return tab

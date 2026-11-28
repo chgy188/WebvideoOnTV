@@ -711,4 +711,13 @@
     <string name="qr_add_card_title">手机扫码添加卡片</string>
     <string name="qr_add_card_hint">用手机扫下面的二维码，在打开的页面里输入「网站名 网址」（例如：B站 https://www.bilibili.com），发送后卡片会自动填进这个窗口。</string>
     <string name="qr_add_card_no_network">电视没有连上局域网，无法生成二维码，请先用遥控器输入。</string>
+    <string name="qp_home">主页</string>
+    <string name="qp_close_site">关闭本站</string>
+    <string name="qp_page_back">页面返回</string>
+    <string name="qp_switch_page">其它页面</string>
+    <string name="qp_page_start">已到页面起点</string>
+    <string name="qp_switch_title">已打开的页面</string>
+    <string name="qp_current_page">%s（当前）</string>
+    <string name="exit_again">再按一次返回退出</string>
+    <string name="tab_limit">最多同时打开 %d 个页面，请先关闭一个</string>
 </resources>

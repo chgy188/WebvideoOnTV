@@ -1,0 +1,75 @@
+package com.phlox.tvwebbrowser.activity.main.view
+
+import android.content.Context
+import android.util.AttributeSet
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
+import com.phlox.tvwebbrowser.R
+
+/**
+ * 网站页面的控制面板（返回键弹出）：主页 / 关闭本站 / 页面返回 / 其它页面。
+ * 只负责显示、焦点与回调；具体动作由 TvShell 接。
+ * 面板铺满全屏并吃掉点击，所以点“面板外”不会穿透到网页，也不会关闭面板。
+ */
+class QuickPanelView @JvmOverloads constructor(
+    context: Context, attrs: AttributeSet? = null
+) : FrameLayout(context, attrs) {
+
+    interface Callback {
+        fun onHome()
+        fun onCloseSite()
+        /** @return true 表示真的返回了；false 表示已到页面起点 */
+        fun onPageBack(): Boolean
+        fun onSwitchPage()
+    }
+
+    var callback: Callback? = null
+
+    /** 页面已到起点时的提示（由 TvShell 用主布局的 RelativeLayout 弹） */
+    var onPageStart: (() -> Unit)? = null
+
+    private val llHome: View
+    private val llCloseSite: View
+    private val llPageBack: View
+    private val llSwitchPage: View
+
+    init {
+        LayoutInflater.from(context).inflate(R.layout.view_quick_panel, this, true)
+        llHome = findViewById(R.id.llHome)
+        llCloseSite = findViewById(R.id.llCloseSite)
+        llPageBack = findViewById(R.id.llPageBack)
+        llSwitchPage = findViewById(R.id.llSwitchPage)
+
+        visibility = GONE
+        llHome.setOnClickListener { callback?.onHome() }
+        llCloseSite.setOnClickListener { callback?.onCloseSite() }
+        llPageBack.setOnClickListener {
+            if (callback?.onPageBack() == false) onPageStart?.invoke()
+        }
+        llSwitchPage.setOnClickListener { callback?.onSwitchPage() }
+    }
+
+    val isOpen: Boolean get() = visibility == VISIBLE
+
+    fun show(canGoBack: Boolean, canSwitch: Boolean) {
+        llPageBack.alpha = if (canGoBack) 1f else DISABLED_ALPHA
+        llSwitchPage.alpha = if (canSwitch) 1f else DISABLED_ALPHA
+        visibility = VISIBLE
+        requestFocus()
+        llPageBack.requestFocus()
+    }
+
+    fun hide() {
+        visibility = GONE
+    }
+
+    val backCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = hide()
+    }
+
+    companion object {
+        private const val DISABLED_ALPHA = 0.4f
+    }
+}

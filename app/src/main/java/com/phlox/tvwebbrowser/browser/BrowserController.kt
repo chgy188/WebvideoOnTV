@@ -61,6 +61,9 @@ import kotlin.math.roundToInt
  */
 class BrowserController : ActiveModel() {
     companion object {
+        /** 兜底上限（UI 会先按内存给出更小的值） */
+        private const val MAX_TABS_HARD_LIMIT = 8
+
         var TAG: String = BrowserController::class.java.simpleName
         /** The engine file loads in tens of milliseconds; a slow storage must not keep the tabs waiting */
         private const val AD_BLOCK_LOAD_TIMEOUT_MS = 1000L
@@ -371,6 +374,8 @@ class BrowserController : ActiveModel() {
      * @return the new tab or null if its engine view can not be created
      */
     fun openInNewTab(url: String, index: Int, navigateImmediately: Boolean): BrowserTab? {
+        // 页面上限由 UI 层按内存决定，这里只兜底：无限建页会 OOM
+        if (tabsStates.size >= MAX_TABS_HARD_LIMIT) return null
         Log.d(TAG, "openInNewTab: url: $url, index: $index, navigateImmediately: $navigateImmediately")
         val host = viewHost ?: return null
         val tab = BrowserTab(url = url, incognito = config.incognitoMode)

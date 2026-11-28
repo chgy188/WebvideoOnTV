@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 返回键的控制面板：主页 / 关闭本站 / 页面返回 / 其它页面，面板外不响应点击 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#66000000"
+    android:clickable="true"
+    android:focusable="false">
+
+    <LinearLayout
+        android:id="@+id/llItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="40dp"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:id="@+id/llHome"
+            style="@style/Widget.TVBro.QuickPanelItem">
+
+            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_home" />
+
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llCloseSite"
+            style="@style/Widget.TVBro.QuickPanelItem">
+
+            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_close" />
+
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_close_site" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llPageBack"
+            style="@style/Widget.TVBro.QuickPanelItem">
+
+            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_back" />
+
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_page_back" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llSwitchPage"
+            style="@style/Widget.TVBro.QuickPanelItem">
+
+            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_globe" />
+
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_switch_page" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

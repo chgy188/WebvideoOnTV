@@ -648,4 +648,32 @@
         <item name="android:background">@null</item>
         <item name="android:focusable">true</item>
     </style>
+    <style name="Widget.TVBro.QuickPanelItem" parent="">
+        <item name="android:layout_width">140dp</item>
+        <item name="android:layout_height">96dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/ds_panel_item_bg</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+    </style>
+
+    <style name="Widget.TVBro.QuickPanelIcon" parent="">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="tint">?attr/tbColorDsIcon</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.TVBro.QuickPanelLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/tbColorDsInk</item>
+    </style>
+
 </resources>

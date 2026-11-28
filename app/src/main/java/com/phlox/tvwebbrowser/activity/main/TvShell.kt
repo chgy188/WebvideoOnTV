@@ -72,6 +72,7 @@ import com.phlox.tvwebbrowser.webengine.MediaState
 import com.phlox.tvwebbrowser.webengine.PageVideosSupport
 import com.phlox.tvwebbrowser.webengine.MediaCommand
 import com.phlox.tvwebbrowser.activity.main.view.PlayerScreenView
+import com.phlox.tvwebbrowser.activity.main.view.QuickPanelView
 import com.phlox.tvwebbrowser.activity.main.view.PlayerPanelView
 import com.phlox.tvwebbrowser.player.PictureInPicturePlayback
 import com.phlox.tvwebbrowser.webengine.DownloadRequest
@@ -1397,6 +1398,84 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         }
     }
 
+    /** 返回键控制面板：主页 / 关闭本站 / 页面返回 / 其它页面 */
+    private val quickPanel: QuickPanelView by lazy {
+        QuickPanelView(activity).apply {
+            elevation = 8f * activity.resources.displayMetrics.density
+            onPageStart = {
+                com.phlox.tvwebbrowser.widgets.NotificationView.show(
+                    vb.rlRoot, R.drawable.ic_back, activity.getString(R.string.qp_page_start)
+                )
+            }
+            callback = object : QuickPanelView.Callback {
+                override fun onHome() {
+                    hide()
+                    host.navigate(Config.HOME_PAGE_URL)
+                }
+
+                override fun onCloseSite() {
+                    hide()
+                    controller.currentTab.value?.let { closeTabInPlace(it) }
+                }
+
+                override fun onPageBack(): Boolean {
+                    if (!controller.currentTabState.value.canGoBack) return false
+                    val ok = controller.goBack()
+                    if (ok) hide()
+                    return ok
+                }
+
+                override fun onSwitchPage() {
+                    showSwitchPageList()
+                }
+            }
+            vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+    }
+
+    /** 控制面板打开的时机：页面可见、地址栏没开 */
+    private fun showQuickPanel() {
+        val state = controller.currentTabState.value
+        if (!state.hasTab) return
+        quickPanel.backCallback.isEnabled = true
+        quickPanel.show(state.canGoBack, controller.tabsStates.size > 1)
+        quickPanel.requestFocus()
+    }
+
+    /** 其它已打开页面：列表项以页面标题为主，当前页标「当前」 */
+    private fun showSwitchPageList() {
+        val tabs = controller.tabsStates
+        if (tabs.size <= 1) return
+        val current = controller.currentTab.value
+        val labels = tabs.map { tab ->
+            val name = tab.title.ifEmpty { tab.url }
+            if (tab === current) activity.getString(R.string.qp_current_page, name) else name
+        }.toTypedArray()
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.qp_switch_title)
+            .setItems(labels) { _, which ->
+                val tab = tabs.getOrNull(which) ?: return@setItems
+                quickPanel.hide()
+                if (tab !== current) controller.changeTab(tab)
+            }
+            .setNegativeButton(R.string.cancel) { _, _ -> quickPanel.requestFocus() }
+            .setOnDismissListener { if (quickPanel.isOpen) quickPanel.requestFocus() }
+            .show()
+    }
+
+    /** 首页按返回：3 秒内再按一次退出 */
+    private var exitPressedAt = 0L
+
+    private fun confirmExitOnHome() {
+        val now = System.currentTimeMillis()
+        if (now - exitPressedAt < 3000L) {
+            activity.finish()
+            return
+        }
+        exitPressedAt = now
+        NotificationView.show(vb.rlRoot, R.drawable.ic_back, activity.getString(R.string.exit_again))
+    }
+
     private fun toggleMenu() {
         if (vb.rlActionBar.isInvisible) {
             showMenuOverlay()
@@ -1405,9 +1484,31 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         }
     }
 
-    /** Lowest priority: Back on the remote opens and closes the bar */
+    /**
+     * Back on the remote: the control panel first; then (the panel closing) the address bar; on the home page
+     * it asks for a second press to leave the app.
+     */
     private val menuBackCallback = object : OnBackPressedCallback(true) {
-        override fun handleOnBackPressed() = toggleMenu()
+        override fun handleOnBackPressed() {
+            if (quickPanel.isOpen) {
+                //面板收起时把地址栏给出来，遥控器随时能改地址、换页
+                quickPanel.backCallback.isEnabled = false
+                quickPanel.hide()
+                showMenuOverlay()
+                return
+            }
+            if (vb.rlActionBar.isVisible) {
+                hideMenuOverlay()
+                return
+            }
+            val state = controller.currentTabState.value
+            if (!state.hasTab) return
+            if (state.url == com.phlox.tvwebbrowser.Config.HOME_PAGE_URL) {
+                confirmExitOnHome()
+                return
+            }
+            showQuickPanel()
+        }
     }
 
     /** Highest priority: leaves the direct navigation or the grab mode of the cursor */
@@ -1424,6 +1525,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
 
     override fun registerBackCallbacks(dispatcher: OnBackPressedDispatcher, fullscreen: OnBackPressedCallback) {
         //the enabled callback added last goes first
+        dispatcher.addCallback(activity, quickPanel.backCallback)
         dispatcher.addCallback(activity, menuBackCallback)
         dispatcher.addCallback(activity, addressSuggestionsBackCallback)
         //Back on the hint plate opens the bar at the Videos panel; it shows only while nothing else is open
@@ -1458,6 +1560,10 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
      */
     private fun showMenuOverlay(onShown: (() -> Unit)? = null) {
         //the bar covers the page: its search ends
+        if (quickPanel.isOpen) {
+            quickPanel.backCallback.isEnabled = false
+            quickPanel.hide()
+        }
         findInPage.close()
         vb.vActionBar.cancelEditing()
         menuOverlayCapture?.cancel()
