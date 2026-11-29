@@ -8,6 +8,14 @@
     //the key stays out of the address bar
     if (location.hash) history.replaceState(null, '', location.pathname);
     var from = params.get('from') || describeDevice();
+    //卡片模式（#m=card）：多一个“网站名称”输入框，提交时名称 + 换行 + 网址
+    var cardMode = params.get('m') === 'card';
+    var nameRow = document.getElementById('nameRow');
+    var nameInput = document.getElementById('name');
+    if (cardMode && nameRow) {
+        nameRow.hidden = false;
+        if (nameInput) nameInput.placeholder = nameRow.querySelector('input').placeholder;
+    }
 
     function describeDevice() {
         var ua = navigator.userAgent;
@@ -49,6 +57,10 @@
         event.preventDefault();
         var text = textInput.value.trim();
         if (!text) return;
+        if (cardMode && nameInput) {
+            var name = nameInput.value.trim();
+            text = name ? (name + '\n' + text) : text;
+        }
         sendButton.disabled = true;
         fetch('text', {
             method: 'POST',

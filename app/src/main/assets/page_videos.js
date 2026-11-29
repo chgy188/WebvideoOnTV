@@ -265,6 +265,50 @@ function tvBroWatchPageVideos(send, frames) {
         }
     }
 
+    // 站点用 blob/MSE 时资源时间线常常拿不到真正的清单：直接拦 fetch/XHR，记下请求地址与响应类型
+    function sniffRequest(url, contentType) {
+        if (!url || !/^https?:/i.test(String(url))) return;
+        var text = String(url).toLowerCase();
+        var path = text.split(/[?#]/)[0];
+        var ct = String(contentType || '').toLowerCase();
+        var isStream = /\.(m3u8|mpd)([?#]|$)/.test(text) || /\.(mpegurl|dash\+xml)/.test(ct);
+        var isFile = /\.(mp4|flv|webm|m4v|mov|m4s|ts)([?#]|$)/.test(text);
+        if (isStream || isFile) {
+            add(url, isFile, null, ct ? ct : null);
+        }
+    }
+    (function hookNetwork() {
+        try {
+            var f = page.fetch;
+            if (typeof f == 'function') {
+                page.fetch = function(input) {
+                    try { sniffRequest(typeof input == 'string' ? input : (input && input.url)); } catch (e) {}
+                    var p = f.apply(this, arguments);
+                    try {
+                        if (p && p.then) p.then(function(r) {
+                            try { sniffRequest(r.url, r.headers && r.headers.get ? r.headers.get('content-type') : null); } catch (e) {}
+                        });
+                    } catch (e) {}
+                    return p;
+                };
+            }
+            var XHR = page.XMLHttpRequest;
+            if (XHR && XHR.prototype && XHR.prototype.open) {
+                var open = XHR.prototype.open;
+                XHR.prototype.open = function(method, url) {
+                    try {
+                        sniffRequest(url);
+                        var self = this;
+                        self.addEventListener('load', function() {
+                            try { sniffRequest(self.responseURL, self.getResponseHeader('content-type')); } catch (e) {}
+                        });
+                    } catch (e) {}
+                    return open.apply(this, arguments);
+                };
+            }
+        } catch (e) {}
+    })();
+
     try {
         new PerformanceObserver(function(list) {
             list.getEntries().forEach(onResource);

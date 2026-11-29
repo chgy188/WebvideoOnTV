@@ -723,4 +723,5 @@
     <string name="qp_bookmark">收藏本站</string>
     <string name="qp_player">播放器</string>
     <string name="qp_add_card">添加</string>
+    <string name="qp_no_stream">没有检测到可播放的视频流（站点可能用 blob/MSE 加密播放，试试让视频进入全屏播放）</string>
 </resources>

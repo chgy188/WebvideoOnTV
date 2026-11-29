@@ -65,7 +65,7 @@ class AddCardQrPanel(private val activity: AppCompatActivity) {
             }
         }
 
-        val link = "http://$address:$port/#k=$key"
+        val link = "http://$address:$port/#k=$key&m=card"
         val qr: Bitmap = QrBitmap.of(link, moduleSize = 8)
         return LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL

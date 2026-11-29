@@ -18,6 +18,7 @@ class LocalSendPage(private val context: Context, private val tvName: String) {
             "tv" to tvName,
             "open_title" to s(R.string.send_page_open_title),
             "address_hint" to s(R.string.send_page_address_hint),
+            "card_name_hint" to s(R.string.name),
             "send" to s(R.string.send_page_send),
             "files_title" to s(R.string.send_page_files_title),
             "choose_files" to s(R.string.send_page_choose_files),

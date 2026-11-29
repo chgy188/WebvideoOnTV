@@ -1351,7 +1351,10 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     }
 
     /** The videos of the shown page other apps can play: the badge of the bar and the panel */
+    private var pageVideosList: List<PageVideo> = emptyList()
+
     private fun onPageVideosChanged(videos: List<PageVideo>) {
+        pageVideosList = videos
         vb.vActionBar.setPageVideoCount(videos.size)
         vb.vVideosPanel.render(videos)
     }
@@ -1521,6 +1524,12 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 override fun onPlayer() {
                     hide()
                     focusPage()
+                    //没有嗅探到码流时说清楚，而不是弹一个空列表
+                    if (pageVideosList.isEmpty()) {
+                        NotificationView.show(vb.rlRoot, R.drawable.ic_video,
+                            activity.getString(R.string.qp_no_stream))
+                        return
+                    }
                     showPageVideos()
                 }
             }

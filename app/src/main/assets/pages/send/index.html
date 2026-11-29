@@ -108,6 +108,10 @@ progress { width: 100%; margin-top: 8px; }
 
   <form id="textForm">
     <h2>{{open_title}}</h2>
+    <div class="row" id="nameRow" hidden>
+      <input type="text" id="name" name="name" autocomplete="off" autocapitalize="off"
+          maxlength="200" placeholder="{{card_name_hint}}">
+    </div>
     <div class="row">
       <input type="text" id="text" name="text" autocomplete="off" autocapitalize="off" enterkeyhint="send"
           maxlength="2048" placeholder="{{address_hint}}" required>

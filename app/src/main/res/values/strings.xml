@@ -830,4 +830,5 @@
     <string name="qp_bookmark">Bookmark site</string>
     <string name="qp_player">Player</string>
     <string name="qp_add_card">Add</string>
+    <string name="qp_no_stream">No playable stream found (the site may use blob/MSE; try playing the video fullscreen)</string>
 </resources>
