@@ -57,7 +57,7 @@
 
             <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_play_circle" />
 
-            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_player" />
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:id="@+id/tvPlayerLabel" android:text="@string/qp_player" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

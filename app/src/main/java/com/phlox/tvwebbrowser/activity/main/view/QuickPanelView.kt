@@ -5,6 +5,7 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import com.phlox.tvwebbrowser.R
 
@@ -24,8 +25,8 @@ class QuickPanelView @JvmOverloads constructor(
         fun onPageBack(): Boolean
         /** 收藏本站：把当前页加进首页卡片 */
         fun onBookmark()
-        /** 播放器：列出本页嗅探到的视频流，选中即进内置播放器 */
-        fun onPlayer()
+        /** 播放器：列出本页嗅探到的视频流，选中即进内置播放器；[anchor] 是“播放器”这一格 */
+        fun onPlayer(anchor: View)
     }
 
     var callback: Callback? = null
@@ -38,6 +39,7 @@ class QuickPanelView @JvmOverloads constructor(
     private val llPageBack: View
     private val llBookmark: View
     private val llPlayer: View
+    private val tvPlayerLabel: TextView
 
     init {
         LayoutInflater.from(context).inflate(R.layout.view_quick_panel, this, true)
@@ -46,6 +48,7 @@ class QuickPanelView @JvmOverloads constructor(
         llPageBack = findViewById(R.id.llPageBack)
         llBookmark = findViewById(R.id.llBookmark)
         llPlayer = findViewById(R.id.llPlayer)
+        tvPlayerLabel = findViewById(R.id.tvPlayerLabel)
 
         visibility = GONE
         llHome.setOnClickListener { callback?.onHome() }
@@ -54,12 +57,17 @@ class QuickPanelView @JvmOverloads constructor(
             if (callback?.onPageBack() == false) onPageStart?.invoke()
         }
         llBookmark.setOnClickListener { callback?.onBookmark() }
-        llPlayer.setOnClickListener { callback?.onPlayer() }
+        llPlayer.setOnClickListener { callback?.onPlayer(llPlayer) }
     }
 
     val isOpen: Boolean get() = visibility == VISIBLE
 
-    fun show(canGoBack: Boolean, canBookmark: Boolean) {
+    fun show(canGoBack: Boolean, canBookmark: Boolean, videoCount: Int = 0) {
+        tvPlayerLabel.text = if (videoCount > 0) {
+            context.getString(R.string.qp_player) + " ($videoCount)"
+        } else {
+            context.getString(R.string.qp_player)
+        }
         llPageBack.alpha = if (canGoBack) 1f else DISABLED_ALPHA
         llBookmark.alpha = if (canBookmark) 1f else DISABLED_ALPHA
         visibility = VISIBLE

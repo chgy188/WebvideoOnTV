@@ -8,7 +8,7 @@ import com.phlox.tvwebbrowser.webengine.ErrorPageTemplate
  * The files of the page of the TV in the local network (`assets/pages/send`), the page in the language of the TV.
  * @param context the activity: its strings are in the language of the app
  */
-class LocalSendPage(private val context: Context, private val tvName: String) {
+class LocalSendPage(private val context: Context, private val tvName: String, private val cardMode: Boolean = false) {
     private val html by lazy {
         val template = read("pages/send/index.html")
         val strings = mapOf(
@@ -31,7 +31,8 @@ class LocalSendPage(private val context: Context, private val tvName: String) {
             "cancelled" to s(R.string.send_page_cancelled),
             "failed" to s(R.string.send_page_failed),
             "bad_key" to s(R.string.send_page_bad_key),
-            "offline" to s(R.string.send_page_offline)
+            "offline" to s(R.string.send_page_offline),
+            "card" to if (cardMode) "1" else ""
         )
         ErrorPageTemplate.fill(template, strings).toByteArray()
     }

@@ -1436,6 +1436,20 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         }
     }
 
+    /** 面板“播放器”弹出的流列表：和原顶栏 Videos 下拉一样，选中一条就进内置 ExoPlayer */
+    private fun showPlayerListDialog(videos: List<PageVideo>) {
+        val labels = videos.map { PageVideoRowText.caption(it) }.toTypedArray()
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.videos_on_page)
+            .setItems(labels) { _, which ->
+                val video = videos.getOrNull(which) ?: return@setItems
+                val playing = isPageMedia(video)
+                openBuiltInPlayer(video, if (playing) mediaPosition() else 0.0, pageMedia = playing)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
     /** 卡片菜单：编辑 / 左移 / 右移 / 删除（删除要确认） */
     private fun showHomeCardMenu(link: com.phlox.tvwebbrowser.model.HomePageLink) {
         val items = arrayOf(activity.getString(R.string.edit), activity.getString(R.string.move_left),
@@ -1521,7 +1535,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                     addCurrentPageToHome()
                 }
 
-                override fun onPlayer() {
+                override fun onPlayer(anchor: View) {
                     hide()
                     focusPage()
                     //没有嗅探到码流时说清楚，而不是弹一个空列表
@@ -1530,7 +1544,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                             activity.getString(R.string.qp_no_stream))
                         return
                     }
-                    showPageVideos()
+                    showPlayerListDialog(pageVideosList)
                 }
             }
             vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
@@ -1542,7 +1556,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         val state = controller.currentTabState.value
         if (!state.hasTab) return
         quickPanel.backCallback.isEnabled = true
-        quickPanel.show(state.canGoBack, state.url.startsWith("http"))
+        quickPanel.show(state.canGoBack, state.url.startsWith("http"), pageVideosList.size)
         quickPanel.requestFocus()
     }
 

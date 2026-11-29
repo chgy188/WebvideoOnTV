@@ -35,7 +35,7 @@ class AddCardQrPanel(private val activity: AppCompatActivity) {
     fun createView(onCard: (title: String, url: String) -> Unit): View {
         val key = SendLinks.newKey()
         this.key = key
-        val page = LocalSendPage(activity, tvName())
+        val page = LocalSendPage(activity, tvName(), cardMode = true)
         val settings = SendSettings(activity, AppContext.provideConfig().prefs)
 
         val host = object : LocalSendServer.Host {

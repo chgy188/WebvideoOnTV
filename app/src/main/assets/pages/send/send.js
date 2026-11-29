@@ -9,12 +9,14 @@
     if (location.hash) history.replaceState(null, '', location.pathname);
     var from = params.get('from') || describeDevice();
     //卡片模式（#m=card）：多一个“网站名称”输入框，提交时名称 + 换行 + 网址
-    var cardMode = params.get('m') === 'card';
+    var cardMode = params.get('m') === 'card' || document.body.dataset.card === '1';
     var nameRow = document.getElementById('nameRow');
     var nameInput = document.getElementById('name');
     if (cardMode && nameRow) {
         nameRow.hidden = false;
-        if (nameInput) nameInput.placeholder = nameRow.querySelector('input').placeholder;
+        //卡片模式只关心名称和网址，发文件那一节收起来
+        var filesSection = document.querySelector('#files') && document.querySelector('#files').closest('section');
+        if (filesSection) filesSection.hidden = true;
     }
 
     function describeDevice() {
