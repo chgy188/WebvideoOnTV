@@ -22,7 +22,8 @@ class QuickPanelView @JvmOverloads constructor(
         fun onCloseSite()
         /** @return true 表示真的返回了；false 表示已到页面起点 */
         fun onPageBack(): Boolean
-        fun onSwitchPage()
+        /** 收藏本站：把当前页加进首页卡片 */
+        fun onBookmark()
     }
 
     var callback: Callback? = null
@@ -33,14 +34,14 @@ class QuickPanelView @JvmOverloads constructor(
     private val llHome: View
     private val llCloseSite: View
     private val llPageBack: View
-    private val llSwitchPage: View
+    private val llBookmark: View
 
     init {
         LayoutInflater.from(context).inflate(R.layout.view_quick_panel, this, true)
         llHome = findViewById(R.id.llHome)
         llCloseSite = findViewById(R.id.llCloseSite)
         llPageBack = findViewById(R.id.llPageBack)
-        llSwitchPage = findViewById(R.id.llSwitchPage)
+        llBookmark = findViewById(R.id.llBookmark)
 
         visibility = GONE
         llHome.setOnClickListener { callback?.onHome() }
@@ -48,14 +49,14 @@ class QuickPanelView @JvmOverloads constructor(
         llPageBack.setOnClickListener {
             if (callback?.onPageBack() == false) onPageStart?.invoke()
         }
-        llSwitchPage.setOnClickListener { callback?.onSwitchPage() }
+        llBookmark.setOnClickListener { callback?.onBookmark() }
     }
 
     val isOpen: Boolean get() = visibility == VISIBLE
 
-    fun show(canGoBack: Boolean, canSwitch: Boolean) {
+    fun show(canGoBack: Boolean, canBookmark: Boolean) {
         llPageBack.alpha = if (canGoBack) 1f else DISABLED_ALPHA
-        llSwitchPage.alpha = if (canSwitch) 1f else DISABLED_ALPHA
+        llBookmark.alpha = if (canBookmark) 1f else DISABLED_ALPHA
         visibility = VISIBLE
         requestFocus()
         llPageBack.requestFocus()

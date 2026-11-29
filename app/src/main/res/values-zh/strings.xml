@@ -720,4 +720,5 @@
     <string name="qp_current_page">%s（当前）</string>
     <string name="exit_again">再按一次返回退出</string>
     <string name="tab_limit">最多同时打开 %d 个页面，请先关闭一个</string>
+    <string name="qp_bookmark">收藏本站</string>
 </resources>

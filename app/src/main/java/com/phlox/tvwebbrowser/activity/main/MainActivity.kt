@@ -797,8 +797,17 @@ class MainActivity : AppCompatActivity(), BrowserShell.Host {
         return true
     }
 
+    /**
+     * 改造版只有一页：不再开新标签，链接直接在当前页打开（全屏铺满）。
+     * 只有当前没有任何页时，才真的建第一页。
+     */
     override fun openInNewTab(url: String, index: Int): BrowserTab? {
-        if (refuseWhenTabsFull()) return null
+        val current = controller.currentTab.value
+        if (current != null) {
+            controller.navigate(url)
+            shell.showPage()
+            return current
+        }
         val tab = controller.openInNewTab(url, index, navigateImmediately = true) ?: return null
         shell.showPage()
         return tab
@@ -845,8 +854,8 @@ class MainActivity : AppCompatActivity(), BrowserShell.Host {
     }
 
     private fun openInNewTabAfterCurrent(url: String) {
-        controller.openInNewTabAfterCurrent(url, navigateImmediately = true) ?: return
-        shell.showPage()
+        //同 openInNewTab：始终留在当前页
+        openInNewTab(url, controller.tabsStates.size)
     }
 
     private fun onBrowserUiEvent(event: BrowserUiEvent) {

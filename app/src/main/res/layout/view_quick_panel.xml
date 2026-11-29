@@ -44,12 +44,12 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/llSwitchPage"
+            android:id="@+id/llBookmark"
             style="@style/Widget.TVBro.QuickPanelItem">
 
-            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_globe" />
+            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_star" />
 
-            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_switch_page" />
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_bookmark" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

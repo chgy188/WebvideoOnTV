@@ -827,4 +827,5 @@
     <string name="qp_current_page">%s (current)</string>
     <string name="exit_again">Press Back again to exit</string>
     <string name="tab_limit">%d pages at most: close one first</string>
+    <string name="qp_bookmark">Bookmark site</string>
 </resources>

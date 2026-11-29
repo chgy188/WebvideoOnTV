@@ -98,6 +98,8 @@ import kotlinx.coroutines.launch
 class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Callback {
     companion object {
         private val TAG = TvShell::class.java.simpleName
+        /** 改造版不要浏览器顶部那一排（地址栏 + 标签栏） */
+        const val TOP_BAR_ENABLED = false
     }
 
     private val activity = host.activity
@@ -1134,7 +1136,8 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     //after the listeners: properties are initialized in their order
     init {
         vb.ivMiniatures.visibility = View.INVISIBLE
-        vb.rlActionBar.visibility = View.INVISIBLE
+        //改造版：不要顶部工具栏（地址栏/标签栏），功能全在返回键面板上
+        vb.rlActionBar.visibility = View.GONE
         vb.progressBar.visibility = View.GONE
 
         vb.vTabs.listener = tabsListener
@@ -1425,8 +1428,9 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                     return ok
                 }
 
-                override fun onSwitchPage() {
-                    showSwitchPageList()
+                override fun onBookmark() {
+                    hide()
+                    addCurrentPageToHome()
                 }
             }
             vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
@@ -1438,7 +1442,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         val state = controller.currentTabState.value
         if (!state.hasTab) return
         quickPanel.backCallback.isEnabled = true
-        quickPanel.show(state.canGoBack, controller.tabsStates.size > 1)
+        quickPanel.show(state.canGoBack, state.url.startsWith("http"))
         quickPanel.requestFocus()
     }
 
@@ -1491,10 +1495,9 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     private val menuBackCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
             if (quickPanel.isOpen) {
-                //面板收起时把地址栏给出来，遥控器随时能改地址、换页
                 quickPanel.backCallback.isEnabled = false
                 quickPanel.hide()
-                showMenuOverlay()
+                focusPage()
                 return
             }
             if (vb.rlActionBar.isVisible) {
@@ -1559,6 +1562,11 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
      * instead of giving the focus to the address
      */
     private fun showMenuOverlay(onShown: (() -> Unit)? = null) {
+        //改造版顶部工具栏已停用：Up 键/首页不再拉起地址栏
+        if (!TOP_BAR_ENABLED) {
+            onShown?.invoke()
+            return
+        }
         //the bar covers the page: its search ends
         if (quickPanel.isOpen) {
             quickPanel.backCallback.isEnabled = false
