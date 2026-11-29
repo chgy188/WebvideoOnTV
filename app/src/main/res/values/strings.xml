@@ -816,7 +816,7 @@
     <string name="delete_bookmark_confirm">Delete “%s” from the home page?</string>
     <string name="qr_add_card_short">Scan</string>
     <string name="qr_add_card_title">Add a card from your phone</string>
-    <string name="qr_add_card_hint">Scan the code with your phone, type “name URL” in the page it opens (for example: YouTube https://www.youtube.com), and the card fills this window.</string>
+    <string name="qr_add_card_hint">Scan the QR code, then send two lines: the site name, then its URL. The card is saved and this window closes at once.</string>
     <string name="qr_add_card_no_network">The TV is not on a local network, so it can not show the code: type the card on the TV.</string>
     <string name="qp_home">Home</string>
     <string name="qp_close_site">Close site</string>
@@ -828,4 +828,6 @@
     <string name="exit_again">Press Back again to exit</string>
     <string name="tab_limit">%d pages at most: close one first</string>
     <string name="qp_bookmark">Bookmark site</string>
+    <string name="qp_player">Player</string>
+    <string name="qp_add_card">Add</string>
 </resources>

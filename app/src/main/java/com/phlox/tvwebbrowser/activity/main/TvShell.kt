@@ -37,7 +37,9 @@ import com.phlox.tvwebbrowser.Config
 import com.phlox.tvwebbrowser.TVBro
 import com.phlox.tvwebbrowser.R
 import com.phlox.tvwebbrowser.activity.PictureInPictureActivity
+import com.phlox.tvwebbrowser.activity.main.dialogs.favorites.FavoriteEditorDialog
 import com.phlox.tvwebbrowser.activity.main.view.ActionBar
+import com.phlox.tvwebbrowser.activity.main.view.HomeCardsView
 import com.phlox.tvwebbrowser.activity.main.view.BookmarksPanelView
 import com.phlox.tvwebbrowser.activity.main.view.ClearDownloadsDialog
 import com.phlox.tvwebbrowser.activity.main.view.PopupMenuView
@@ -1141,6 +1143,10 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         vb.progressBar.visibility = View.GONE
 
         vb.vTabs.listener = tabsListener
+        //首页卡片墙的数据源：书签变化后立即重画
+        lifecycleScope.launch {
+            controller.homePageLinks.links.collect { homeCards.submit(it) }
+        }
 
         vb.vActionBar.callback = this
         vb.vActionBar.setSuggestions(addressSuggestions, vb.vAddressSuggestions)
@@ -1300,6 +1306,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                     tabByTitleIndex(vb.vTabs.current) == controller.currentTab.value)) {
             vb.vActionBar.setAddressBoxText(state.url)
         }
+        updateHomeCards(state)
     }
 
     private var cursorModesJob: Job? = null
@@ -1402,6 +1409,81 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     }
 
     /** 返回键控制面板：主页 / 关闭本站 / 页面返回 / 其它页面 */
+    /** 首页卡片墙（原生控件，不是网页）：3×2 格子，方向键移焦点，OK 打开/新增，菜单键开卡片菜单 */
+    private val homeCards: HomeCardsView by lazy {
+        HomeCardsView(activity).apply {
+            elevation = 4f * activity.resources.displayMetrics.density
+            callback = object : HomeCardsView.Callback {
+                override fun onOpen(link: com.phlox.tvwebbrowser.model.HomePageLink) {
+                    host.navigate(link.url)
+                }
+
+                override fun onCardMenu(link: com.phlox.tvwebbrowser.model.HomePageLink, anchor: View) {
+                    showHomeCardMenu(link)
+                }
+
+                override fun onAdd(anchor: View) = editHomeCard(null)
+
+                override fun onAddMenu(anchor: View) = editHomeCard(null)
+            }
+            vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+    }
+
+    /** 卡片菜单：编辑 / 左移 / 右移 / 删除（删除要确认） */
+    private fun showHomeCardMenu(link: com.phlox.tvwebbrowser.model.HomePageLink) {
+        val items = arrayOf(activity.getString(R.string.edit), activity.getString(R.string.move_left),
+            activity.getString(R.string.move_right), activity.getString(R.string.delete))
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.bookmarks)
+            .setItems(items) { _, which ->
+                when (which) {
+                    0 -> editHomeCard(link)
+                    1 -> controller.modelScope.launch { controller.homePageLinks.move(link, -1) }
+                    2 -> controller.modelScope.launch { controller.homePageLinks.move(link, 1) }
+                    3 -> AlertDialog.Builder(activity)
+                        .setMessage(activity.getString(R.string.delete_bookmark_confirm, link.title))
+                        .setPositiveButton(R.string.delete) { _, _ ->
+                            controller.modelScope.launch { controller.homePageLinks.remove(link) }
+                        }
+                        .setNegativeButton(R.string.cancel, null)
+                        .show()
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    /** 新增（link == null）或编辑一张卡片；新增时弹窗里直接带二维码 */
+    private fun editHomeCard(link: com.phlox.tvwebbrowser.model.HomePageLink?) {
+        val item = FavoriteItem()
+        if (link != null) {
+            item.id = link.favoriteId ?: 0L
+            item.title = link.title
+            item.url = link.url
+            item.favicon = link.favicon
+        }
+        FavoriteEditorDialog(activity, object : FavoriteEditorDialog.Callback {
+            override fun onDone(item: FavoriteItem) {
+                controller.modelScope.launch { controller.homePageLinks.onBookmarkEdited(item) }
+            }
+        }, item).show()
+    }
+
+    /** 首页是否该由卡片墙接管 */
+    private fun updateHomeCards(state: CurrentTabState) {
+        val atHome = !state.hasTab || HomePageUrl.isHomePage(state.url, AppContext.provideConfig())
+        val covered = fullscreen || vb.vPlayerScreen.isOpen || vb.vVideoChoice.isOpen ||
+                listOf(vb.vDownloadsScreen, vb.vHistoryScreen, vb.vSendScreen, vb.vSettingsScreen,
+                    vb.vBookmarksPanel, vb.vDownloadsPanel, vb.vVideosPanel, vb.vSitePanel,
+                    vb.vTabMenu, vb.vPopupMenu, vb.vCursorMenu).any { it.isVisible }
+        if (atHome && !covered && !quickPanel.isOpen) {
+            homeCards.showAndFocus()
+        } else {
+            homeCards.hideCards()
+        }
+    }
+
     private val quickPanel: QuickPanelView by lazy {
         QuickPanelView(activity).apply {
             elevation = 8f * activity.resources.displayMetrics.density
@@ -1431,6 +1513,12 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 override fun onBookmark() {
                     hide()
                     addCurrentPageToHome()
+                }
+
+                override fun onPlayer() {
+                    hide()
+                    focusPage()
+                    showPageVideos()
                 }
             }
             vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))

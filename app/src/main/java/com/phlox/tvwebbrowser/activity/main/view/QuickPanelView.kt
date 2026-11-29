@@ -24,6 +24,8 @@ class QuickPanelView @JvmOverloads constructor(
         fun onPageBack(): Boolean
         /** 收藏本站：把当前页加进首页卡片 */
         fun onBookmark()
+        /** 播放器：列出本页嗅探到的视频流，选中即进内置播放器 */
+        fun onPlayer()
     }
 
     var callback: Callback? = null
@@ -35,6 +37,7 @@ class QuickPanelView @JvmOverloads constructor(
     private val llCloseSite: View
     private val llPageBack: View
     private val llBookmark: View
+    private val llPlayer: View
 
     init {
         LayoutInflater.from(context).inflate(R.layout.view_quick_panel, this, true)
@@ -42,6 +45,7 @@ class QuickPanelView @JvmOverloads constructor(
         llCloseSite = findViewById(R.id.llCloseSite)
         llPageBack = findViewById(R.id.llPageBack)
         llBookmark = findViewById(R.id.llBookmark)
+        llPlayer = findViewById(R.id.llPlayer)
 
         visibility = GONE
         llHome.setOnClickListener { callback?.onHome() }
@@ -50,6 +54,7 @@ class QuickPanelView @JvmOverloads constructor(
             if (callback?.onPageBack() == false) onPageStart?.invoke()
         }
         llBookmark.setOnClickListener { callback?.onBookmark() }
+        llPlayer.setOnClickListener { callback?.onPlayer() }
     }
 
     val isOpen: Boolean get() = visibility == VISIBLE
