@@ -1143,10 +1143,6 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         vb.progressBar.visibility = View.GONE
 
         vb.vTabs.listener = tabsListener
-        //首页卡片墙的数据源：书签变化后立即重画
-        lifecycleScope.launch {
-            controller.homePageLinks.links.collect { homeCards.submit(it) }
-        }
 
         vb.vActionBar.callback = this
         vb.vActionBar.setSuggestions(addressSuggestions, vb.vAddressSuggestions)
@@ -1427,6 +1423,13 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 override fun onAddMenu(anchor: View) = editHomeCard(null)
             }
             vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+    }
+
+    //必须放在 homeCards 之后：Kotlin 属性按书写顺序初始化，早于它的 init 里访问会拿到 null 的 lazy
+    init {
+        lifecycleScope.launch {
+            controller.homePageLinks.links.collect { homeCards.submit(it) }
         }
     }
 
