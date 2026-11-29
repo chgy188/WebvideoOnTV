@@ -278,6 +278,11 @@ function tvBroWatchPageVideos(send, frames) {
         }
     }
     (function hookNetwork() {
+        // GeckoView 的内容脚本里 page 是 wrappedJSObject，改它的 fetch/XHR 会打断页面自己的请求
+        // （首页数据接口直接报失败、播放也起不来），所以只在 WebView（page 就是 window）里挂钩
+        var wrapped = false;
+        try { wrapped = !!(window.wrappedJSObject && window.wrappedJSObject !== window); } catch (e) {}
+        if (wrapped) return;
         try {
             var f = page.fetch;
             if (typeof f == 'function') {
