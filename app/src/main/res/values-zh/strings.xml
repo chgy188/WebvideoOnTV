@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">TV Bro：电视网页浏览器</string>
+  <string name="app_name">云雀浏览器</string>
   <string name="error">错误</string>
   <string name="ok">OK</string>
   <string name="url_prompt">输入搜索查询文字或网址</string>
