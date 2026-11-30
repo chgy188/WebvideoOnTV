@@ -22,7 +22,7 @@ function tvBroWatchPageVideos(send, frames) {
     var timer = null;
     var lastSent = '';
 
-    function add(url, element, info, type) {
+    function add(url, element, info, type, title) {
         if (!url || !/^https?:/i.test(url)) return;
         var known = found[url];
         var changed = false;
@@ -34,6 +34,10 @@ function tvBroWatchPageVideos(send, frames) {
         }
         if (element && !known.element) {
             known.element = true;
+            changed = true;
+        }
+        if (title && !known.video_title) {
+            known.video_title = String(title);
             changed = true;
         }
         if (type && !known.type) {
@@ -96,6 +100,48 @@ function tvBroWatchPageVideos(send, frames) {
         }, []);
     }
 
+
+    // YouTube 用 blob/MSE 自己播，页面里没有别的播放器能用的地址；但播放器的初始数据里带着
+    // 已签名的渐进式 mp4（画面和音轨在一起，itag 18/22），把它报给 app，内置 ExoPlayer 就能放
+    var lastYouTubeHref = '';
+    function scanYouTube() {
+        if (!/(^|\.)youtube\.com$/i.test(location.hostname)) return;
+        if (location.href == lastYouTubeHref) return;
+        var pr = null;
+        try { pr = window.wrappedJSObject ? window.wrappedJSObject.ytInitialPlayerResponse : window.ytInitialPlayerResponse; } catch (e) {}
+        if (!pr) {
+            try {
+                var scripts = document.getElementsByTagName('script');
+                for (var i = 0; i < scripts.length && i < 60; i++) {
+                    var text = scripts[i].textContent || '';
+                    var at = text.indexOf('ytInitialPlayerResponse');
+                    if (at < 0) continue;
+                    var start = text.indexOf('{', at);
+                    if (start < 0) continue;
+                    var end = text.lastIndexOf('}');
+                    if (end > start) { pr = JSON.parse(text.substring(start, end + 1)); break; }
+                }
+            } catch (e) {}
+        }
+        if (!pr) return;
+        lastYouTubeHref = location.href;
+        var data = pr.streamingData;
+        if (!data) return;
+        var muxed = [];
+        (data.formats || []).forEach(function(f) {
+            if (f && f.url && /^video\/mp4/i.test(String(f.mimeType || ''))) muxed.push(f);
+        });
+        muxed.sort(function(a, b) { return (b.height || 0) - (a.height || 0); });
+        if (!muxed.length) return;
+        var best = muxed[0];
+        var title = pr.videoDetails && pr.videoDetails.title;
+        var seconds = Number(pr.videoDetails && pr.videoDetails.lengthSeconds);
+        add(best.url, true, {
+            width: best.width, height: best.height,
+            duration: isFinite(seconds) && seconds > 0 ? seconds : null
+        }, 'video/mp4', title);
+    }
+
     function scanElements() {
         var videos = all('video');
         var tracks = [];
@@ -110,6 +156,7 @@ function tvBroWatchPageVideos(send, frames) {
         trackSubtitles = tracks;
         scanPlayerConfigs();
         scanPlayerApis();
+        scanYouTube();
         updateSubtitles();
     }
 

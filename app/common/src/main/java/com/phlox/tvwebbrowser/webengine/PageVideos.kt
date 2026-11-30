@@ -109,7 +109,15 @@ data class PageVideoMatch(val video: PageVideo?, val choices: List<PageVideo> = 
             source.src?.let { src -> frameVideos.firstOrNull { it.url == src }?.let { return PageVideoMatch(it) } }
             if (!source.mse) return NONE
             val streams = frameVideos.filter { it.kind != PageVideo.Kind.FILE }
-            if (streams.size <= 1) return PageVideoMatch(streams.singleOrNull())
+            if (streams.size <= 1) {
+                streams.singleOrNull()?.let { return PageVideoMatch(it) }
+                // 站点自己用 MSE 播、又给了我们它那份渐进式 mp4 的情况（YouTube）：帧里只有一个这样的文件
+                val files = frameVideos.filter { it.kind == PageVideo.Kind.FILE }
+                if (files.size == 1) return PageVideoMatch(files.single())
+                if (files.isEmpty()) return NONE
+                val fitting = files.filter { it.duration != null && duration != null && fits(it.duration, duration) }
+                return PageVideoMatch(fitting.singleOrNull(), files)
+            }
             val durations = streams.map { durationOf(it, playlists) }
             val known = streams.mapIndexed { i, stream -> durations[i]?.let { stream.copy(duration = it) } ?: stream }
             if (duration == null) return PageVideoMatch(null, known)

@@ -40,6 +40,7 @@ import com.phlox.tvwebbrowser.activity.PictureInPictureActivity
 import com.phlox.tvwebbrowser.activity.main.dialogs.favorites.FavoriteEditorDialog
 import com.phlox.tvwebbrowser.activity.main.view.ActionBar
 import com.phlox.tvwebbrowser.activity.main.view.HomeCardsView
+import com.phlox.tvwebbrowser.activity.main.view.PageLoadingView
 import com.phlox.tvwebbrowser.activity.main.view.BookmarksPanelView
 import com.phlox.tvwebbrowser.activity.main.view.ClearDownloadsDialog
 import com.phlox.tvwebbrowser.activity.main.view.PopupMenuView
@@ -1315,6 +1316,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
             vb.vActionBar.setAddressBoxText(state.url)
         }
         updateHomeCards(state)
+        updatePageLoading(state)
     }
 
     private var cursorModesJob: Job? = null
@@ -1442,6 +1444,25 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
             uiHandler.postDelayed(progressBarHideRunnable, 1000)
         } else {
             uiHandler.postDelayed(progressBarHideRunnable, 5000)
+        }
+    }
+
+    /** 打开网站时的加载提示：转圈 + 「正在打开 xxx」，避免慢站点看起来没反应 */
+    private val pageLoading: PageLoadingView by lazy {
+        PageLoadingView(activity).apply {
+            elevation = 10f * activity.resources.displayMetrics.density
+            vb.rlRoot.addView(this, ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+    }
+
+    private fun updatePageLoading(state: CurrentTabState) {
+        val atHome = !state.hasTab || HomePageUrl.isHomePage(state.url, AppContext.provideConfig())
+        if (state.loading && state.hasTab && !atHome) {
+            val name = state.host.ifEmpty { state.title }.ifEmpty { state.url }
+            pageLoading.show(activity.getString(R.string.loading_page_opening, name))
+        } else {
+            pageLoading.hide()
         }
     }
 

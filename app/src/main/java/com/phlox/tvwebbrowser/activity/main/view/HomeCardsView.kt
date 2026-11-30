@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 首页卡片墙：3×2 格子、纯原生控件（不是网页），遥控器方向键移动高亮，OK 打开/新增，菜单键开卡片菜单。
+ * 首页卡片墙：3×3 格子、纯原生控件（不是网页），遥控器方向键移动高亮，OK 打开/新增，菜单键开卡片菜单。
  * 数据和增删改都交给 TvShell；这里只管画和焦点。
  */
 class HomeCardsView @JvmOverloads constructor(
@@ -43,7 +43,7 @@ class HomeCardsView @JvmOverloads constructor(
 
     private data class Slot(val link: HomePageLink?, val view: View)
 
-    private val rows = arrayOfNulls<LinearLayout>(2)
+    private val rows = arrayOfNulls<LinearLayout>(3)
     private var slots: List<Slot> = emptyList()
     private var focusIndex = 0
     private var page = 0
@@ -60,25 +60,25 @@ class HomeCardsView @JvmOverloads constructor(
     init {
         isFocusable = true
         isFocusableInTouchMode = true
-        setBackgroundColor(COLOR_BG)
+        addView(FlowingBackdropView(context), LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         val column = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
             gravity = Gravity.CENTER
-            setPadding(dp(72), dp(24), dp(72), dp(24))
+            setPadding(dp(56), dp(18), dp(56), dp(18))
         }
-        for (r in 0..1) {
+        for (r in 0..2) {
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
                 layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(CARD_HEIGHT_DP)
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
                 )
             }
             rows[r] = row
             column.addView(row)
-            if (r == 0) column.addView(View(context).apply {
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(14))
+            if (r < 2) column.addView(View(context).apply {
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(10))
             })
         }
         addView(column)
@@ -224,19 +224,22 @@ class HomeCardsView @JvmOverloads constructor(
             setImageResource(R.drawable.ic_globe)
             setColorFilter(COLOR_SUB)
             contentDescription = link.title
+            setPadding(dp(4), dp(4), dp(4), dp(4))
         }
-        //显式给定图标尺寸，绝不让它按卡片宽高拉伸
-        cell.addView(icon, LinearLayout.LayoutParams(dp(ICON_DP), dp(ICON_DP)).apply {
+        //图标吃掉卡片里除标题外的全部空间
+        cell.addView(icon, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+        ).apply {
             gravity = Gravity.CENTER_HORIZONTAL
         })
         cell.addView(TextView(context).apply {
             text = link.title.ifEmpty { hostOf(link.url) }
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             gravity = Gravity.CENTER
-            maxLines = 2
+            maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
-            setPadding(0, dp(10), 0, 0)
+            setPadding(0, dp(6), 0, 0)
         })
         loadIcon(link, icon)
         return cell
@@ -294,10 +297,7 @@ class HomeCardsView @JvmOverloads constructor(
     ).toInt()
 
     companion object {
-        private const val SLOTS_PER_PAGE = 6
-        private const val CARD_HEIGHT_DP = 210
-        private const val ICON_DP = 48
-        private val COLOR_BG = Color.parseColor("#101114")
+        private const val SLOTS_PER_PAGE = 9
         private val COLOR_CARD = Color.parseColor("#22262C")
         private val COLOR_CARD_FOCUS = Color.parseColor("#274A78")
         private val COLOR_ACCENT = Color.parseColor("#4C9AFF")

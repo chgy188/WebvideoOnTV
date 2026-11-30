@@ -103,7 +103,10 @@ class NativePlayer(context: Context) {
         this.player = player
         if (ownFrameRate) player.videoChangeFrameRateStrategy = C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_OFF
         player.addListener(listener)
-        val item = MediaItem.Builder().setUri(video.url).setMimeType(mimeType(video.kind))
+        // YouTube 的渐进式地址是 /videoplayback（没有扩展名），按 MP4 交给 ExoPlayer
+        val mime = mimeType(video.kind)
+            ?: if (video.url.contains("googlevideo.com/videoplayback")) MimeTypes.VIDEO_MP4 else null
+        val item = MediaItem.Builder().setUri(video.url).setMimeType(mime)
             .setSubtitleConfigurations(subtitleConfigurations(video))
             .build()
         player.setMediaItem(item, (startPosition * 1000).toLong().coerceAtLeast(0))
