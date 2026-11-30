@@ -1278,6 +1278,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     private var renderedTabIdentity: Int? = null
     /** tab + 去掉 fragment 的地址：变了就说明换页了 */
     private var renderedPageKey: String? = null
+    private var pageWasLoading = false
 
     override fun render(state: CurrentTabState) {
         findInPage.onPage(state.tabIdentity, state.url, state.loading)
@@ -1299,7 +1300,11 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
             //换页/换片：旧的媒体信息立刻作废，播放器列表面板只认当前页新报上来的
             renderedPageKey = page
             clearPageVideosForNewPage()
+        } else if (state.loading && !pageWasLoading) {
+            //同一地址重新加载（站内换集常用这招）：也把上一集的码流清掉
+            clearPageVideosForNewPage()
         }
+        pageWasLoading = state.loading
         if (tabChanged) {
             onRenderedTabChanged()
         }
@@ -1365,6 +1370,8 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         pageVideosList = emptyList()
         vb.vActionBar.setPageVideoCount(0)
         vb.vVideosPanel.render(emptyList())
+        //引擎里也清：PageVideoList 的 order/frames 不清，新页面会把上一页的码流一起报上来
+        controller.currentTab.value?.webEngine?.pageVideosSupport?.resetPageVideos()
     }
 
     private fun onPageVideosChanged(videos: List<PageVideo>) {
@@ -1507,13 +1514,24 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
 
     /** 新增（link == null）或编辑一张卡片；新增时弹窗里直接带二维码 */
     private fun editHomeCard(link: com.phlox.tvwebbrowser.model.HomePageLink?) {
-        val item = FavoriteItem()
-        if (link != null) {
-            item.id = link.favoriteId ?: 0L
-            item.title = link.title
-            item.url = link.url
-            item.favicon = link.favicon
+        if (link?.favoriteId == null) {
+            showCardEditor(FavoriteItem())
+            return
         }
+        //编辑必须取出库里的整条记录：只带 id/title/url 新建对象会把 parent=0、home_page_bookmark=false
+        //一起写回去，卡片就被“清空”（掉出首页文件夹）了
+        val id = link.favoriteId!!
+        lifecycleScope.launch {
+            showCardEditor(TVBro.container.data.favorites.findById(id) ?: FavoriteItem().apply {
+                this.id = id
+                title = link.title
+                url = link.url
+                favicon = link.favicon
+            })
+        }
+    }
+
+    private fun showCardEditor(item: FavoriteItem) {
         FavoriteEditorDialog(activity, object : FavoriteEditorDialog.Callback {
             override fun onDone(item: FavoriteItem) {
                 controller.modelScope.launch { controller.homePageLinks.onBookmarkEdited(item) }
@@ -1547,11 +1565,6 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 override fun onHome() {
                     hide()
                     host.navigate(Config.HOME_PAGE_URL)
-                }
-
-                override fun onCloseSite() {
-                    hide()
-                    controller.currentTab.value?.let { closeTabInPlace(it) }
                 }
 
                 override fun onPageBack(): Boolean {

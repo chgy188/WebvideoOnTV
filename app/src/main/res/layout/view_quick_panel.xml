@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 返回键的控制面板：主页 / 关闭本站 / 页面返回 / 其它页面，面板外不响应点击 -->
+<!-- 返回键的控制面板：主页 / 页面返回 / 播放器 / 加到首页（最右） -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -26,15 +26,6 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/llCloseSite"
-            style="@style/Widget.TVBro.QuickPanelItem">
-
-            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_close" />
-
-            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_close_site" />
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/llPageBack"
             style="@style/Widget.TVBro.QuickPanelItem">
 
@@ -44,20 +35,20 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/llBookmark"
-            style="@style/Widget.TVBro.QuickPanelItem">
-
-            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_star" />
-
-            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_bookmark" />
-        </LinearLayout>
-        <LinearLayout
             android:id="@+id/llPlayer"
             style="@style/Widget.TVBro.QuickPanelItem">
 
             <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_play_circle" />
 
             <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:id="@+id/tvPlayerLabel" android:text="@string/qp_player" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/llBookmark"
+            style="@style/Widget.TVBro.QuickPanelItem">
+
+            <ImageView style="@style/Widget.TVBro.QuickPanelIcon" android:src="@drawable/ic_star" />
+
+            <TextView style="@style/Widget.TVBro.QuickPanelLabel" android:text="@string/qp_bookmark" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

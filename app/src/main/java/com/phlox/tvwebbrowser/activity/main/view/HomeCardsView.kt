@@ -194,15 +194,16 @@ class HomeCardsView @JvmOverloads constructor(
 
     private fun styleCard(view: View, focused: Boolean) {
         val bg = GradientDrawable().apply {
-            cornerRadius = dp(12).toFloat()
+            cornerRadius = dp(14).toFloat()
             setColor(if (focused) COLOR_CARD_FOCUS else COLOR_CARD)
-            if (focused) setStroke(dp(3), COLOR_ACCENT)
+            if (focused) setStroke(dp(4), COLOR_ACCENT)
         }
         view.background = bg
+        view.elevation = if (focused) dp(14).toFloat() else 0f
         if (focused) {
-            view.animate().scaleX(1.02f).scaleY(1.02f).setDuration(120).start()
+            view.animate().scaleX(1.07f).scaleY(1.07f).setDuration(130).start()
         } else {
-            view.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+            view.animate().scaleX(1f).scaleY(1f).setDuration(130).start()
         }
     }
 
@@ -218,13 +219,16 @@ class HomeCardsView @JvmOverloads constructor(
             setOnLongClickListener { callback?.onCardMenu(link, this); true }
         }
         val icon = ImageView(context).apply {
-            layoutParams = LinearLayout.LayoutParams(dp(ICON_DP), dp(ICON_DP))
             scaleType = ImageView.ScaleType.FIT_CENTER
+            adjustViewBounds = false
             setImageResource(R.drawable.ic_globe)
             setColorFilter(COLOR_SUB)
             contentDescription = link.title
         }
-        cell.addView(icon)
+        //显式给定图标尺寸，绝不让它按卡片宽高拉伸
+        cell.addView(icon, LinearLayout.LayoutParams(dp(ICON_DP), dp(ICON_DP)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+        })
         cell.addView(TextView(context).apply {
             text = link.title.ifEmpty { hostOf(link.url) }
             setTextColor(Color.WHITE)
@@ -292,10 +296,10 @@ class HomeCardsView @JvmOverloads constructor(
     companion object {
         private const val SLOTS_PER_PAGE = 6
         private const val CARD_HEIGHT_DP = 210
-        private const val ICON_DP = 56
+        private const val ICON_DP = 48
         private val COLOR_BG = Color.parseColor("#101114")
         private val COLOR_CARD = Color.parseColor("#22262C")
-        private val COLOR_CARD_FOCUS = Color.parseColor("#2E3642")
+        private val COLOR_CARD_FOCUS = Color.parseColor("#274A78")
         private val COLOR_ACCENT = Color.parseColor("#4C9AFF")
         private val COLOR_SUB = Color.parseColor("#9AA3AD")
     }

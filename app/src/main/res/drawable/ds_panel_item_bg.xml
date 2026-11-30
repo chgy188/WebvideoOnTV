@@ -4,8 +4,8 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/ds_radius_control" />
-            <solid android:color="?attr/tbColorDsControlFocused" />
-            <stroke android:width="2dp" android:color="?attr/tbColorDsAccent" />
+            <solid android:color="#3D7EFF" />
+            <stroke android:width="3dp" android:color="#BFDBFF" />
         </shape>
     </item>
     <item android:state_pressed="true">

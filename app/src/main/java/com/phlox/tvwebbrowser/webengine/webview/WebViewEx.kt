@@ -124,6 +124,9 @@ open class WebViewEx(context: Context, val callback: Callback, val jsInterface: 
     private val config = AppContext.provideConfig()
     private val siteViewUserAgent = SiteViewUserAgent(this)
     private val pageZoom = WebViewPageZoom(this)
+    /** 换页时清空码流清单（与页面真正开始加载时同一套清理） */
+    fun resetPageVideos() = mediaControls.onPageStarted()
+
     private val mediaControls = WebViewMediaControls(this, WebViewProfiles.cookieManager(profile), { callback.onMediaStateChanged(it) },
         { callback.onPageVideosChanged(it) }, { callback.onMediaVideoChanged(it) })
     private val elementHiding = WebViewElementHiding(this) { requestPageUrl ?: currentOriginalUrl }

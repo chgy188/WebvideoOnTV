@@ -20,7 +20,6 @@ class QuickPanelView @JvmOverloads constructor(
 
     interface Callback {
         fun onHome()
-        fun onCloseSite()
         /** @return true 表示真的返回了；false 表示已到页面起点 */
         fun onPageBack(): Boolean
         /** 收藏本站：把当前页加进首页卡片 */
@@ -35,7 +34,6 @@ class QuickPanelView @JvmOverloads constructor(
     var onPageStart: (() -> Unit)? = null
 
     private val llHome: View
-    private val llCloseSite: View
     private val llPageBack: View
     private val llBookmark: View
     private val llPlayer: View
@@ -44,7 +42,6 @@ class QuickPanelView @JvmOverloads constructor(
     init {
         LayoutInflater.from(context).inflate(R.layout.view_quick_panel, this, true)
         llHome = findViewById(R.id.llHome)
-        llCloseSite = findViewById(R.id.llCloseSite)
         llPageBack = findViewById(R.id.llPageBack)
         llBookmark = findViewById(R.id.llBookmark)
         llPlayer = findViewById(R.id.llPlayer)
@@ -52,7 +49,21 @@ class QuickPanelView @JvmOverloads constructor(
 
         visibility = GONE
         llHome.setOnClickListener { callback?.onHome() }
-        llCloseSite.setOnClickListener { callback?.onCloseSite() }
+        panelItems().forEach { item ->
+            val texts = ArrayList<TextView>()
+            fun collect(v: View) {
+                if (v is TextView) texts += v
+                if (v is android.view.ViewGroup) for (i in 0 until v.childCount) collect(v.getChildAt(i))
+            }
+            collect(item)
+            val original = texts.map { it.currentTextColor }
+            item.onFocusChangeListener = View.OnFocusChangeListener { _, focused ->
+                item.animate().scaleX(if (focused) 1.12f else 1f).scaleY(if (focused) 1.12f else 1f)
+                    .setDuration(130).start()
+                item.elevation = if (focused) resources.displayMetrics.density * 12f else 0f
+                texts.forEachIndexed { i, t -> t.setTextColor(if (focused) 0xFFFFFFFF.toInt() else original[i]) }
+            }
+        }
         llPageBack.setOnClickListener {
             if (callback?.onPageBack() == false) onPageStart?.invoke()
         }
@@ -72,12 +83,18 @@ class QuickPanelView @JvmOverloads constructor(
         llBookmark.alpha = if (canBookmark) 1f else DISABLED_ALPHA
         visibility = VISIBLE
         requestFocus()
-        llPageBack.requestFocus()
+        //缺省焦点落在「页面返回」；等布局完成后再要一次，避免被面板容器抢走
+        llPageBack.post {
+            llPageBack.requestFocus()
+            llPageBack.isSelected = true
+        }
     }
 
     fun hide() {
         visibility = GONE
     }
+
+    private fun panelItems(): List<View> = listOf(llHome, llPageBack, llPlayer, llBookmark)
 
     val backCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = hide()

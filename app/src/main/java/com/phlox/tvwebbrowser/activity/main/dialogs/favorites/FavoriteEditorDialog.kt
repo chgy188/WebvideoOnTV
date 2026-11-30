@@ -33,6 +33,8 @@ class FavoriteEditorDialog(
         val etUrl = form.findViewById<EditText>(R.id.etUrl)
         etTitle.setText(item.title)
         etUrl.setText(item.url)
+        etTitle.isFocusableInTouchMode = true
+        etUrl.isFocusableInTouchMode = true
 
         val adding = item.id == 0L
         val qrPanel = if (adding && context is AppCompatActivity) AddCardQrPanel(context) else null
@@ -93,7 +95,6 @@ class FavoriteEditorDialog(
                 etUrl.requestFocus(); true
             } else false
         }
-        etTitle.requestFocus()
         if (qrPanel != null) {
             //二维码直接长在弹窗顶部：扫码后自动填两个框，校验通过立即保存并关闭
             val qrView = qrPanel.createView { title, url ->
@@ -106,6 +107,8 @@ class FavoriteEditorDialog(
             }
             content.addView(qrView, 0)
         }
+        //新增时二维码排在最上面，等它挂上去、布局跑完再把焦点明确给名称输入框
+        etTitle.postDelayed({ if (dialog.isShowing) etTitle.requestFocus() }, 200)
         btnDone.isEnabled = etUrl.text.isNotBlank()
         etUrl.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}

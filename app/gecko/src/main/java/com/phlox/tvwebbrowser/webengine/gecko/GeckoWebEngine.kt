@@ -442,6 +442,8 @@ class GeckoWebEngine(val tab: BrowserTab): WebEngine, VirtualCursorSupport, Site
         return true
     }
 
+    override fun resetPageVideos() = onPageStartedForFrames()
+
     /** The page starts loading another document: the media and the videos of the old one are gone */
     fun onPageStartedForFrames() {
         videos.clear()

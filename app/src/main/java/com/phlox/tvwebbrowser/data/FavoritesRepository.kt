@@ -288,6 +288,9 @@ class FavoritesRepository(private val dao: FavoritesDao) {
         dao.update(items)
     }
 
+    /** The bookmark/folder as stored (all its fields), null if it is gone */
+    suspend fun findById(id: Long): FavoriteItem? = dao.findById(id)
+
     suspend fun save(item: FavoriteItem) {
         if (item.id == 0L) {
             item.id = dao.insert(item)

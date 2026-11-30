@@ -74,6 +74,9 @@ interface PageVideosSupport {
      * the videos it may be when that is not clear ([PageVideoMatch]); the same flow for the engine's whole life
      */
     val mediaVideo: StateFlow<PageVideoMatch>
+
+    /** 页面换了文档/换了片子：丢掉旧页面嗅探到的全部码流，只留之后新报上来的 */
+    fun resetPageVideos() {}
 }
 
 /** What a media element plays, as media_controls.js reports it ([MediaReports.source]) */

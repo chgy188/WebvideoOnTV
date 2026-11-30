@@ -25,6 +25,9 @@ interface FavoritesDao {
     @Query("SELECT COUNT(*) FROM favorites WHERE parent=:parent AND home_page_bookmark=0 AND url IS NOT NULL")
     suspend fun countBookmarks(parent: Long): Int
 
+    @Query("SELECT * FROM favorites WHERE ID=:id LIMIT 1")
+    suspend fun findById(id: Long): FavoriteItem?
+
     @Query("SELECT * FROM favorites WHERE url=:url ORDER BY home_page_bookmark ASC, id DESC LIMIT 1")
     suspend fun findByUrl(url: String): FavoriteItem?
 

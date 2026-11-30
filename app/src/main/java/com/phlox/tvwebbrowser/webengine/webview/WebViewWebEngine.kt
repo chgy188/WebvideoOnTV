@@ -73,6 +73,8 @@ class WebViewWebEngine(val tab: BrowserTab) : WebEngine, VirtualCursorSupport, S
     override val pageVideos: StateFlow<List<PageVideo>> = _pageVideos.asStateFlow()
     private val _mediaVideo = MutableStateFlow(PageVideoMatch.NONE)
     override val mediaVideo: StateFlow<PageVideoMatch> = _mediaVideo.asStateFlow()
+
+    override fun resetPageVideos() { webView?.resetPageVideos() }
     private val _findResult = MutableStateFlow<FindResult?>(null)
     override val findResult: StateFlow<FindResult?> = _findResult.asStateFlow()
     /** The text of the search in the view, null while there is none */
