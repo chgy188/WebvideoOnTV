@@ -192,8 +192,11 @@ class HomeCardsView @JvmOverloads constructor(
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(dp(16), dp(12), dp(16), dp(12))
+            //遥控器走按键，触摸屏（平板/手机开电视界面）走点击与长按
             isFocusable = false
-            isClickable = false
+            isClickable = true
+            setOnClickListener { callback?.onOpen(link) }
+            setOnLongClickListener { callback?.onCardMenu(link, this); true }
         }
         cell.addView(TextView(context).apply {
             text = link.title.ifEmpty { hostOf(link.url) }
@@ -220,7 +223,9 @@ class HomeCardsView @JvmOverloads constructor(
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             isFocusable = false
-            isClickable = false
+            isClickable = true
+            setOnClickListener { callback?.onAdd(this) }
+            setOnLongClickListener { callback?.onAddMenu(this); true }
         }
         cell.addView(TextView(context).apply {
             text = "＋"
