@@ -1483,6 +1483,8 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 override fun onAdd(anchor: View) = editHomeCard(null)
 
                 override fun onAddMenu(anchor: View) = editHomeCard(null)
+
+                override fun onSettings(anchor: View) = showSettings()
             }
             vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }

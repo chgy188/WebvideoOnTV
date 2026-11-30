@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">TV Bro: браузер для ТБ</string>
+  <string name="app_name">网站TV伴侣: браузер для ТБ</string>
   <string name="add">Додати</string>
   <string name="allow">Дозволити</string>
   <string name="bookmarks">Закладки</string>
@@ -41,7 +41,7 @@
   <string name="voice_search">Голосовий пошук</string>
   <string name="install">Встановити</string>
   <string name="turn_on_unknown_sources">Будь ласка, увімкніть системне налаштування «Невідомі джерела»</string>
-  <string name="turn_on_unknown_sources_for_app">Будь ласка, дозвольте TV Bro встановлювати додатки з «Невідомих джерел» у системних налаштуваннях</string>
+  <string name="turn_on_unknown_sources_for_app">Будь ласка, дозвольте 网站TV伴侣 встановлювати додатки з «Невідомих джерел» у системних налаштуваннях</string>
   <string name="voice_search_not_found">Додаток голосового пошуку не знайдено</string>
   <string name="msg_delete_history_all">Видалити усю історію?</string>
   <string name="new_version_dialog_title">Доступна нова версія</string>
@@ -76,7 +76,7 @@
   <string name="direct_navigation_mode_title">Режим прямої навігації</string>
   <string name="direct_navigation_mode_message">Пряма навігація приховує курсор на екрані й передає натискання з пульта чи геймпада безпосередньо на вебсторінку, щоб сайти з підтримкою фокусу для ТБ або клавіатури могли виділяти посилання та елементи керування.\n\nЩоб вийти з цього режиму: натисніть «Назад» на пульті телевізора або утримуйте кнопку B на геймпаді.\n\nЦей режим найкраще працює з рушієм WebView: WebView підтримує переміщення фокусу сторінкою за допомогою D-pad.</string>
   <string name="incognito_mode">Режим анонімного перегляду</string>
-  <string name="incognito_mode_hint">Тепер ви можете переглядати сторінки приватно, і інші люди, які використовують цей пристрій, не бачитимуть ваших дій. TV Bro не зберігатиме історію переглядів, файли cookie, дані сайтів та інформацію, введену у форми.\n\nОднак завантаження та закладки буде збережено. Ваші дії все ще можуть бачити вебсайти, які ви відвідуєте, ваша організація чи інтернет-провайдер.</string>
+  <string name="incognito_mode_hint">Тепер ви можете переглядати сторінки приватно, і інші люди, які використовують цей пристрій, не бачитимуть ваших дій. 网站TV伴侣 не зберігатиме історію переглядів, файли cookie, дані сайтів та інформацію, введену у форми.\n\nОднак завантаження та закладки буде збережено. Ваші дії все ще можуть бачити вебсайти, які ви відвідуєте, ваша організація чи інтернет-провайдер.</string>
   <string name="don_t_show_again">Не показувати знову</string>
   <string name="why_icon_changed">Чому змінився значок?</string>
   <string name="no_bookmarks_yet">Закладок ще немає</string>
@@ -98,7 +98,7 @@
   </string-array>
   <string name="home_page">Домашня сторінка</string>
   <string-array name="home_page_modes">
-    <item>Домашня сторінка TV Bro</item>
+    <item>Домашня сторінка 网站TV伴侣</item>
     <item>Пошукова система</item>
     <item>Власна</item>
     <item>Порожня</item>
@@ -367,17 +367,17 @@
   <string name="download_failed_named">Не вдалося завантажити: %s</string>
   <string name="videos_on_page">Відео на сторінці</string>
   <string name="no_videos_on_page">На цій сторінці не знайдено відео. Відео, які сторінка відтворює лише сама (захищені або передані її власним кодом), не можна відкрити в інших додатках.</string>
-  <string name="play_in_built_in_player">Відтворити в плеєрі TV Bro</string>
-  <string name="built_in_player">Плеєр TV Bro</string>
+  <string name="play_in_built_in_player">Відтворити в плеєрі 网站TV伴侣</string>
+  <string name="built_in_player">Плеєр 网站TV伴侣</string>
   <string name="player_menu_hint">Налаштування відео</string>
   <string name="video_osd_cursor">Курсор</string>
   <string name="site_player">Плеєр сайту</string>
-  <string name="player_opened">Відео відкрито в плеєрі TV Bro: плавніше й у повній роздільній здатності екрана</string>
+  <string name="player_opened">Відео відкрито в плеєрі 网站TV伴侣: плавніше й у повній роздільній здатності екрана</string>
   <string name="player_fallback">Відео продовжиться в плеєрі сайту</string>
   <string name="player_for_site">Плеєр для цього сайту</string>
   <string name="player_for_site_default">За замовчуванням</string>
   <string name="player_for_site_site">Сайт</string>
-  <string name="player_default_built_in">Зараз: плеєр TV Bro</string>
+  <string name="player_default_built_in">Зараз: плеєр 网站TV伴侣</string>
   <string name="player_default_site">Зараз: плеєр сайту</string>
   <string name="built_in_player_summary">Плавніше, у повній роздільній здатності екрана</string>
   <string name="site_player_summary">Кнопки сайту, керування курсором</string>
@@ -396,16 +396,16 @@
   <string name="player_error_format">Формат цього відео не підтримується</string>
   <string name="player_error_protected">Відео захищене від копіювання</string>
   <string name="player_error_other">Помилка відтворення: %s</string>
-  <string name="choose_video_caption">Виберіть, що грає: продовжимо з %s у плеєрі TV Bro</string>
+  <string name="choose_video_caption">Виберіть, що грає: продовжимо з %s у плеєрі 网站TV伴侣</string>
   <string name="choose_video_same_length">Та сама довжина</string>
   <string name="choose_video_stay">Залишитися в плеєрі сайту</string>
   <string name="player_error">Не вдається відтворити це відео</string>
   <string name="player_back_to_page">Назад до сторінки</string>
-  <string name="page_video_hint">Дивитися в плеєрі TV Bro</string>
+  <string name="page_video_hint">Дивитися в плеєрі 网站TV伴侣</string>
   <string name="key_back">Назад</string>
   <string name="playing_on_page">Відтворюється на сторінці</string>
   <string name="settings_match_frame_rate">Підлаштовувати частоту кадрів під відео</string>
-  <string name="settings_match_frame_rate_summary">Плеєр TV Bro перемикає телевізор на частоту кадрів відео, щоб воно відтворювалося плавно. Під час перемикання екран на мить гасне.</string>
+  <string name="settings_match_frame_rate_summary">Плеєр 网站TV伴侣 перемикає телевізор на частоту кадрів відео, щоб воно відтворювалося плавно. Під час перемикання екран на мить гасне.</string>
   <string name="player_quality">Якість</string>
   <string name="player_audio">Аудіо</string>
   <string name="player_subtitles">Субтитри</string>
@@ -463,7 +463,7 @@
   <string name="send_file_receiving">Отримання %s</string>
   <string name="send_file_received">%s отримано</string>
   <string name="send_file_not_saved">Не вдалося зберегти %s</string>
-  <string name="send_page_title">Надіслати в TV Bro</string>
+  <string name="send_page_title">Надіслати в 网站TV伴侣</string>
   <string name="send_page_open_title">Відкрити на телевізорі</string>
   <string name="send_page_address_hint">Адреса або запит</string>
   <string name="send_page_send">Надіслати</string>
@@ -473,7 +473,7 @@
   <string name="send_page_files_hint">Вони потраплять до завантажень телевізора.</string>
   <string name="send_page_sending">Надсилання %1$s… %2$s</string>
   <string name="send_page_saved">%1$s збережено на телевізорі</string>
-  <string name="send_page_need_permission">Дозвольте TV Bro на телевізорі зберігати файли й надішліть знову</string>
+  <string name="send_page_need_permission">Дозвольте 网站TV伴侣 на телевізорі зберігати файли й надішліть знову</string>
   <string name="send_page_storage">Телевізор не може зберегти файл</string>
   <string name="send_page_cancelled">Файл скасовано на телевізорі</string>
   <string name="send_page_failed">Щось пішло не так</string>
@@ -497,7 +497,7 @@
   <string name="settings_summary_advanced">Вебкеш, налагодження рушія, проксі</string>
   <string name="settings_summary_proxy_s">Проксі %s</string>
   <string name="settings_after_restart">Після перезапуску</string>
-  <string name="settings_restart_message">Перезапустіть TV Bro, щоб застосувати зміни</string>
+  <string name="settings_restart_message">Перезапустіть 网站TV伴侣, щоб застосувати зміни</string>
   <string name="settings_restart_now">Перезапустити</string>
   <string name="settings_turn_on">Увімкнути</string>
   <string name="settings_on">Увімкнено</string>
@@ -550,7 +550,7 @@
   <string name="settings_autoplay_summary">Відео та звуки запускаються без натискання</string>
   <string name="settings_group_videos">Відео</string>
   <string name="settings_video_hint">Підказка про відео на сторінці</string>
-  <string name="settings_video_hint_summary">Коли таке відео починає відтворюватися на сторінці, коротка підказка повідомляє, що його можна відтворити в плеєрі TV Bro</string>
+  <string name="settings_video_hint_summary">Коли таке відео починає відтворюватися на сторінці, коротка підказка повідомляє, що його можна відтворити в плеєрі 网站TV伴侣</string>
   <string name="settings_group_ad_blocking">Блокування реклами</string>
   <string name="settings_block_ads">Блокувати рекламу</string>
   <string name="settings_block_ads_summary_tv">Блокування можна вимкнути для кожного сайту на його панелі</string>
@@ -683,15 +683,15 @@
   <string name="pin_repeat">Введіть PIN ще раз</string>
   <string name="pin_mismatch">PIN не збігся. Придумайте його знову.</string>
   <string name="pin_wait">Забагато невдалих спроб. Повторіть через %s</string>
-  <string name="pin_forgot">Забули PIN? Його прибирає лише очищення даних TV Bro в налаштуваннях пристрою, разом з усім, що зберігає браузер.</string>
+  <string name="pin_forgot">Забули PIN? Його прибирає лише очищення даних 网站TV伴侣 в налаштуваннях пристрою, разом з усім, що зберігає браузер.</string>
   <string name="settings_kids_on">Увімкнено, основний профіль під PIN</string>
   <string name="settings_kids_about">Що це</string>
-  <string name="settings_kids_about_summary">Профіль для дітей зі своїми закладками, історією, вкладками та входами на сайти. Те, що зберігає основний профіль (сайти, на яких ви увійшли, ваша історія, налаштування), закрито PIN-кодом. У дитячому профілі немає налаштувань, режиму інкогніто та інших застосунків, а завантаження є, лише поки вони дозволені тут.\n\nВін захищає лише TV Bro, а не інші застосунки чи налаштування пристрою. Забутий PIN-код прибирається лише очищенням даних TV Bro.</string>
-  <string name="settings_kids_enable_summary">TV Bro відкриватиметься в дитячому профілі; основний запитає PIN</string>
+  <string name="settings_kids_about_summary">Профіль для дітей зі своїми закладками, історією, вкладками та входами на сайти. Те, що зберігає основний профіль (сайти, на яких ви увійшли, ваша історія, налаштування), закрито PIN-кодом. У дитячому профілі немає налаштувань, режиму інкогніто та інших застосунків, а завантаження є, лише поки вони дозволені тут.\n\nВін захищає лише 网站TV伴侣, а не інші застосунки чи налаштування пристрою. Забутий PIN-код прибирається лише очищенням даних 网站TV伴侣.</string>
+  <string name="settings_kids_enable_summary">网站TV伴侣 відкриватиметься в дитячому профілі; основний запитає PIN</string>
   <string name="settings_kids_open">Відкрити дитячий профіль</string>
   <string name="settings_kids_open_summary">Повернення в основний профіль (у меню панелі) запитає PIN</string>
   <string name="settings_kids_lock">Блокувати основний профіль</string>
-  <string name="settings_kids_lock_summary">Коли TV Bro повертається в дитячий профіль після того, як зникає з екрана</string>
+  <string name="settings_kids_lock_summary">Коли 网站TV伴侣 повертається в дитячий профіль після того, як зникає з екрана</string>
   <string name="settings_kids_lock_immediately">Одразу</string>
   <string name="settings_kids_lock_5">Через 5 хвилин</string>
   <string name="settings_kids_lock_30">Через 30 хвилин</string>
@@ -702,8 +702,8 @@
   <string name="settings_kids_disable">Вимкнути дитячий профіль</string>
   <string name="settings_kids_disable_summary">Блокування не буде; його закладки, історія та входи на сайти залишаться на пристрої</string>
   <string name="settings_kids_disable_button">Вимкнути</string>
-  <string name="settings_kids_disable_confirm">Вимкнути дитячий профіль? TV Bro більше не питатиме PIN.</string>
-  <string name="settings_kids_enabled">Дитячий профіль увімкнено: TV Bro тепер відкривається в ньому</string>
+  <string name="settings_kids_disable_confirm">Вимкнути дитячий профіль? 网站TV伴侣 більше не питатиме PIN.</string>
+  <string name="settings_kids_enabled">Дитячий профіль увімкнено: 网站TV伴侣 тепер відкривається в ньому</string>
   <string name="settings_kids_pin_changed">PIN змінено</string>
   <string name="settings_channels_kids">Канали вимкнено</string>
   <string name="settings_channels_kids_summary">Вони показували б те, що зберігає основний профіль, тому вимкнені, поки ввімкнено дитячий профіль</string>
@@ -744,7 +744,7 @@
         <item quantity="other">%s сайту</item>
     </plurals>
     <string name="settings_kids_site_lists_source">Звідки списки</string>
-    <string name="settings_kids_site_lists_source_summary">DNS-блоклисти HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). TV Bro завантажує їх з інтернету й оновлює раз на місяць.</string>
+    <string name="settings_kids_site_lists_source_summary">DNS-блоклисти HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). 网站TV伴侣 завантажує їх з інтернету й оновлює раз на місяць.</string>
     <string name="settings_kids_sites">Сайти</string>
     <string name="settings_kids_sites_filtered">Усі, крім відфільтрованих</string>
     <string name="settings_kids_sites_allowed">Лише дозволені</string>

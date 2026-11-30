@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">TV Bro: Trình duyệt web TV</string>
+  <string name="app_name">网站TV伴侣: Trình duyệt web TV</string>
   <string name="error">Lỗi</string>
   <string name="ok">OK</string>
   <string name="url_prompt">Nhập từ khóa tìm kiếm hoặc URL</string>
@@ -42,7 +42,7 @@
   <string name="clear">Xóa</string>
   <string name="install">Cài đặt</string>
   <string name="turn_on_unknown_sources">Vui lòng bật cài đặt hệ thống \"Nguồn không xác định\"</string>
-  <string name="turn_on_unknown_sources_for_app">Vui lòng cho phép TV Bro cài đặt ứng dụng từ \"Nguồn không xác định\" trong cài đặt hệ thống</string>
+  <string name="turn_on_unknown_sources_for_app">Vui lòng cho phép 网站TV伴侣 cài đặt ứng dụng từ \"Nguồn không xác định\" trong cài đặt hệ thống</string>
   <string name="voice_search_not_found">Không tìm thấy tìm kiếm bằng giọng nói</string>
   <string name="new_version_dialog_title">Có phiên bản mới</string>
   <string name="later">Để sau</string>
@@ -76,7 +76,7 @@
   <string name="direct_navigation_mode_title">Chế độ điều hướng trực tiếp</string>
   <string name="direct_navigation_mode_message">Điều hướng trực tiếp ẩn con trỏ trên màn hình và gửi phím từ điều khiển từ xa hoặc tay cầm chơi game thẳng tới trang web, để các trang hỗ trợ tiêu điểm TV hoặc bàn phím có thể làm nổi bật liên kết và điều khiển.\n\nĐể thoát: nhấn Quay lại trên điều khiển TV hoặc giữ nút B trên tay cầm.\n\nChế độ này hoạt động tốt nhất với công cụ WebView: WebView hỗ trợ di chuyển tiêu điểm trong trang bằng D-pad.</string>
   <string name="incognito_mode">Chế độ ẩn danh</string>
-  <string name="incognito_mode_hint">Giờ đây, bạn có thể duyệt web một cách riêng tư và những người khác sử dụng thiết bị này sẽ không thấy hoạt động của bạn. TV Bro sẽ không lưu lịch sử duyệt web, cookie, dữ liệu trang web và thông tin bạn đã nhập vào biểu mẫu.\n\nTuy nhiên, các tệp tải xuống và dấu trang vẫn sẽ được lưu. Hoạt động của bạn có thể vẫn hiển thị với các trang web bạn truy cập, tổ chức của bạn hoặc nhà cung cấp dịch vụ internet.</string>
+  <string name="incognito_mode_hint">Giờ đây, bạn có thể duyệt web một cách riêng tư và những người khác sử dụng thiết bị này sẽ không thấy hoạt động của bạn. 网站TV伴侣 sẽ không lưu lịch sử duyệt web, cookie, dữ liệu trang web và thông tin bạn đã nhập vào biểu mẫu.\n\nTuy nhiên, các tệp tải xuống và dấu trang vẫn sẽ được lưu. Hoạt động của bạn có thể vẫn hiển thị với các trang web bạn truy cập, tổ chức của bạn hoặc nhà cung cấp dịch vụ internet.</string>
   <string name="don_t_show_again">Không hiển thị lại</string>
   <string name="why_icon_changed">Tại sao biểu tượng thay đổi?</string>
   <string name="no_bookmarks_yet">Chưa có dấu trang nào</string>
@@ -98,7 +98,7 @@
   </string-array>
   <string name="home_page">Trang chủ</string>
   <string-array name="home_page_modes">
-    <item>Trang chủ TV Bro</item>
+    <item>Trang chủ 网站TV伴侣</item>
     <item>Công cụ tìm kiếm</item>
     <item>Tùy chỉnh</item>
     <item>Trống</item>
@@ -337,17 +337,17 @@
   <string name="download_failed_named">Tải xuống không thành công: %s</string>
   <string name="videos_on_page">Video trên trang</string>
   <string name="no_videos_on_page">Không tìm thấy video nào trên trang này. Những video chỉ trang tự phát được (được bảo vệ hoặc truyền phát bằng mã riêng của trang) không thể mở trong ứng dụng khác.</string>
-  <string name="play_in_built_in_player">Phát trong trình phát TV Bro</string>
-  <string name="built_in_player">Trình phát TV Bro</string>
+  <string name="play_in_built_in_player">Phát trong trình phát 网站TV伴侣</string>
+  <string name="built_in_player">Trình phát 网站TV伴侣</string>
   <string name="player_menu_hint">Cài đặt video</string>
   <string name="video_osd_cursor">Con trỏ</string>
   <string name="site_player">Trình phát của trang</string>
-  <string name="player_opened">Video đã mở trong trình phát TV Bro: mượt hơn và ở độ phân giải đầy đủ của màn hình</string>
+  <string name="player_opened">Video đã mở trong trình phát 网站TV伴侣: mượt hơn và ở độ phân giải đầy đủ của màn hình</string>
   <string name="player_fallback">Video sẽ tiếp tục trong trình phát của trang</string>
   <string name="player_for_site">Trình phát cho trang này</string>
   <string name="player_for_site_default">Mặc định</string>
   <string name="player_for_site_site">Trang</string>
-  <string name="player_default_built_in">Hiện tại: trình phát TV Bro</string>
+  <string name="player_default_built_in">Hiện tại: trình phát 网站TV伴侣</string>
   <string name="player_default_site">Hiện tại: trình phát của trang</string>
   <string name="built_in_player_summary">Mượt hơn, ở độ phân giải đầy đủ của màn hình</string>
   <string name="site_player_summary">Nút của trang, điều khiển bằng con trỏ</string>
@@ -366,16 +366,16 @@
   <string name="player_error_format">Định dạng của video này không được hỗ trợ</string>
   <string name="player_error_protected">Video được bảo vệ chống sao chép</string>
   <string name="player_error_other">Lỗi phát: %s</string>
-  <string name="choose_video_caption">Chọn video đang phát: tiếp tục từ %s trong trình phát TV Bro</string>
+  <string name="choose_video_caption">Chọn video đang phát: tiếp tục từ %s trong trình phát 网站TV伴侣</string>
   <string name="choose_video_same_length">Cùng độ dài</string>
   <string name="choose_video_stay">Ở lại trình phát của trang</string>
   <string name="player_error">Không thể phát video này</string>
   <string name="player_back_to_page">Quay lại trang</string>
-  <string name="page_video_hint">Xem trong trình phát TV Bro</string>
+  <string name="page_video_hint">Xem trong trình phát 网站TV伴侣</string>
   <string name="key_back">Quay lại</string>
   <string name="playing_on_page">Đang phát trên trang</string>
   <string name="settings_match_frame_rate">Khớp tốc độ khung hình của video</string>
-  <string name="settings_match_frame_rate_summary">Trình phát TV Bro chuyển TV sang tốc độ khung hình của video để video phát mượt mà. Màn hình sẽ tối đen trong giây lát khi chuyển.</string>
+  <string name="settings_match_frame_rate_summary">Trình phát 网站TV伴侣 chuyển TV sang tốc độ khung hình của video để video phát mượt mà. Màn hình sẽ tối đen trong giây lát khi chuyển.</string>
   <string name="player_quality">Chất lượng</string>
   <string name="player_audio">Âm thanh</string>
   <string name="player_subtitles">Phụ đề</string>
@@ -424,7 +424,7 @@
   <string name="send_file_receiving">Đang nhận %s</string>
   <string name="send_file_received">Đã nhận %s</string>
   <string name="send_file_not_saved">Không thể lưu %s</string>
-  <string name="send_page_title">Gửi tới TV Bro</string>
+  <string name="send_page_title">Gửi tới 网站TV伴侣</string>
   <string name="send_page_open_title">Mở trên TV</string>
   <string name="send_page_address_hint">Địa chỉ hoặc tìm kiếm</string>
   <string name="send_page_send">Gửi</string>
@@ -434,7 +434,7 @@
   <string name="send_page_files_hint">Tệp sẽ vào mục tải xuống của TV.</string>
   <string name="send_page_sending">Đang gửi %1$s… %2$s</string>
   <string name="send_page_saved">Đã lưu %1$s trên TV</string>
-  <string name="send_page_need_permission">Hãy cho phép TV Bro trên TV lưu tệp rồi gửi lại</string>
+  <string name="send_page_need_permission">Hãy cho phép 网站TV伴侣 trên TV lưu tệp rồi gửi lại</string>
   <string name="send_page_storage">TV không thể lưu tệp</string>
   <string name="send_page_cancelled">Tệp đã bị hủy trên TV</string>
   <string name="send_page_failed">Đã xảy ra lỗi</string>
@@ -458,7 +458,7 @@
   <string name="settings_summary_advanced">Bộ nhớ đệm web, gỡ lỗi công cụ, proxy</string>
   <string name="settings_summary_proxy_s">Proxy %s</string>
   <string name="settings_after_restart">Sau khi khởi động lại</string>
-  <string name="settings_restart_message">Khởi động lại TV Bro để áp dụng thay đổi</string>
+  <string name="settings_restart_message">Khởi động lại 网站TV伴侣 để áp dụng thay đổi</string>
   <string name="settings_restart_now">Khởi động lại ngay</string>
   <string name="settings_turn_on">Bật</string>
   <string name="settings_on">Đang bật</string>
@@ -511,7 +511,7 @@
   <string name="settings_autoplay_summary">Video và âm thanh tự bắt đầu mà không cần nhấp</string>
   <string name="settings_group_videos">Video</string>
   <string name="settings_video_hint">Gợi ý về video tìm thấy trên trang</string>
-  <string name="settings_video_hint_summary">Khi một video như vậy bắt đầu phát trên trang, một ghi chú ngắn cho biết trình phát TV Bro có thể phát video đó</string>
+  <string name="settings_video_hint_summary">Khi một video như vậy bắt đầu phát trên trang, một ghi chú ngắn cho biết trình phát 网站TV伴侣 có thể phát video đó</string>
   <string name="settings_group_ad_blocking">Chặn quảng cáo</string>
   <string name="settings_block_ads">Chặn quảng cáo</string>
   <string name="settings_block_ads_summary_tv">Mỗi trang web có thể tắt tính năng này trong bảng trang web</string>
@@ -641,15 +641,15 @@
   <string name="pin_repeat">Nhập lại mã PIN</string>
   <string name="pin_mismatch">Hai mã PIN không khớp. Hãy chọn lại.</string>
   <string name="pin_wait">Nhập sai quá nhiều lần. Thử lại sau %s</string>
-  <string name="pin_forgot">Quên mã PIN? Chỉ có xóa dữ liệu của TV Bro trong cài đặt của thiết bị mới xóa được nó, cùng với mọi thứ trình duyệt lưu giữ.</string>
+  <string name="pin_forgot">Quên mã PIN? Chỉ có xóa dữ liệu của 网站TV伴侣 trong cài đặt của thiết bị mới xóa được nó, cùng với mọi thứ trình duyệt lưu giữ.</string>
   <string name="settings_kids_on">Bật, hồ sơ chính được bảo vệ bằng mã PIN</string>
   <string name="settings_kids_about">Đây là gì</string>
-  <string name="settings_kids_about_summary">Hồ sơ dành cho trẻ em với dấu trang, lịch sử, thẻ và thông tin đăng nhập riêng. Những gì hồ sơ chính lưu giữ (các trang bạn đã đăng nhập, lịch sử của bạn, cài đặt) được bảo vệ bằng mã PIN. Hồ sơ trẻ em không có cài đặt, chế độ ẩn danh hay ứng dụng khác, và chỉ có tải xuống khi được cho phép ở đây.\n\nNó chỉ bảo vệ TV Bro, không bảo vệ ứng dụng khác hay cài đặt của thiết bị. Mã PIN bị quên chỉ được gỡ bằng cách xóa dữ liệu của TV Bro.</string>
-  <string name="settings_kids_enable_summary">TV Bro sẽ mở trong hồ sơ trẻ em; hồ sơ chính sẽ hỏi mã PIN</string>
+  <string name="settings_kids_about_summary">Hồ sơ dành cho trẻ em với dấu trang, lịch sử, thẻ và thông tin đăng nhập riêng. Những gì hồ sơ chính lưu giữ (các trang bạn đã đăng nhập, lịch sử của bạn, cài đặt) được bảo vệ bằng mã PIN. Hồ sơ trẻ em không có cài đặt, chế độ ẩn danh hay ứng dụng khác, và chỉ có tải xuống khi được cho phép ở đây.\n\nNó chỉ bảo vệ 网站TV伴侣, không bảo vệ ứng dụng khác hay cài đặt của thiết bị. Mã PIN bị quên chỉ được gỡ bằng cách xóa dữ liệu của 网站TV伴侣.</string>
+  <string name="settings_kids_enable_summary">网站TV伴侣 sẽ mở trong hồ sơ trẻ em; hồ sơ chính sẽ hỏi mã PIN</string>
   <string name="settings_kids_open">Mở hồ sơ trẻ em</string>
   <string name="settings_kids_open_summary">Quay lại hồ sơ chính (trong menu của thanh) sẽ hỏi mã PIN</string>
   <string name="settings_kids_lock">Khóa hồ sơ chính</string>
-  <string name="settings_kids_lock_summary">Khi nào TV Bro quay lại hồ sơ trẻ em sau khi rời khỏi màn hình</string>
+  <string name="settings_kids_lock_summary">Khi nào 网站TV伴侣 quay lại hồ sơ trẻ em sau khi rời khỏi màn hình</string>
   <string name="settings_kids_lock_immediately">Ngay lập tức</string>
   <string name="settings_kids_lock_5">Sau 5 phút</string>
   <string name="settings_kids_lock_30">Sau 30 phút</string>
@@ -660,8 +660,8 @@
   <string name="settings_kids_disable">Tắt hồ sơ trẻ em</string>
   <string name="settings_kids_disable_summary">Khi đó không còn gì bị khóa; dấu trang, lịch sử và thông tin đăng nhập của nó vẫn ở trên thiết bị</string>
   <string name="settings_kids_disable_button">Tắt</string>
-  <string name="settings_kids_disable_confirm">Tắt hồ sơ trẻ em? TV Bro sẽ không hỏi mã PIN nữa.</string>
-  <string name="settings_kids_enabled">Hồ sơ trẻ em đã bật: từ giờ TV Bro mở trong hồ sơ này</string>
+  <string name="settings_kids_disable_confirm">Tắt hồ sơ trẻ em? 网站TV伴侣 sẽ không hỏi mã PIN nữa.</string>
+  <string name="settings_kids_enabled">Hồ sơ trẻ em đã bật: từ giờ 网站TV伴侣 mở trong hồ sơ này</string>
   <string name="settings_kids_pin_changed">Đã đổi mã PIN</string>
   <string name="settings_channels_kids">Các kênh đã tắt</string>
   <string name="settings_channels_kids_summary">Chúng sẽ hiển thị những gì hồ sơ chính lưu giữ, nên được tắt khi hồ sơ trẻ em đang bật</string>
@@ -696,7 +696,7 @@
         <item quantity="other">%s trang</item>
     </plurals>
     <string name="settings_kids_site_lists_source">Danh sách lấy từ đâu</string>
-    <string name="settings_kids_site_lists_source_summary">Danh sách chặn DNS của HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). TV Bro tải chúng từ internet và cập nhật mỗi tháng một lần.</string>
+    <string name="settings_kids_site_lists_source_summary">Danh sách chặn DNS của HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). 网站TV伴侣 tải chúng từ internet và cập nhật mỗi tháng một lần.</string>
     <string name="settings_kids_sites">Trang web</string>
     <string name="settings_kids_sites_filtered">Tất cả trừ trang bị lọc</string>
     <string name="settings_kids_sites_allowed">Chỉ trang được phép</string>

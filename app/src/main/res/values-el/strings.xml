@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TV Bro: Πρόγραμμα περιήγησης για τηλεόραση</string>
+    <string name="app_name">网站TV伴侣: Πρόγραμμα περιήγησης για τηλεόραση</string>
     <string name="error">Σφάλμα</string>
     <string name="ok">OK</string>
     <string name="url_prompt">Εισαγάγετε κείμενο αναζήτησης ή URL</string>
@@ -44,7 +44,7 @@
     <string name="clear">Εκκαθάριση</string>
     <string name="install">Εγκατάσταση</string>
     <string name="turn_on_unknown_sources">Ενεργοποιήστε τη ρύθμιση συστήματος «Άγνωστες πηγές»</string>
-    <string name="turn_on_unknown_sources_for_app">Επιτρέψτε στο TV Bro να εγκαθιστά εφαρμογές από «Άγνωστες πηγές» στις ρυθμίσεις συστήματος</string>
+    <string name="turn_on_unknown_sources_for_app">Επιτρέψτε στο 网站TV伴侣 να εγκαθιστά εφαρμογές από «Άγνωστες πηγές» στις ρυθμίσεις συστήματος</string>
     <string name="voice_search_not_found">Η φωνητική αναζήτηση δεν βρέθηκε</string>
     <string name="new_version_dialog_title">Υπάρχει διαθέσιμη νέα έκδοση</string>
     <string name="later">Αργότερα</string>
@@ -79,7 +79,7 @@
         <item>Σκούρο</item>
     </array>
     <string name="incognito_mode">Λειτουργία ανώνυμης περιήγησης</string>
-    <string name="incognito_mode_hint">Τώρα μπορείτε να περιηγείστε ιδιωτικά και τα άλλα άτομα που χρησιμοποιούν αυτή τη συσκευή δεν θα βλέπουν τη δραστηριότητά σας. Το TV Bro δεν θα αποθηκεύει το ιστορικό περιήγησης, τα cookies και τα δεδομένα ιστοτόπων ή τις πληροφορίες που εισάγετε σε φόρμες.\n\nΩστόσο, οι λήψεις και οι σελιδοδείκτες θα αποθηκεύονται. Η δραστηριότητά σας μπορεί να εξακολουθεί να είναι ορατή στους ιστοτόπους που επισκέπτεστε, στον οργανισμό σας ή στον πάροχο υπηρεσιών διαδικτύου.</string>
+    <string name="incognito_mode_hint">Τώρα μπορείτε να περιηγείστε ιδιωτικά και τα άλλα άτομα που χρησιμοποιούν αυτή τη συσκευή δεν θα βλέπουν τη δραστηριότητά σας. Το 网站TV伴侣 δεν θα αποθηκεύει το ιστορικό περιήγησης, τα cookies και τα δεδομένα ιστοτόπων ή τις πληροφορίες που εισάγετε σε φόρμες.\n\nΩστόσο, οι λήψεις και οι σελιδοδείκτες θα αποθηκεύονται. Η δραστηριότητά σας μπορεί να εξακολουθεί να είναι ορατή στους ιστοτόπους που επισκέπτεστε, στον οργανισμό σας ή στον πάροχο υπηρεσιών διαδικτύου.</string>
     <string name="don_t_show_again">Να μην εμφανιστεί ξανά</string>
     <string name="why_icon_changed">Γιατί άλλαξε το εικονίδιο;</string>
     <string name="block_popups">Αποκλεισμός αναδυόμενων παραθύρων</string>
@@ -99,7 +99,7 @@
     <string name="external_app_open_error">Δεν βρέθηκε κατάλληλη εφαρμογή</string>
     <string name="home_page">Αρχική σελίδα</string>
     <array name="home_page_modes">
-        <item>Αρχική TV Bro</item>
+        <item>Αρχική 网站TV伴侣</item>
         <item>Μηχανή αναζήτησης</item>
         <item>Προσαρμοσμένη</item>
         <item>Κενή</item>
@@ -348,17 +348,17 @@
     <string name="download_failed_named">Η λήψη απέτυχε: %s</string>
     <string name="videos_on_page">Βίντεο στη σελίδα</string>
     <string name="no_videos_on_page">Δεν βρέθηκαν βίντεο σε αυτή τη σελίδα. Τα βίντεο που αναπαράγει μόνο η ίδια η σελίδα (προστατευμένα ή με ροή μέσω δικού της κώδικα) δεν μπορούν να ανοίξουν σε άλλες εφαρμογές.</string>
-    <string name="play_in_built_in_player">Αναπαραγωγή στο πρόγραμμα αναπαραγωγής TV Bro</string>
-    <string name="built_in_player">Πρόγραμμα αναπαραγωγής TV Bro</string>
+    <string name="play_in_built_in_player">Αναπαραγωγή στο πρόγραμμα αναπαραγωγής 网站TV伴侣</string>
+    <string name="built_in_player">Πρόγραμμα αναπαραγωγής 网站TV伴侣</string>
     <string name="player_menu_hint">Ρυθμίσεις βίντεο</string>
     <string name="video_osd_cursor">Δείκτης</string>
     <string name="site_player">Πρόγραμμα αναπαραγωγής ιστότοπου</string>
-    <string name="player_opened">Το βίντεο άνοιξε στο πρόγραμμα αναπαραγωγής TV Bro: πιο ομαλά και στην πλήρη ανάλυση της οθόνης</string>
+    <string name="player_opened">Το βίντεο άνοιξε στο πρόγραμμα αναπαραγωγής 网站TV伴侣: πιο ομαλά και στην πλήρη ανάλυση της οθόνης</string>
     <string name="player_fallback">Το βίντεο θα συνεχιστεί στο πρόγραμμα αναπαραγωγής του ιστότοπου</string>
     <string name="player_for_site">Πρόγραμμα αναπαραγωγής για αυτόν τον ιστότοπο</string>
     <string name="player_for_site_default">Προεπιλογή</string>
     <string name="player_for_site_site">Ιστότοπος</string>
-    <string name="player_default_built_in">Τώρα: πρόγραμμα αναπαραγωγής TV Bro</string>
+    <string name="player_default_built_in">Τώρα: πρόγραμμα αναπαραγωγής 网站TV伴侣</string>
     <string name="player_default_site">Τώρα: πρόγραμμα αναπαραγωγής του ιστότοπου</string>
     <string name="built_in_player_summary">Πιο ομαλά, στην πλήρη ανάλυση της οθόνης</string>
     <string name="site_player_summary">Κουμπιά του ιστότοπου, έλεγχος με τον δείκτη</string>
@@ -377,16 +377,16 @@
     <string name="player_error_format">Η μορφή αυτού του βίντεο δεν υποστηρίζεται</string>
     <string name="player_error_protected">Το βίντεο προστατεύεται από αντιγραφή</string>
     <string name="player_error_other">Σφάλμα αναπαραγωγής: %s</string>
-    <string name="choose_video_caption">Επιλέξτε τι παίζει: συνεχίζει από %s στο πρόγραμμα αναπαραγωγής TV Bro</string>
+    <string name="choose_video_caption">Επιλέξτε τι παίζει: συνεχίζει από %s στο πρόγραμμα αναπαραγωγής 网站TV伴侣</string>
     <string name="choose_video_same_length">Ίδια διάρκεια</string>
     <string name="choose_video_stay">Παραμονή στο πρόγραμμα αναπαραγωγής του ιστότοπου</string>
     <string name="player_error">Δεν είναι δυνατή η αναπαραγωγή αυτού του βίντεο</string>
     <string name="player_back_to_page">Επιστροφή στη σελίδα</string>
-    <string name="page_video_hint">Παρακολούθηση στο πρόγραμμα αναπαραγωγής TV Bro</string>
+    <string name="page_video_hint">Παρακολούθηση στο πρόγραμμα αναπαραγωγής 网站TV伴侣</string>
     <string name="key_back">Πίσω</string>
     <string name="playing_on_page">Αναπαράγεται στη σελίδα</string>
     <string name="settings_match_frame_rate">Προσαρμογή ρυθμού καρέ στα βίντεο</string>
-    <string name="settings_match_frame_rate_summary">Το πρόγραμμα αναπαραγωγής TV Bro αλλάζει την τηλεόραση στον ρυθμό καρέ του βίντεο, ώστε να παίζει ομαλά. Κατά την αλλαγή η οθόνη μαυρίζει για μια στιγμή.</string>
+    <string name="settings_match_frame_rate_summary">Το πρόγραμμα αναπαραγωγής 网站TV伴侣 αλλάζει την τηλεόραση στον ρυθμό καρέ του βίντεο, ώστε να παίζει ομαλά. Κατά την αλλαγή η οθόνη μαυρίζει για μια στιγμή.</string>
     <string name="player_quality">Ποιότητα</string>
     <string name="player_audio">Ήχος</string>
     <string name="player_subtitles">Υπότιτλοι</string>
@@ -438,7 +438,7 @@
     <string name="send_file_receiving">Λήψη %s</string>
     <string name="send_file_received">Ελήφθη το %s</string>
     <string name="send_file_not_saved">Δεν είναι δυνατή η αποθήκευση του %s</string>
-    <string name="send_page_title">Αποστολή στο TV Bro</string>
+    <string name="send_page_title">Αποστολή στο 网站TV伴侣</string>
     <string name="send_page_open_title">Άνοιγμα στην τηλεόραση</string>
     <string name="send_page_address_hint">Διεύθυνση ή αναζήτηση</string>
     <string name="send_page_send">Αποστολή</string>
@@ -448,7 +448,7 @@
     <string name="send_page_files_hint">Πηγαίνουν στις λήψεις της τηλεόρασης.</string>
     <string name="send_page_sending">Αποστολή %1$s… %2$s</string>
     <string name="send_page_saved">Το %1$s αποθηκεύτηκε στην τηλεόραση</string>
-    <string name="send_page_need_permission">Επιτρέψτε στο TV Bro της τηλεόρασης να αποθηκεύει αρχεία και στείλτε ξανά</string>
+    <string name="send_page_need_permission">Επιτρέψτε στο 网站TV伴侣 της τηλεόρασης να αποθηκεύει αρχεία και στείλτε ξανά</string>
     <string name="send_page_storage">Η τηλεόραση δεν μπορεί να αποθηκεύσει το αρχείο</string>
     <string name="send_page_cancelled">Το αρχείο ακυρώθηκε στην τηλεόραση</string>
     <string name="send_page_failed">Κάτι πήγε στραβά</string>
@@ -472,7 +472,7 @@
     <string name="settings_summary_advanced">Κρυφή μνήμη, εντοπισμός σφαλμάτων μηχανής, διακομιστής μεσολάβησης</string>
     <string name="settings_summary_proxy_s">Διακομιστής μεσολάβησης %s</string>
     <string name="settings_after_restart">Μετά την επανεκκίνηση</string>
-    <string name="settings_restart_message">Επανεκκινήστε το TV Bro για να εφαρμοστούν οι αλλαγές</string>
+    <string name="settings_restart_message">Επανεκκινήστε το 网站TV伴侣 για να εφαρμοστούν οι αλλαγές</string>
     <string name="settings_restart_now">Επανεκκίνηση τώρα</string>
     <string name="settings_turn_on">Ενεργοποίηση</string>
     <string name="settings_on">Ενεργό</string>
@@ -525,7 +525,7 @@
     <string name="settings_autoplay_summary">Τα βίντεο και οι ήχοι ξεκινούν χωρίς κλικ</string>
     <string name="settings_group_videos">Βίντεο</string>
     <string name="settings_video_hint">Υπόδειξη για βίντεο της σελίδας</string>
-    <string name="settings_video_hint_summary">Όταν ένα τέτοιο βίντεο αρχίζει να παίζει στη σελίδα, μια σύντομη υπόδειξη λέει ότι μπορεί να το αναπαράγει το πρόγραμμα αναπαραγωγής TV Bro</string>
+    <string name="settings_video_hint_summary">Όταν ένα τέτοιο βίντεο αρχίζει να παίζει στη σελίδα, μια σύντομη υπόδειξη λέει ότι μπορεί να το αναπαράγει το πρόγραμμα αναπαραγωγής 网站TV伴侣</string>
     <string name="settings_group_ad_blocking">Αποκλεισμός διαφημίσεων</string>
     <string name="settings_block_ads">Αποκλεισμός διαφημίσεων</string>
     <string name="settings_block_ads_summary_tv">Κάθε ιστότοπος μπορεί να τον απενεργοποιήσει στο πλαίσιό του</string>
@@ -656,15 +656,15 @@
     <string name="pin_repeat">Εισαγάγετε το PIN ξανά</string>
     <string name="pin_mismatch">Τα PIN δεν ταιριάζουν. Επιλέξτε ξανά.</string>
     <string name="pin_wait">Πάρα πολλές λάθος προσπάθειες. Δοκιμάστε ξανά σε %s</string>
-    <string name="pin_forgot">Ξεχάσατε το PIN; Το αφαιρεί μόνο η διαγραφή των δεδομένων του TV Bro στις ρυθμίσεις της συσκευής, μαζί με όλα όσα κρατά το πρόγραμμα περιήγησης.</string>
+    <string name="pin_forgot">Ξεχάσατε το PIN; Το αφαιρεί μόνο η διαγραφή των δεδομένων του 网站TV伴侣 στις ρυθμίσεις της συσκευής, μαζί με όλα όσα κρατά το πρόγραμμα περιήγησης.</string>
     <string name="settings_kids_on">Ενεργό, το κύριο προφίλ προστατεύεται με PIN</string>
     <string name="settings_kids_about">Τι είναι</string>
-    <string name="settings_kids_about_summary">Ένα προφίλ για παιδιά με δικούς του σελιδοδείκτες, ιστορικό, καρτέλες και συνδέσεις. Ό,τι κρατά το κύριο προφίλ (οι ιστότοποι όπου έχετε συνδεθεί, το ιστορικό σας, οι ρυθμίσεις) μένει πίσω από ένα PIN. Το παιδικό προφίλ δεν έχει ρυθμίσεις, κατάσταση ανώνυμης περιήγησης ή άλλες εφαρμογές, και λήψεις μόνο όσο επιτρέπονται εδώ.\n\nΠροστατεύει μόνο το TV Bro, όχι άλλες εφαρμογές ή τις ρυθμίσεις της συσκευής. Ένα ξεχασμένο PIN αφαιρείται μόνο με διαγραφή των δεδομένων του TV Bro.</string>
-    <string name="settings_kids_enable_summary">Το TV Bro θα ανοίγει στο παιδικό προφίλ· το κύριο θα ζητά PIN</string>
+    <string name="settings_kids_about_summary">Ένα προφίλ για παιδιά με δικούς του σελιδοδείκτες, ιστορικό, καρτέλες και συνδέσεις. Ό,τι κρατά το κύριο προφίλ (οι ιστότοποι όπου έχετε συνδεθεί, το ιστορικό σας, οι ρυθμίσεις) μένει πίσω από ένα PIN. Το παιδικό προφίλ δεν έχει ρυθμίσεις, κατάσταση ανώνυμης περιήγησης ή άλλες εφαρμογές, και λήψεις μόνο όσο επιτρέπονται εδώ.\n\nΠροστατεύει μόνο το 网站TV伴侣, όχι άλλες εφαρμογές ή τις ρυθμίσεις της συσκευής. Ένα ξεχασμένο PIN αφαιρείται μόνο με διαγραφή των δεδομένων του 网站TV伴侣.</string>
+    <string name="settings_kids_enable_summary">Το 网站TV伴侣 θα ανοίγει στο παιδικό προφίλ· το κύριο θα ζητά PIN</string>
     <string name="settings_kids_open">Άνοιγμα παιδικού προφίλ</string>
     <string name="settings_kids_open_summary">Η επιστροφή στο κύριο προφίλ (στο μενού της γραμμής) ζητά το PIN</string>
     <string name="settings_kids_lock">Κλείδωμα κύριου προφίλ</string>
-    <string name="settings_kids_lock_summary">Πότε το TV Bro επιστρέφει στο παιδικό προφίλ αφού φύγει από την οθόνη</string>
+    <string name="settings_kids_lock_summary">Πότε το 网站TV伴侣 επιστρέφει στο παιδικό προφίλ αφού φύγει από την οθόνη</string>
     <string name="settings_kids_lock_immediately">Αμέσως</string>
     <string name="settings_kids_lock_5">Μετά από 5 λεπτά</string>
     <string name="settings_kids_lock_30">Μετά από 30 λεπτά</string>
@@ -675,8 +675,8 @@
     <string name="settings_kids_disable">Απενεργοποίηση παιδικού προφίλ</string>
     <string name="settings_kids_disable_summary">Τίποτα δεν κλειδώνεται πια· οι σελιδοδείκτες, το ιστορικό και οι συνδέσεις του μένουν στη συσκευή</string>
     <string name="settings_kids_disable_button">Απενεργοποίηση</string>
-    <string name="settings_kids_disable_confirm">Απενεργοποίηση του παιδικού προφίλ; Το TV Bro δεν θα ζητά πια PIN.</string>
-    <string name="settings_kids_enabled">Το παιδικό προφίλ είναι ενεργό: το TV Bro ανοίγει πλέον σε αυτό</string>
+    <string name="settings_kids_disable_confirm">Απενεργοποίηση του παιδικού προφίλ; Το 网站TV伴侣 δεν θα ζητά πια PIN.</string>
+    <string name="settings_kids_enabled">Το παιδικό προφίλ είναι ενεργό: το 网站TV伴侣 ανοίγει πλέον σε αυτό</string>
     <string name="settings_kids_pin_changed">Το PIN άλλαξε</string>
     <string name="settings_channels_kids">Τα κανάλια είναι απενεργοποιημένα</string>
     <string name="settings_channels_kids_summary">Θα έδειχναν ό,τι κρατά το κύριο προφίλ, οπότε είναι απενεργοποιημένα όσο είναι ενεργό το παιδικό προφίλ</string>
@@ -713,7 +713,7 @@
         <item quantity="other">%s ιστότοποι</item>
     </plurals>
     <string name="settings_kids_site_lists_source">Από πού προέρχονται οι λίστες</string>
-    <string name="settings_kids_site_lists_source_summary">Οι λίστες αποκλεισμού DNS του HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). Το TV Bro τις κατεβάζει από το διαδίκτυο και τις ενημερώνει μία φορά τον μήνα.</string>
+    <string name="settings_kids_site_lists_source_summary">Οι λίστες αποκλεισμού DNS του HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). Το 网站TV伴侣 τις κατεβάζει από το διαδίκτυο και τις ενημερώνει μία φορά τον μήνα.</string>
     <string name="settings_kids_sites">Ιστότοποι</string>
     <string name="settings_kids_sites_filtered">Όλοι εκτός των φιλτραρισμένων</string>
     <string name="settings_kids_sites_allowed">Μόνο επιτρεπόμενοι</string>

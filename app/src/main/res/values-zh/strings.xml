@@ -42,7 +42,7 @@
   <string name="clear">清除</string>
   <string name="install">安装</string>
   <string name="turn_on_unknown_sources">请打开“未知来源”系统设置</string>
-  <string name="turn_on_unknown_sources_for_app">请允许 TV Bro 在系统设置中从“未知来源”安装应用</string>
+  <string name="turn_on_unknown_sources_for_app">请允许 网站TV伴侣 在系统设置中从“未知来源”安装应用</string>
   <string name="voice_search_not_found">找不到语音搜索</string>
   <string name="new_version_dialog_title">新版本可用</string>
   <string name="later">稍后提醒</string>
@@ -76,7 +76,7 @@
   <string name="direct_navigation_mode_title">直接导航模式</string>
   <string name="direct_navigation_mode_message">直接导航会隐藏屏幕光标，并将遥控器或游戏手柄的按键直接传给网页，从而支持电视或键盘焦点模式的网站高亮链接和控件。\n\n退出此模式：在电视遥控器上按“返回”，或在游戏手柄上长按 B 键。\n\n此模式在 WebView 引擎下效果最佳：WebView 支持用方向键在页面内移动焦点。</string>
   <string name="incognito_mode">隐身模式</string>
-  <string name="incognito_mode_hint">现在您可以以私密方式浏览，其他使用此设备的人将看不到您的活动。TV Bro 不会保存您的浏览历史记录、Cookie、网站数据以及在表单中输入的信息。\n\n但是，下载内容和书签仍会被保存。您访问的网站、您所在的组织或互联网服务提供商可能仍然可以看到您的活动。</string>
+  <string name="incognito_mode_hint">现在您可以以私密方式浏览，其他使用此设备的人将看不到您的活动。网站TV伴侣 不会保存您的浏览历史记录、Cookie、网站数据以及在表单中输入的信息。\n\n但是，下载内容和书签仍会被保存。您访问的网站、您所在的组织或互联网服务提供商可能仍然可以看到您的活动。</string>
   <string name="don_t_show_again">不再显示</string>
   <string name="why_icon_changed">为什么图标变了？</string>
   <string name="no_bookmarks_yet">还没有书签</string>
@@ -98,7 +98,7 @@
   <string name="external_app_open_error">找不到合适的应用</string>
   <string name="home_page">主页</string>
   <string-array name="home_page_modes">
-    <item>TV Bro 主页</item>
+    <item>网站TV伴侣 主页</item>
     <item>搜索引擎</item>
     <item>自定义</item>
     <item>空白页</item>
@@ -337,17 +337,17 @@
   <string name="download_failed_named">下载失败：%s</string>
   <string name="videos_on_page">页面中的视频</string>
   <string name="no_videos_on_page">此页面中未找到视频。只能由页面自身播放的视频（受保护的视频，或通过页面自己的代码串流的视频）无法在其他应用中打开。</string>
-  <string name="play_in_built_in_player">在 TV Bro 播放器中播放</string>
-  <string name="built_in_player">TV Bro 播放器</string>
+  <string name="play_in_built_in_player">在 网站TV伴侣 播放器中播放</string>
+  <string name="built_in_player">网站TV伴侣 播放器</string>
   <string name="player_menu_hint">视频设置</string>
   <string name="video_osd_cursor">光标</string>
   <string name="site_player">网站播放器</string>
-  <string name="player_opened">视频已在 TV Bro 播放器中打开：更流畅，并以屏幕的完整分辨率播放</string>
+  <string name="player_opened">视频已在 网站TV伴侣 播放器中打开：更流畅，并以屏幕的完整分辨率播放</string>
   <string name="player_fallback">视频将在网站播放器中继续播放</string>
   <string name="player_for_site">此网站的播放器</string>
   <string name="player_for_site_default">默认</string>
   <string name="player_for_site_site">网站</string>
-  <string name="player_default_built_in">当前：TV Bro 播放器</string>
+  <string name="player_default_built_in">当前：网站TV伴侣 播放器</string>
   <string name="player_default_site">当前：网站播放器</string>
   <string name="built_in_player_summary">更流畅，以屏幕的完整分辨率播放</string>
   <string name="site_player_summary">网站的按钮，用光标控制</string>
@@ -366,16 +366,16 @@
   <string name="player_error_format">不支持此视频的格式</string>
   <string name="player_error_protected">此视频受防复制保护</string>
   <string name="player_error_other">播放错误：%s</string>
-  <string name="choose_video_caption">选择正在播放的内容：将从 %s 起在 TV Bro 播放器中继续</string>
+  <string name="choose_video_caption">选择正在播放的内容：将从 %s 起在 网站TV伴侣 播放器中继续</string>
   <string name="choose_video_same_length">时长相同</string>
   <string name="choose_video_stay">留在网站播放器</string>
   <string name="player_error">无法播放此视频</string>
   <string name="player_back_to_page">返回页面</string>
-  <string name="page_video_hint">在 TV Bro 播放器中观看</string>
+  <string name="page_video_hint">在 网站TV伴侣 播放器中观看</string>
   <string name="key_back">返回</string>
   <string name="playing_on_page">正在页面中播放</string>
   <string name="settings_match_frame_rate">匹配视频帧率</string>
-  <string name="settings_match_frame_rate_summary">TV Bro 播放器会将电视切换到视频的帧率，使播放更流畅。切换时屏幕会短暂黑屏。</string>
+  <string name="settings_match_frame_rate_summary">网站TV伴侣 播放器会将电视切换到视频的帧率，使播放更流畅。切换时屏幕会短暂黑屏。</string>
   <string name="player_quality">画质</string>
   <string name="player_audio">音频</string>
   <string name="player_subtitles">字幕</string>
@@ -424,7 +424,7 @@
   <string name="send_file_receiving">正在接收 %s</string>
   <string name="send_file_received">已接收 %s</string>
   <string name="send_file_not_saved">无法保存 %s</string>
-  <string name="send_page_title">发送到 TV Bro</string>
+  <string name="send_page_title">发送到 网站TV伴侣</string>
   <string name="send_page_open_title">在电视上打开</string>
   <string name="send_page_address_hint">网址或搜索</string>
   <string name="send_page_send">发送</string>
@@ -434,7 +434,7 @@
   <string name="send_page_files_hint">文件会存入电视的下载内容。</string>
   <string name="send_page_sending">正在发送 %1$s… %2$s</string>
   <string name="send_page_saved">%1$s 已保存到电视</string>
-  <string name="send_page_need_permission">请在电视上允许 TV Bro 保存文件，然后重新发送</string>
+  <string name="send_page_need_permission">请在电视上允许 网站TV伴侣 保存文件，然后重新发送</string>
   <string name="send_page_storage">电视无法保存该文件</string>
   <string name="send_page_cancelled">文件已在电视上取消</string>
   <string name="send_page_failed">出了点问题</string>
@@ -458,7 +458,7 @@
   <string name="settings_summary_advanced">网页缓存、引擎调试、代理</string>
   <string name="settings_summary_proxy_s">代理 %s</string>
   <string name="settings_after_restart">重启后生效</string>
-  <string name="settings_restart_message">重启 TV Bro 以应用更改</string>
+  <string name="settings_restart_message">重启 网站TV伴侣 以应用更改</string>
   <string name="settings_restart_now">立即重启</string>
   <string name="settings_turn_on">开启</string>
   <string name="settings_on">已开启</string>
@@ -511,7 +511,7 @@
   <string name="settings_autoplay_summary">视频和声音无需点击即开始播放</string>
   <string name="settings_group_videos">视频</string>
   <string name="settings_video_hint">页面视频提示</string>
-  <string name="settings_video_hint_summary">当此类视频开始在页面中播放时，会显示一条简短提示，说明 TV Bro 播放器可以播放它</string>
+  <string name="settings_video_hint_summary">当此类视频开始在页面中播放时，会显示一条简短提示，说明 网站TV伴侣 播放器可以播放它</string>
   <string name="settings_group_ad_blocking">广告拦截</string>
   <string name="settings_block_ads">拦截广告</string>
   <string name="settings_block_ads_summary_tv">每个网站都可以在其网站面板中关闭此功能</string>
@@ -641,15 +641,15 @@
   <string name="pin_repeat">再次输入 PIN 码</string>
   <string name="pin_mismatch">两次输入的 PIN 码不一致。请重新设置。</string>
   <string name="pin_wait">错误次数过多。请在 %s 后重试</string>
-  <string name="pin_forgot">忘记了 PIN 码？只有在设备设置中清除 TV Bro 的数据才能移除它，浏览器保存的所有内容也会一并清除。</string>
+  <string name="pin_forgot">忘记了 PIN 码？只有在设备设置中清除 网站TV伴侣 的数据才能移除它，浏览器保存的所有内容也会一并清除。</string>
   <string name="settings_kids_on">已开启，主资料受 PIN 码保护</string>
   <string name="settings_kids_about">这是什么</string>
-  <string name="settings_kids_about_summary">为儿童准备的资料，拥有自己的书签、历史记录、标签页和登录。主资料保存的内容（你登录的网站、你的历史记录、设置）由 PIN 码保护。儿童资料没有设置、无痕模式或其他应用，只有在这里允许时才能下载。\n\n它只保护 TV Bro，不保护其他应用或设备设置。忘记的 PIN 码只能通过清除 TV Bro 的数据来移除。</string>
-  <string name="settings_kids_enable_summary">TV Bro 将在儿童资料中打开；主资料需要 PIN 码</string>
+  <string name="settings_kids_about_summary">为儿童准备的资料，拥有自己的书签、历史记录、标签页和登录。主资料保存的内容（你登录的网站、你的历史记录、设置）由 PIN 码保护。儿童资料没有设置、无痕模式或其他应用，只有在这里允许时才能下载。\n\n它只保护 网站TV伴侣，不保护其他应用或设备设置。忘记的 PIN 码只能通过清除 网站TV伴侣 的数据来移除。</string>
+  <string name="settings_kids_enable_summary">网站TV伴侣 将在儿童资料中打开；主资料需要 PIN 码</string>
   <string name="settings_kids_open">打开儿童资料</string>
   <string name="settings_kids_open_summary">返回主资料（在工具栏菜单中）需要 PIN 码</string>
   <string name="settings_kids_lock">锁定主资料</string>
-  <string name="settings_kids_lock_summary">TV Bro 离开屏幕后何时回到儿童资料</string>
+  <string name="settings_kids_lock_summary">网站TV伴侣 离开屏幕后何时回到儿童资料</string>
   <string name="settings_kids_lock_immediately">立即</string>
   <string name="settings_kids_lock_5">5 分钟后</string>
   <string name="settings_kids_lock_30">30 分钟后</string>
@@ -660,8 +660,8 @@
   <string name="settings_kids_disable">关闭儿童资料</string>
   <string name="settings_kids_disable_summary">之后不再锁定任何内容；它的书签、历史记录和登录信息仍保留在设备上</string>
   <string name="settings_kids_disable_button">关闭</string>
-  <string name="settings_kids_disable_confirm">要关闭儿童资料吗？TV Bro 将不再要求输入 PIN 码。</string>
-  <string name="settings_kids_enabled">儿童资料已开启：TV Bro 今后将在其中打开</string>
+  <string name="settings_kids_disable_confirm">要关闭儿童资料吗？网站TV伴侣 将不再要求输入 PIN 码。</string>
+  <string name="settings_kids_enabled">儿童资料已开启：网站TV伴侣 今后将在其中打开</string>
   <string name="settings_kids_pin_changed">PIN 码已更改</string>
   <string name="settings_channels_kids">频道已关闭</string>
   <string name="settings_channels_kids_summary">频道会显示主资料保存的内容，因此在儿童资料开启期间处于关闭状态</string>
@@ -696,7 +696,7 @@
         <item quantity="other">%s 个网站</item>
     </plurals>
     <string name="settings_kids_site_lists_source">列表的来源</string>
-    <string name="settings_kids_site_lists_source_summary">HaGeZi 的 DNS 拦截列表（github.com/hagezi/dns-blocklists，GPL-3.0）。TV Bro 从互联网下载它们，每月更新一次。</string>
+    <string name="settings_kids_site_lists_source_summary">HaGeZi 的 DNS 拦截列表（github.com/hagezi/dns-blocklists，GPL-3.0）。网站TV伴侣 从互联网下载它们，每月更新一次。</string>
     <string name="settings_kids_sites">网站</string>
     <string name="settings_kids_sites_filtered">除过滤外全部</string>
     <string name="settings_kids_sites_allowed">仅允许的</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TV Bro：電視網頁瀏覽器</string>
+    <string name="app_name">网站TV伴侣：電視網頁瀏覽器</string>
     <string name="error">錯誤</string>
     <string name="ok">OK</string>
     <string name="url_prompt">輸入關鍵字或網址</string>
@@ -44,7 +44,7 @@
     <string name="clear">清除</string>
     <string name="install">安裝</string>
     <string name="turn_on_unknown_sources">請在系統設定中啟用「未知來源」</string>
-    <string name="turn_on_unknown_sources_for_app">請在系統設定中允許 TV Bro 安裝來自「未知來源」的應用程式</string>
+    <string name="turn_on_unknown_sources_for_app">請在系統設定中允許 网站TV伴侣 安裝來自「未知來源」的應用程式</string>
     <string name="voice_search_not_found">找不到語音搜尋</string>
     <string name="new_version_dialog_title">有可用的新版本</string>
     <string name="later">稍後</string>
@@ -73,7 +73,7 @@
     <string name="direct_navigation_mode_message">直接導覽會隱藏螢幕游標，並將遙控器或遊戲手把的按鍵直接傳給網頁，讓支援電視或鍵盤焦點的網站能突顯連結與控制項。\n\n若要離開此模式：在電視遙控器上按「返回」，或在遊戲手把上長按 B 鍵。\n\n此模式以 WebView 引擎效果最佳：WebView 支援用方向鍵在頁面內移動焦點。</string>
     <string name="theme">主題</string>
     <string name="incognito_mode">無痕模式</string>
-    <string name="incognito_mode_hint">您現在可以私密瀏覽，其他使用此裝置的人無法看到您的活動。TV Bro 不會儲存您的歷史紀錄、Cookies、網站資料，以及輸入表單的資訊。\n\n然而，下載和書籤仍會被儲存。您的活動仍可能會被您造訪的網站、您的組織，或是網路服務供應商看到。</string>
+    <string name="incognito_mode_hint">您現在可以私密瀏覽，其他使用此裝置的人無法看到您的活動。网站TV伴侣 不會儲存您的歷史紀錄、Cookies、網站資料，以及輸入表單的資訊。\n\n然而，下載和書籤仍會被儲存。您的活動仍可能會被您造訪的網站、您的組織，或是網路服務供應商看到。</string>
     <string name="don_t_show_again">不再顯示</string>
     <string name="why_icon_changed">為什麼圖示變了？</string>
     <string name="block_popups">阻擋彈出式視窗</string>
@@ -98,7 +98,7 @@
         <item>最常造訪</item>
     </string-array>
     <string-array name="home_page_modes">
-        <item>TV Bro 首頁</item>
+        <item>网站TV伴侣 首頁</item>
         <item>搜尋引擎</item>
         <item>自訂</item>
         <item>空白</item>
@@ -337,17 +337,17 @@
     <string name="download_failed_named">下載失敗：%s</string>
     <string name="videos_on_page">頁面中的影片</string>
     <string name="no_videos_on_page">此頁面中找不到影片。只能由頁面本身播放的影片（受保護的影片，或透過頁面自己的程式碼串流的影片）無法在其他應用程式中開啟。</string>
-    <string name="play_in_built_in_player">在 TV Bro 播放器中播放</string>
-    <string name="built_in_player">TV Bro 播放器</string>
+    <string name="play_in_built_in_player">在 网站TV伴侣 播放器中播放</string>
+    <string name="built_in_player">网站TV伴侣 播放器</string>
     <string name="player_menu_hint">影片設定</string>
     <string name="video_osd_cursor">游標</string>
     <string name="site_player">網站播放器</string>
-    <string name="player_opened">影片已在 TV Bro 播放器中開啟：更流暢，並以螢幕的完整解析度播放</string>
+    <string name="player_opened">影片已在 网站TV伴侣 播放器中開啟：更流暢，並以螢幕的完整解析度播放</string>
     <string name="player_fallback">影片將在網站播放器中繼續播放</string>
     <string name="player_for_site">此網站的播放器</string>
     <string name="player_for_site_default">預設</string>
     <string name="player_for_site_site">網站</string>
-    <string name="player_default_built_in">目前：TV Bro 播放器</string>
+    <string name="player_default_built_in">目前：网站TV伴侣 播放器</string>
     <string name="player_default_site">目前：網站播放器</string>
     <string name="built_in_player_summary">更流暢，以螢幕的完整解析度播放</string>
     <string name="site_player_summary">網站的按鈕，用游標控制</string>
@@ -366,16 +366,16 @@
     <string name="player_error_format">不支援此影片的格式</string>
     <string name="player_error_protected">此影片受防複製保護</string>
     <string name="player_error_other">播放錯誤：%s</string>
-    <string name="choose_video_caption">選擇正在播放的內容：將從 %s 起在 TV Bro 播放器中繼續</string>
+    <string name="choose_video_caption">選擇正在播放的內容：將從 %s 起在 网站TV伴侣 播放器中繼續</string>
     <string name="choose_video_same_length">長度相同</string>
     <string name="choose_video_stay">留在網站播放器</string>
     <string name="player_error">無法播放此影片</string>
     <string name="player_back_to_page">返回頁面</string>
-    <string name="page_video_hint">在 TV Bro 播放器中觀看</string>
+    <string name="page_video_hint">在 网站TV伴侣 播放器中觀看</string>
     <string name="key_back">返回</string>
     <string name="playing_on_page">正在頁面中播放</string>
     <string name="settings_match_frame_rate">配合影片的畫面更新率</string>
-    <string name="settings_match_frame_rate_summary">TV Bro 播放器會將電視切換至影片的畫面更新率，讓播放更流暢。切換時螢幕會短暫變黑。</string>
+    <string name="settings_match_frame_rate_summary">网站TV伴侣 播放器會將電視切換至影片的畫面更新率，讓播放更流暢。切換時螢幕會短暫變黑。</string>
     <string name="player_quality">畫質</string>
     <string name="player_audio">音訊</string>
     <string name="player_subtitles">字幕</string>
@@ -424,7 +424,7 @@
     <string name="send_file_receiving">正在接收 %s</string>
     <string name="send_file_received">已接收 %s</string>
     <string name="send_file_not_saved">無法儲存 %s</string>
-    <string name="send_page_title">傳送到 TV Bro</string>
+    <string name="send_page_title">傳送到 网站TV伴侣</string>
     <string name="send_page_open_title">在電視上開啟</string>
     <string name="send_page_address_hint">網址或搜尋</string>
     <string name="send_page_send">傳送</string>
@@ -434,7 +434,7 @@
     <string name="send_page_files_hint">檔案會存到電視的下載項目。</string>
     <string name="send_page_sending">正在傳送 %1$s… %2$s</string>
     <string name="send_page_saved">%1$s 已儲存到電視</string>
-    <string name="send_page_need_permission">請在電視上允許 TV Bro 儲存檔案，然後重新傳送</string>
+    <string name="send_page_need_permission">請在電視上允許 网站TV伴侣 儲存檔案，然後重新傳送</string>
     <string name="send_page_storage">電視無法儲存該檔案</string>
     <string name="send_page_cancelled">檔案已在電視上取消</string>
     <string name="send_page_failed">發生錯誤</string>
@@ -458,7 +458,7 @@
     <string name="settings_summary_advanced">網頁快取、引擎偵錯、Proxy</string>
     <string name="settings_summary_proxy_s">Proxy %s</string>
     <string name="settings_after_restart">重新啟動後生效</string>
-    <string name="settings_restart_message">重新啟動 TV Bro 以套用變更</string>
+    <string name="settings_restart_message">重新啟動 网站TV伴侣 以套用變更</string>
     <string name="settings_restart_now">立即重新啟動</string>
     <string name="settings_turn_on">開啟</string>
     <string name="settings_on">已開啟</string>
@@ -511,7 +511,7 @@
     <string name="settings_autoplay_summary">影片和聲音無需點擊即開始播放</string>
     <string name="settings_group_videos">影片</string>
     <string name="settings_video_hint">頁面影片提示</string>
-    <string name="settings_video_hint_summary">當此類影片開始在頁面中播放時，會顯示簡短提示，說明 TV Bro 播放器可以播放它</string>
+    <string name="settings_video_hint_summary">當此類影片開始在頁面中播放時，會顯示簡短提示，說明 网站TV伴侣 播放器可以播放它</string>
     <string name="settings_group_ad_blocking">廣告封鎖</string>
     <string name="settings_block_ads">封鎖廣告</string>
     <string name="settings_block_ads_summary_tv">每個網站都能在其網站面板中關閉此功能</string>
@@ -641,15 +641,15 @@
     <string name="pin_repeat">再次輸入 PIN 碼</string>
     <string name="pin_mismatch">兩次輸入的 PIN 碼不一致。請重新設定。</string>
     <string name="pin_wait">錯誤次數過多。請在 %s 後重試</string>
-    <string name="pin_forgot">忘記 PIN 碼了嗎？只有在裝置設定中清除 TV Bro 的資料才能移除它，瀏覽器保存的所有內容也會一併清除。</string>
+    <string name="pin_forgot">忘記 PIN 碼了嗎？只有在裝置設定中清除 网站TV伴侣 的資料才能移除它，瀏覽器保存的所有內容也會一併清除。</string>
     <string name="settings_kids_on">已開啟，主要設定檔受 PIN 碼保護</string>
     <string name="settings_kids_about">這是什麼</string>
-    <string name="settings_kids_about_summary">為兒童準備的設定檔，擁有自己的書籤、歷史記錄、分頁和登入。主要設定檔保存的內容（你登入的網站、你的歷史記錄、設定）由 PIN 碼保護。兒童設定檔沒有設定、無痕模式或其他應用程式，只有在這裡允許時才能下載。\n\n它只保護 TV Bro，不保護其他應用程式或裝置設定。忘記的 PIN 碼只能透過清除 TV Bro 的資料來移除。</string>
-    <string name="settings_kids_enable_summary">TV Bro 將在兒童設定檔中開啟；主要設定檔需要 PIN 碼</string>
+    <string name="settings_kids_about_summary">為兒童準備的設定檔，擁有自己的書籤、歷史記錄、分頁和登入。主要設定檔保存的內容（你登入的網站、你的歷史記錄、設定）由 PIN 碼保護。兒童設定檔沒有設定、無痕模式或其他應用程式，只有在這裡允許時才能下載。\n\n它只保護 网站TV伴侣，不保護其他應用程式或裝置設定。忘記的 PIN 碼只能透過清除 网站TV伴侣 的資料來移除。</string>
+    <string name="settings_kids_enable_summary">网站TV伴侣 將在兒童設定檔中開啟；主要設定檔需要 PIN 碼</string>
     <string name="settings_kids_open">開啟兒童設定檔</string>
     <string name="settings_kids_open_summary">返回主要設定檔（在工具列選單中）需要 PIN 碼</string>
     <string name="settings_kids_lock">鎖定主要設定檔</string>
-    <string name="settings_kids_lock_summary">TV Bro 離開畫面後何時回到兒童設定檔</string>
+    <string name="settings_kids_lock_summary">网站TV伴侣 離開畫面後何時回到兒童設定檔</string>
     <string name="settings_kids_lock_immediately">立即</string>
     <string name="settings_kids_lock_5">5 分鐘後</string>
     <string name="settings_kids_lock_30">30 分鐘後</string>
@@ -660,8 +660,8 @@
     <string name="settings_kids_disable">關閉兒童設定檔</string>
     <string name="settings_kids_disable_summary">之後不再鎖定任何內容；它的書籤、歷史紀錄和登入資訊仍保留在裝置上</string>
     <string name="settings_kids_disable_button">關閉</string>
-    <string name="settings_kids_disable_confirm">要關閉兒童設定檔嗎？TV Bro 將不再要求輸入 PIN 碼。</string>
-    <string name="settings_kids_enabled">兒童設定檔已開啟：TV Bro 今後將在其中開啟</string>
+    <string name="settings_kids_disable_confirm">要關閉兒童設定檔嗎？网站TV伴侣 將不再要求輸入 PIN 碼。</string>
+    <string name="settings_kids_enabled">兒童設定檔已開啟：网站TV伴侣 今後將在其中開啟</string>
     <string name="settings_kids_pin_changed">PIN 碼已變更</string>
     <string name="settings_channels_kids">頻道已關閉</string>
     <string name="settings_channels_kids_summary">頻道會顯示主要設定檔保存的內容，因此在兒童設定檔開啟期間會保持關閉</string>
@@ -696,7 +696,7 @@
         <item quantity="other">%s 個網站</item>
     </plurals>
     <string name="settings_kids_site_lists_source">清單的來源</string>
-    <string name="settings_kids_site_lists_source_summary">HaGeZi 的 DNS 封鎖清單（github.com/hagezi/dns-blocklists，GPL-3.0）。TV Bro 從網際網路下載它們，每月更新一次。</string>
+    <string name="settings_kids_site_lists_source_summary">HaGeZi 的 DNS 封鎖清單（github.com/hagezi/dns-blocklists，GPL-3.0）。网站TV伴侣 從網際網路下載它們，每月更新一次。</string>
     <string name="settings_kids_sites">網站</string>
     <string name="settings_kids_sites_filtered">除過濾外全部</string>
     <string name="settings_kids_sites_allowed">僅允許的</string>

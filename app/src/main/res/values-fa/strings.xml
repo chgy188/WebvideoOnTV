@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">TV Bro: مرورگر وب تلویزیون</string>
+  <string name="app_name">网站TV伴侣: مرورگر وب تلویزیون</string>
   <string name="error">خطا</string>
   <string name="ok">تأیید</string>
   <string name="url_prompt">جستجو یا URL را تایپ کنید</string>
@@ -42,7 +42,7 @@
   <string name="clear">پاک کردن</string>
   <string name="install">نصب</string>
   <string name="turn_on_unknown_sources">لطفاً تنظیم سیستمی «منابع ناشناخته» را فعال کنید</string>
-  <string name="turn_on_unknown_sources_for_app">لطفاً در تنظیمات سیستم به TV Bro اجازه دهید برنامه‌ها را از «منابع ناشناخته» نصب کند</string>
+  <string name="turn_on_unknown_sources_for_app">لطفاً در تنظیمات سیستم به 网站TV伴侣 اجازه دهید برنامه‌ها را از «منابع ناشناخته» نصب کند</string>
   <string name="voice_search_not_found">جستجوی صوتی یافت نشد</string>
   <string name="new_version_dialog_title">نسخه جدید در دسترس است</string>
   <string name="later">بعداً</string>
@@ -76,7 +76,7 @@
   <string name="direct_navigation_mode_title">حالت پیمایش مستقیم</string>
   <string name="direct_navigation_mode_message">پیمایش مستقیم مکان‌نما را پنهان می‌کند و فشردن کلیدهای ریموت یا دسته بازی را مستقیماً به صفحه وب می‌فرستد تا سایت‌هایی که فوکوس تلویزیونی یا صفحه‌کلید را پشتیبانی می‌کنند بتوانند پیوندها و کنترل‌ها را برجسته کنند.\n\nبرای خروج از این حالت: «برگشت» را روی ریموت تلویزیون بزنید یا دکمه B دسته را نگه دارید.\n\nاین حالت با موتور WebView بهتر کار می‌کند: WebView جابه‌جایی فوکوس در صفحه با D-pad را پشتیبانی می‌کند.</string>
   <string name="incognito_mode">حالت ناشناس</string>
-  <string name="incognito_mode_hint">اکنون می‌توانید به‌صورت خصوصی مرور کنید و سایر افرادی که از این دستگاه استفاده می‌کنند فعالیت شما را نخواهند دید. TV Bro تاریخچه مرور، کوکی‌ها، داده‌های سایت‌ها و اطلاعات واردشده در فرم‌ها را ذخیره نمی‌کند.\n\nبا این حال، بارگیری‌ها و نشانک‌ها ذخیره خواهند شد. ممکن است فعالیت شما همچنان برای وب‌سایت‌هایی که بازدید می‌کنید، سازمان شما یا ارائه‌دهنده خدمات اینترنت قابل مشاهده باشد.</string>
+  <string name="incognito_mode_hint">اکنون می‌توانید به‌صورت خصوصی مرور کنید و سایر افرادی که از این دستگاه استفاده می‌کنند فعالیت شما را نخواهند دید. 网站TV伴侣 تاریخچه مرور، کوکی‌ها، داده‌های سایت‌ها و اطلاعات واردشده در فرم‌ها را ذخیره نمی‌کند.\n\nبا این حال، بارگیری‌ها و نشانک‌ها ذخیره خواهند شد. ممکن است فعالیت شما همچنان برای وب‌سایت‌هایی که بازدید می‌کنید، سازمان شما یا ارائه‌دهنده خدمات اینترنت قابل مشاهده باشد.</string>
   <string name="don_t_show_again">دیگر نشان نده</string>
   <string name="why_icon_changed">چرا نماد تغییر کرد؟</string>
   <string name="no_bookmarks_yet">هنوز هیچ نشانکی وجود ندارد</string>
@@ -98,7 +98,7 @@
   </string-array>
   <string name="home_page">صفحه اصلی</string>
   <string-array name="home_page_modes">
-    <item>صفحه اصلی TV Bro</item>
+    <item>صفحه اصلی 网站TV伴侣</item>
     <item>موتور جستجو</item>
     <item>سفارشی</item>
     <item>خالی</item>
@@ -347,17 +347,17 @@
   <string name="download_failed_named">بارگیری ناموفق بود: %s</string>
   <string name="videos_on_page">ویدیوهای صفحه</string>
   <string name="no_videos_on_page">ویدیویی در این صفحه یافت نشد. ویدیوهایی که فقط خود صفحه پخش می‌کند (محافظت‌شده یا پخش‌شده با کد خود صفحه) در برنامه‌های دیگر باز نمی‌شوند.</string>
-  <string name="play_in_built_in_player">پخش در پخش‌کننده TV Bro</string>
-  <string name="built_in_player">پخش‌کننده TV Bro</string>
+  <string name="play_in_built_in_player">پخش در پخش‌کننده 网站TV伴侣</string>
+  <string name="built_in_player">پخش‌کننده 网站TV伴侣</string>
   <string name="player_menu_hint">تنظیمات ویدیو</string>
   <string name="video_osd_cursor">نشانگر</string>
   <string name="site_player">پخش‌کننده سایت</string>
-  <string name="player_opened">ویدیو در پخش‌کننده TV Bro باز شد: روان‌تر و با وضوح کامل صفحه</string>
+  <string name="player_opened">ویدیو در پخش‌کننده 网站TV伴侣 باز شد: روان‌تر و با وضوح کامل صفحه</string>
   <string name="player_fallback">ویدیو در پخش‌کننده سایت ادامه می‌یابد</string>
   <string name="player_for_site">پخش‌کننده برای این سایت</string>
   <string name="player_for_site_default">پیش‌فرض</string>
   <string name="player_for_site_site">سایت</string>
-  <string name="player_default_built_in">اکنون: پخش‌کننده TV Bro</string>
+  <string name="player_default_built_in">اکنون: پخش‌کننده 网站TV伴侣</string>
   <string name="player_default_site">اکنون: پخش‌کننده سایت</string>
   <string name="built_in_player_summary">روان‌تر، با وضوح کامل صفحه</string>
   <string name="site_player_summary">دکمه‌های سایت، کنترل با نشانگر</string>
@@ -376,16 +376,16 @@
   <string name="player_error_format">قالب این ویدیو پشتیبانی نمی‌شود</string>
   <string name="player_error_protected">ویدیو در برابر کپی محافظت شده است</string>
   <string name="player_error_other">خطای پخش: %s</string>
-  <string name="choose_video_caption">انتخاب کنید چه چیزی پخش می‌شود: از %s در پخش‌کننده TV Bro ادامه می‌یابد</string>
+  <string name="choose_video_caption">انتخاب کنید چه چیزی پخش می‌شود: از %s در پخش‌کننده 网站TV伴侣 ادامه می‌یابد</string>
   <string name="choose_video_same_length">همان مدت</string>
   <string name="choose_video_stay">ماندن در پخش‌کننده سایت</string>
   <string name="player_error">این ویدیو قابل پخش نیست</string>
   <string name="player_back_to_page">بازگشت به صفحه</string>
-  <string name="page_video_hint">تماشا در پخش‌کننده TV Bro</string>
+  <string name="page_video_hint">تماشا در پخش‌کننده 网站TV伴侣</string>
   <string name="key_back">برگشت</string>
   <string name="playing_on_page">در حال پخش در صفحه</string>
   <string name="settings_match_frame_rate">تطبیق نرخ فریم با ویدیو</string>
-  <string name="settings_match_frame_rate_summary">پخش‌کننده TV Bro تلویزیون را به نرخ فریم ویدیو تغییر می‌دهد تا روان پخش شود. هنگام تغییر، صفحه یک لحظه سیاه می‌شود.</string>
+  <string name="settings_match_frame_rate_summary">پخش‌کننده 网站TV伴侣 تلویزیون را به نرخ فریم ویدیو تغییر می‌دهد تا روان پخش شود. هنگام تغییر، صفحه یک لحظه سیاه می‌شود.</string>
   <string name="player_quality">کیفیت</string>
   <string name="player_audio">صدا</string>
   <string name="player_subtitles">زیرنویس</string>
@@ -437,7 +437,7 @@
   <string name="send_file_receiving">در حال دریافت %s</string>
   <string name="send_file_received">%s دریافت شد</string>
   <string name="send_file_not_saved">ذخیرهٔ %s ممکن نیست</string>
-  <string name="send_page_title">ارسال به TV Bro</string>
+  <string name="send_page_title">ارسال به 网站TV伴侣</string>
   <string name="send_page_open_title">باز کردن در تلویزیون</string>
   <string name="send_page_address_hint">نشانی یا جست‌وجو</string>
   <string name="send_page_send">ارسال</string>
@@ -447,7 +447,7 @@
   <string name="send_page_files_hint">به بارگیری‌های تلویزیون می‌روند.</string>
   <string name="send_page_sending">در حال ارسال %1$s… %2$s</string>
   <string name="send_page_saved">%1$s در تلویزیون ذخیره شد</string>
-  <string name="send_page_need_permission">به TV Bro در تلویزیون اجازهٔ ذخیرهٔ فایل بدهید و دوباره بفرستید</string>
+  <string name="send_page_need_permission">به 网站TV伴侣 در تلویزیون اجازهٔ ذخیرهٔ فایل بدهید و دوباره بفرستید</string>
   <string name="send_page_storage">تلویزیون نمی‌تواند فایل را ذخیره کند</string>
   <string name="send_page_cancelled">فایل در تلویزیون لغو شد</string>
   <string name="send_page_failed">مشکلی پیش آمد</string>
@@ -471,7 +471,7 @@
   <string name="settings_summary_advanced">حافظه پنهان وب، اشکال‌زدایی موتور، پروکسی</string>
   <string name="settings_summary_proxy_s">پروکسی %s</string>
   <string name="settings_after_restart">پس از راه‌اندازی مجدد</string>
-  <string name="settings_restart_message">برای اعمال تغییرات، TV Bro را دوباره راه‌اندازی کنید</string>
+  <string name="settings_restart_message">برای اعمال تغییرات، 网站TV伴侣 را دوباره راه‌اندازی کنید</string>
   <string name="settings_restart_now">اکنون راه‌اندازی مجدد</string>
   <string name="settings_turn_on">روشن کردن</string>
   <string name="settings_on">روشن</string>
@@ -524,7 +524,7 @@
   <string name="settings_autoplay_summary">ویدیوها و صداها بدون کلیک شروع می‌شوند</string>
   <string name="settings_group_videos">ویدیوها</string>
   <string name="settings_video_hint">راهنمای ویدیوهای یافت‌شده در صفحه</string>
-  <string name="settings_video_hint_summary">وقتی چنین ویدیویی در صفحه شروع به پخش می‌کند، یادداشت کوتاهی می‌گوید که پخش‌کننده TV Bro می‌تواند آن را پخش کند</string>
+  <string name="settings_video_hint_summary">وقتی چنین ویدیویی در صفحه شروع به پخش می‌کند، یادداشت کوتاهی می‌گوید که پخش‌کننده 网站TV伴侣 می‌تواند آن را پخش کند</string>
   <string name="settings_group_ad_blocking">مسدودسازی تبلیغات</string>
   <string name="settings_block_ads">مسدود کردن تبلیغات</string>
   <string name="settings_block_ads_summary_tv">برای هر سایت می‌توان آن را در پنل سایت خاموش کرد</string>
@@ -655,15 +655,15 @@
   <string name="pin_repeat">پین را یک بار دیگر وارد کنید</string>
   <string name="pin_mismatch">پین‌ها یکسان نیستند. دوباره یکی انتخاب کنید.</string>
   <string name="pin_wait">تلاش‌های نادرست بیش از حد. %s دیگر دوباره امتحان کنید</string>
-  <string name="pin_forgot">پین را فراموش کرده‌اید؟ فقط پاک کردن داده‌های TV Bro در تنظیمات دستگاه آن را حذف می‌کند، همراه با همه چیزهایی که مرورگر نگه می‌دارد.</string>
+  <string name="pin_forgot">پین را فراموش کرده‌اید؟ فقط پاک کردن داده‌های 网站TV伴侣 در تنظیمات دستگاه آن را حذف می‌کند، همراه با همه چیزهایی که مرورگر نگه می‌دارد.</string>
   <string name="settings_kids_on">روشن، نمایه اصلی پشت پین است</string>
   <string name="settings_kids_about">این چیست</string>
-  <string name="settings_kids_about_summary">نمایه‌ای برای کودکان با نشانک‌ها، تاریخچه، زبانه‌ها و ورودهای خودش. آنچه نمایه اصلی نگه می‌دارد (سایت‌هایی که در آن‌ها وارد شده‌اید، تاریخچه شما، تنظیمات) پشت یک PIN می‌ماند. نمایه کودک تنظیمات، حالت ناشناس یا برنامه‌های دیگر ندارد و بارگیری فقط تا وقتی که اینجا اجازه داده شده باشد.\n\nفقط از TV Bro محافظت می‌کند، نه از برنامه‌های دیگر یا تنظیمات دستگاه. PIN فراموش‌شده فقط با پاک کردن داده‌های TV Bro حذف می‌شود.</string>
-  <string name="settings_kids_enable_summary">TV Bro در نمایه کودک باز می‌شود؛ نمایه اصلی پین می‌خواهد</string>
+  <string name="settings_kids_about_summary">نمایه‌ای برای کودکان با نشانک‌ها، تاریخچه، زبانه‌ها و ورودهای خودش. آنچه نمایه اصلی نگه می‌دارد (سایت‌هایی که در آن‌ها وارد شده‌اید، تاریخچه شما، تنظیمات) پشت یک PIN می‌ماند. نمایه کودک تنظیمات، حالت ناشناس یا برنامه‌های دیگر ندارد و بارگیری فقط تا وقتی که اینجا اجازه داده شده باشد.\n\nفقط از 网站TV伴侣 محافظت می‌کند، نه از برنامه‌های دیگر یا تنظیمات دستگاه. PIN فراموش‌شده فقط با پاک کردن داده‌های 网站TV伴侣 حذف می‌شود.</string>
+  <string name="settings_kids_enable_summary">网站TV伴侣 در نمایه کودک باز می‌شود؛ نمایه اصلی پین می‌خواهد</string>
   <string name="settings_kids_open">باز کردن نمایه کودک</string>
   <string name="settings_kids_open_summary">بازگشت به نمایه اصلی (در منوی نوار) پین می‌خواهد</string>
   <string name="settings_kids_lock">قفل کردن نمایه اصلی</string>
-  <string name="settings_kids_lock_summary">وقتی TV Bro پس از رفتن از صفحه به نمایه کودک برمی‌گردد</string>
+  <string name="settings_kids_lock_summary">وقتی 网站TV伴侣 پس از رفتن از صفحه به نمایه کودک برمی‌گردد</string>
   <string name="settings_kids_lock_immediately">بی‌درنگ</string>
   <string name="settings_kids_lock_5">پس از ۵ دقیقه</string>
   <string name="settings_kids_lock_30">پس از ۳۰ دقیقه</string>
@@ -674,8 +674,8 @@
   <string name="settings_kids_disable">خاموش کردن نمایه کودک</string>
   <string name="settings_kids_disable_summary">دیگر چیزی قفل نیست؛ نشانک‌ها، تاریخچه و ورودهای آن روی دستگاه می‌مانند</string>
   <string name="settings_kids_disable_button">خاموش کردن</string>
-  <string name="settings_kids_disable_confirm">نمایه کودک خاموش شود؟ TV Bro دیگر پین نمی‌خواهد.</string>
-  <string name="settings_kids_enabled">نمایه کودک روشن است: TV Bro از این پس در آن باز می‌شود</string>
+  <string name="settings_kids_disable_confirm">نمایه کودک خاموش شود؟ 网站TV伴侣 دیگر پین نمی‌خواهد.</string>
+  <string name="settings_kids_enabled">نمایه کودک روشن است: 网站TV伴侣 از این پس در آن باز می‌شود</string>
   <string name="settings_kids_pin_changed">پین تغییر کرد</string>
   <string name="settings_channels_kids">کانال‌ها خاموش هستند</string>
   <string name="settings_channels_kids_summary">آن‌ها آنچه نمایه اصلی نگه می‌دارد را نشان می‌دادند، پس تا وقتی نمایه کودک روشن است خاموش هستند</string>
@@ -712,7 +712,7 @@
         <item quantity="other">%s سایت</item>
     </plurals>
     <string name="settings_kids_site_lists_source">فهرست‌ها از کجا می‌آیند</string>
-    <string name="settings_kids_site_lists_source_summary">فهرست‌های مسدودسازی DNS هاگزی (github.com/hagezi/dns-blocklists، GPL-3.0). TV Bro آن‌ها را از اینترنت بارگیری می‌کند و ماهی یک بار به‌روز می‌کند.</string>
+    <string name="settings_kids_site_lists_source_summary">فهرست‌های مسدودسازی DNS هاگزی (github.com/hagezi/dns-blocklists، GPL-3.0). 网站TV伴侣 آن‌ها را از اینترنت بارگیری می‌کند و ماهی یک بار به‌روز می‌کند.</string>
     <string name="settings_kids_sites">سایت‌ها</string>
     <string name="settings_kids_sites_filtered">همه به‌جز فیلترشده‌ها</string>
     <string name="settings_kids_sites_allowed">فقط مجازها</string>

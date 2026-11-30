@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">TV Bro: Webbrowser für TVs</string>
+  <string name="app_name">网站TV伴侣: Webbrowser für TVs</string>
   <string name="error">Fehler</string>
   <string name="ok">OK</string>
   <string name="url_prompt">Suchbegriff oder URL eingeben</string>
@@ -42,7 +42,7 @@
   <string name="clear">Löschen</string>
   <string name="install">Installieren</string>
   <string name="turn_on_unknown_sources">Bitte aktivieren Sie die Systemeinstellung „Unbekannte Quellen“</string>
-  <string name="turn_on_unknown_sources_for_app">Bitte erlauben Sie TV Bro in den Systemeinstellungen, Apps aus „Unbekannten Quellen“ zu installieren</string>
+  <string name="turn_on_unknown_sources_for_app">Bitte erlauben Sie 网站TV伴侣 in den Systemeinstellungen, Apps aus „Unbekannten Quellen“ zu installieren</string>
   <string name="voice_search_not_found">Sprachsuche nicht gefunden</string>
   <string name="new_version_dialog_title">Neue Version verfügbar</string>
   <string name="later">Später</string>
@@ -76,7 +76,7 @@
   <string name="direct_navigation_mode_title">Direkter Navigationsmodus</string>
   <string name="direct_navigation_mode_message">Direkte Navigation blendet den Bildschirm-Cursor aus und leitet Tasten von Ihrer Fernbedienung oder Ihrem Gamecontroller direkt an die Webseite weiter, sodass Seiten mit TV- oder Tastaturfokus Links und Steuerelemente hervorheben können.\n\nUm diesen Modus zu beenden: Drücken Sie Zurück auf der TV-Fernbedienung oder halten Sie die B-Taste am Gamecontroller gedrückt.\n\nDieser Modus funktioniert am besten mit der WebView-Engine: WebView unterstützt das Verschieben des Fokus durch die Seite mit dem Steuerkreuz.</string>
   <string name="incognito_mode">Inkognito-Modus</string>
-  <string name="incognito_mode_hint">Jetzt können Sie privat surfen und andere Personen, die dieses Gerät verwenden, können Ihre Aktivitäten nicht sehen. TV Bro speichert Ihren Browserverlauf, Cookies und Websitedaten sowie in Formulare eingegebene Informationen nicht.\n\nDownloads und Lesezeichen werden jedoch gespeichert. Ihre Aktivitäten sind möglicherweise weiterhin für von Ihnen besuchte Websites, Ihre Organisation oder Ihren Internetdienstanbieter sichtbar.</string>
+  <string name="incognito_mode_hint">Jetzt können Sie privat surfen und andere Personen, die dieses Gerät verwenden, können Ihre Aktivitäten nicht sehen. 网站TV伴侣 speichert Ihren Browserverlauf, Cookies und Websitedaten sowie in Formulare eingegebene Informationen nicht.\n\nDownloads und Lesezeichen werden jedoch gespeichert. Ihre Aktivitäten sind möglicherweise weiterhin für von Ihnen besuchte Websites, Ihre Organisation oder Ihren Internetdienstanbieter sichtbar.</string>
   <string name="don_t_show_again">Nicht mehr anzeigen</string>
   <string name="why_icon_changed">Warum wurde das Symbol geändert?</string>
   <string name="no_bookmarks_yet">Noch keine Lesezeichen</string>
@@ -98,7 +98,7 @@
   </string-array>
   <string name="home_page">Startseite</string>
   <string-array name="home_page_modes">
-    <item>TV Bro-Startseite</item>
+    <item>网站TV伴侣-Startseite</item>
     <item>Suchmaschine</item>
     <item>Benutzerdefiniert</item>
     <item>Leer</item>
@@ -346,17 +346,17 @@
   <string name="download_failed_named">Download fehlgeschlagen: %s</string>
   <string name="videos_on_page">Videos auf der Seite</string>
   <string name="no_videos_on_page">Auf dieser Seite wurden keine Videos gefunden. Videos, die nur die Seite selbst abspielen kann (geschützt oder über eigenen Code gestreamt), lassen sich nicht in anderen Apps öffnen.</string>
-  <string name="play_in_built_in_player">Im TV Bro Player abspielen</string>
-  <string name="built_in_player">TV Bro Player</string>
+  <string name="play_in_built_in_player">Im 网站TV伴侣 Player abspielen</string>
+  <string name="built_in_player">网站TV伴侣 Player</string>
   <string name="player_menu_hint">Videoeinstellungen</string>
   <string name="video_osd_cursor">Cursor</string>
   <string name="site_player">Player der Website</string>
-  <string name="player_opened">Video im TV Bro Player geöffnet: flüssiger und in voller Bildschirmauflösung</string>
+  <string name="player_opened">Video im 网站TV伴侣 Player geöffnet: flüssiger und in voller Bildschirmauflösung</string>
   <string name="player_fallback">Das Video läuft im Player der Website weiter</string>
   <string name="player_for_site">Player für diese Website</string>
   <string name="player_for_site_default">Standard</string>
   <string name="player_for_site_site">Website</string>
-  <string name="player_default_built_in">Derzeit: TV Bro Player</string>
+  <string name="player_default_built_in">Derzeit: 网站TV伴侣 Player</string>
   <string name="player_default_site">Derzeit: Player der Website</string>
   <string name="built_in_player_summary">Flüssiger, in voller Bildschirmauflösung</string>
   <string name="site_player_summary">Schaltflächen der Website, Steuerung mit dem Cursor</string>
@@ -375,16 +375,16 @@
   <string name="player_error_format">Das Format dieses Videos wird nicht unterstützt</string>
   <string name="player_error_protected">Das Video ist kopiergeschützt</string>
   <string name="player_error_other">Wiedergabefehler: %s</string>
-  <string name="choose_video_caption">Wählen Sie, was läuft: Es geht ab %s im TV Bro Player weiter</string>
+  <string name="choose_video_caption">Wählen Sie, was läuft: Es geht ab %s im 网站TV伴侣 Player weiter</string>
   <string name="choose_video_same_length">Gleiche Länge</string>
   <string name="choose_video_stay">Im Player der Website bleiben</string>
   <string name="player_error">Dieses Video kann nicht abgespielt werden</string>
   <string name="player_back_to_page">Zurück zur Seite</string>
-  <string name="page_video_hint">Im TV Bro Player ansehen</string>
+  <string name="page_video_hint">Im 网站TV伴侣 Player ansehen</string>
   <string name="key_back">Zurück</string>
   <string name="playing_on_page">Wird auf der Seite abgespielt</string>
   <string name="settings_match_frame_rate">Bildrate an Videos anpassen</string>
-  <string name="settings_match_frame_rate_summary">Der TV Bro Player schaltet den Fernseher auf die Bildrate des Videos um, damit es flüssig läuft. Beim Umschalten wird der Bildschirm kurz schwarz.</string>
+  <string name="settings_match_frame_rate_summary">Der 网站TV伴侣 Player schaltet den Fernseher auf die Bildrate des Videos um, damit es flüssig läuft. Beim Umschalten wird der Bildschirm kurz schwarz.</string>
   <string name="player_quality">Qualität</string>
   <string name="player_audio">Audio</string>
   <string name="player_subtitles">Untertitel</string>
@@ -436,7 +436,7 @@
   <string name="send_file_receiving">%s wird empfangen</string>
   <string name="send_file_received">%s empfangen</string>
   <string name="send_file_not_saved">%s kann nicht gespeichert werden</string>
-  <string name="send_page_title">An TV Bro senden</string>
+  <string name="send_page_title">An 网站TV伴侣 senden</string>
   <string name="send_page_open_title">Auf dem Fernseher öffnen</string>
   <string name="send_page_address_hint">Adresse oder Suche</string>
   <string name="send_page_send">Senden</string>
@@ -446,7 +446,7 @@
   <string name="send_page_files_hint">Sie landen in den Downloads des Fernsehers.</string>
   <string name="send_page_sending">%1$s wird gesendet… %2$s</string>
   <string name="send_page_saved">%1$s ist auf dem Fernseher gespeichert</string>
-  <string name="send_page_need_permission">Erlauben Sie TV Bro auf dem Fernseher, Dateien zu speichern, und senden Sie erneut</string>
+  <string name="send_page_need_permission">Erlauben Sie 网站TV伴侣 auf dem Fernseher, Dateien zu speichern, und senden Sie erneut</string>
   <string name="send_page_storage">Der Fernseher kann die Datei nicht speichern</string>
   <string name="send_page_cancelled">Die Datei wurde auf dem Fernseher abgebrochen</string>
   <string name="send_page_failed">Etwas ist schiefgelaufen</string>
@@ -470,7 +470,7 @@
   <string name="settings_summary_advanced">Web-Cache, Engine-Debugging, Proxy</string>
   <string name="settings_summary_proxy_s">Proxy %s</string>
   <string name="settings_after_restart">Nach Neustart</string>
-  <string name="settings_restart_message">Starten Sie TV Bro neu, um die Änderungen zu übernehmen</string>
+  <string name="settings_restart_message">Starten Sie 网站TV伴侣 neu, um die Änderungen zu übernehmen</string>
   <string name="settings_restart_now">Jetzt neu starten</string>
   <string name="settings_turn_on">Einschalten</string>
   <string name="settings_on">An</string>
@@ -523,7 +523,7 @@
   <string name="settings_autoplay_summary">Videos und Töne starten ohne Klick</string>
   <string name="settings_group_videos">Videos</string>
   <string name="settings_video_hint">Hinweis auf gefundene Videos</string>
-  <string name="settings_video_hint_summary">Wenn ein solches Video auf der Seite startet, weist ein kurzer Hinweis darauf hin, dass der TV Bro Player es abspielen kann</string>
+  <string name="settings_video_hint_summary">Wenn ein solches Video auf der Seite startet, weist ein kurzer Hinweis darauf hin, dass der 网站TV伴侣 Player es abspielen kann</string>
   <string name="settings_group_ad_blocking">Werbeblocker</string>
   <string name="settings_block_ads">Werbung blockieren</string>
   <string name="settings_block_ads_summary_tv">Für jede Website im Website-Bereich abschaltbar</string>
@@ -654,15 +654,15 @@
   <string name="pin_repeat">PIN noch einmal eingeben</string>
   <string name="pin_mismatch">Die PINs stimmen nicht überein. Bitte neu festlegen.</string>
   <string name="pin_wait">Zu viele falsche Versuche. Erneut möglich in %s</string>
-  <string name="pin_forgot">PIN vergessen? Nur das Löschen der Daten von TV Bro in den Geräteeinstellungen entfernt sie, zusammen mit allem, was der Browser speichert.</string>
+  <string name="pin_forgot">PIN vergessen? Nur das Löschen der Daten von 网站TV伴侣 in den Geräteeinstellungen entfernt sie, zusammen mit allem, was der Browser speichert.</string>
   <string name="settings_kids_on">An, das Hauptprofil ist durch eine PIN geschützt</string>
   <string name="settings_kids_about">Was ist das</string>
-  <string name="settings_kids_about_summary">Ein Profil für Kinder mit eigenen Lesezeichen, eigenem Verlauf, eigenen Tabs und Anmeldungen. Was das Hauptprofil speichert (die Websites, bei denen Sie angemeldet sind, Ihr Verlauf, die Einstellungen), liegt hinter einer PIN. Das Kinderprofil hat keine Einstellungen, keinen Inkognito-Modus und keine anderen Apps, und Downloads nur, solange sie hier erlaubt sind.\n\nEs schützt nur TV Bro, nicht andere Apps oder die Einstellungen des Geräts. Eine vergessene PIN wird nur durch das Löschen der Daten von TV Bro entfernt.</string>
-  <string name="settings_kids_enable_summary">TV Bro öffnet sich im Kinderprofil; das Hauptprofil fragt nach einer PIN</string>
+  <string name="settings_kids_about_summary">Ein Profil für Kinder mit eigenen Lesezeichen, eigenem Verlauf, eigenen Tabs und Anmeldungen. Was das Hauptprofil speichert (die Websites, bei denen Sie angemeldet sind, Ihr Verlauf, die Einstellungen), liegt hinter einer PIN. Das Kinderprofil hat keine Einstellungen, keinen Inkognito-Modus und keine anderen Apps, und Downloads nur, solange sie hier erlaubt sind.\n\nEs schützt nur 网站TV伴侣, nicht andere Apps oder die Einstellungen des Geräts. Eine vergessene PIN wird nur durch das Löschen der Daten von 网站TV伴侣 entfernt.</string>
+  <string name="settings_kids_enable_summary">网站TV伴侣 öffnet sich im Kinderprofil; das Hauptprofil fragt nach einer PIN</string>
   <string name="settings_kids_open">Kinderprofil öffnen</string>
   <string name="settings_kids_open_summary">Die Rückkehr ins Hauptprofil (im Menü der Leiste) fragt nach der PIN</string>
   <string name="settings_kids_lock">Hauptprofil sperren</string>
-  <string name="settings_kids_lock_summary">Wann TV Bro ins Kinderprofil zurückkehrt, nachdem es den Bildschirm verlassen hat</string>
+  <string name="settings_kids_lock_summary">Wann 网站TV伴侣 ins Kinderprofil zurückkehrt, nachdem es den Bildschirm verlassen hat</string>
   <string name="settings_kids_lock_immediately">Sofort</string>
   <string name="settings_kids_lock_5">Nach 5 Minuten</string>
   <string name="settings_kids_lock_30">Nach 30 Minuten</string>
@@ -673,8 +673,8 @@
   <string name="settings_kids_disable">Kinderprofil ausschalten</string>
   <string name="settings_kids_disable_summary">Dann ist nichts gesperrt; seine Lesezeichen, sein Verlauf und seine Anmeldungen bleiben auf dem Gerät</string>
   <string name="settings_kids_disable_button">Ausschalten</string>
-  <string name="settings_kids_disable_confirm">Kinderprofil ausschalten? TV Bro fragt dann nicht mehr nach der PIN.</string>
-  <string name="settings_kids_enabled">Das Kinderprofil ist an: TV Bro öffnet sich ab jetzt darin</string>
+  <string name="settings_kids_disable_confirm">Kinderprofil ausschalten? 网站TV伴侣 fragt dann nicht mehr nach der PIN.</string>
+  <string name="settings_kids_enabled">Das Kinderprofil ist an: 网站TV伴侣 öffnet sich ab jetzt darin</string>
   <string name="settings_kids_pin_changed">PIN geändert</string>
   <string name="settings_channels_kids">Kanäle sind aus</string>
   <string name="settings_channels_kids_summary">Sie würden zeigen, was das Hauptprofil speichert, daher sind sie aus, solange das Kinderprofil an ist</string>
@@ -711,7 +711,7 @@
         <item quantity="other">%s Websites</item>
     </plurals>
     <string name="settings_kids_site_lists_source">Woher die Listen kommen</string>
-    <string name="settings_kids_site_lists_source_summary">HaGeZis DNS-Blocklisten (github.com/hagezi/dns-blocklists, GPL-3.0). TV Bro lädt sie aus dem Internet und aktualisiert sie einmal im Monat.</string>
+    <string name="settings_kids_site_lists_source_summary">HaGeZis DNS-Blocklisten (github.com/hagezi/dns-blocklists, GPL-3.0). 网站TV伴侣 lädt sie aus dem Internet und aktualisiert sie einmal im Monat.</string>
     <string name="settings_kids_sites">Websites</string>
     <string name="settings_kids_sites_filtered">Alle außer gefilterten</string>
     <string name="settings_kids_sites_allowed">Nur erlaubte</string>

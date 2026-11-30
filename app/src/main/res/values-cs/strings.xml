@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TV Bro: webový prohlížeč pro TV</string>
+    <string name="app_name">网站TV伴侣: webový prohlížeč pro TV</string>
     <string name="error">Chyba</string>
     <string name="ok">OK</string>
     <string name="url_prompt">Zadejte hledaný text nebo URL</string>
@@ -44,7 +44,7 @@
     <string name="clear">Vymazat</string>
     <string name="install">Instalovat</string>
     <string name="turn_on_unknown_sources">Zapněte prosím systémové nastavení „Neznámé zdroje“</string>
-    <string name="turn_on_unknown_sources_for_app">Povolte prosím v nastavení systému aplikaci TV Bro instalovat aplikace z „Neznámých zdrojů“</string>
+    <string name="turn_on_unknown_sources_for_app">Povolte prosím v nastavení systému aplikaci 网站TV伴侣 instalovat aplikace z „Neznámých zdrojů“</string>
     <string name="voice_search_not_found">Hlasové vyhledávání nebylo nalezeno</string>
     <string name="new_version_dialog_title">Je k dispozici nová verze</string>
     <string name="later">Později</string>
@@ -79,7 +79,7 @@
         <item>Tmavý</item>
     </array>
     <string name="incognito_mode">Anonymní režim</string>
-    <string name="incognito_mode_hint">Nyní můžete prohlížet soukromě a ostatní lidé, kteří toto zařízení používají, neuvidí vaši aktivitu. TV Bro nebude ukládat historii prohlížení, soubory cookie a data webů ani informace zadané do formulářů.\n\nStažené soubory a záložky se však uloží. Vaše aktivita může být stále viditelná pro navštěvované weby, vaši organizaci nebo poskytovatele internetových služeb.</string>
+    <string name="incognito_mode_hint">Nyní můžete prohlížet soukromě a ostatní lidé, kteří toto zařízení používají, neuvidí vaši aktivitu. 网站TV伴侣 nebude ukládat historii prohlížení, soubory cookie a data webů ani informace zadané do formulářů.\n\nStažené soubory a záložky se však uloží. Vaše aktivita může být stále viditelná pro navštěvované weby, vaši organizaci nebo poskytovatele internetových služeb.</string>
     <string name="don_t_show_again">Znovu nezobrazovat</string>
     <string name="why_icon_changed">Proč se změnila ikona?</string>
     <string name="block_popups">Blokování vyskakovacích oken</string>
@@ -99,7 +99,7 @@
     <string name="external_app_open_error">Nelze najít vhodnou aplikaci</string>
     <string name="home_page">Domovská stránka</string>
     <array name="home_page_modes">
-        <item>Domovská stránka TV Bro</item>
+        <item>Domovská stránka 网站TV伴侣</item>
         <item>Vyhledávač</item>
         <item>Vlastní</item>
         <item>Prázdná</item>
@@ -368,17 +368,17 @@
     <string name="download_failed_named">Stahování selhalo: %s</string>
     <string name="videos_on_page">Videa na stránce</string>
     <string name="no_videos_on_page">Na této stránce nebyla nalezena žádná videa. Videa, která stránka přehrává jen sama (chráněná nebo streamovaná jejím vlastním kódem), nelze otevřít v jiných aplikacích.</string>
-    <string name="play_in_built_in_player">Přehrát v přehrávači TV Bro</string>
-    <string name="built_in_player">Přehrávač TV Bro</string>
+    <string name="play_in_built_in_player">Přehrát v přehrávači 网站TV伴侣</string>
+    <string name="built_in_player">Přehrávač 网站TV伴侣</string>
     <string name="player_menu_hint">Nastavení videa</string>
     <string name="video_osd_cursor">Kurzor</string>
     <string name="site_player">Přehrávač webu</string>
-    <string name="player_opened">Video se otevřelo v přehrávači TV Bro: plynuleji a v plném rozlišení obrazovky</string>
+    <string name="player_opened">Video se otevřelo v přehrávači 网站TV伴侣: plynuleji a v plném rozlišení obrazovky</string>
     <string name="player_fallback">Video bude pokračovat v přehrávači webu</string>
     <string name="player_for_site">Přehrávač pro tento web</string>
     <string name="player_for_site_default">Výchozí</string>
     <string name="player_for_site_site">Web</string>
-    <string name="player_default_built_in">Nyní: přehrávač TV Bro</string>
+    <string name="player_default_built_in">Nyní: přehrávač 网站TV伴侣</string>
     <string name="player_default_site">Nyní: přehrávač webu</string>
     <string name="built_in_player_summary">Plynuleji, v plném rozlišení obrazovky</string>
     <string name="site_player_summary">Tlačítka webu, ovládání kurzorem</string>
@@ -397,16 +397,16 @@
     <string name="player_error_format">Formát tohoto videa není podporován</string>
     <string name="player_error_protected">Video je chráněno proti kopírování</string>
     <string name="player_error_other">Chyba přehrávání: %s</string>
-    <string name="choose_video_caption">Vyberte, co se přehrává: pokračuje od %s v přehrávači TV Bro</string>
+    <string name="choose_video_caption">Vyberte, co se přehrává: pokračuje od %s v přehrávači 网站TV伴侣</string>
     <string name="choose_video_same_length">Stejná délka</string>
     <string name="choose_video_stay">Zůstat v přehrávači webu</string>
     <string name="player_error">Toto video nelze přehrát</string>
     <string name="player_back_to_page">Zpět na stránku</string>
-    <string name="page_video_hint">Sledovat v přehrávači TV Bro</string>
+    <string name="page_video_hint">Sledovat v přehrávači 网站TV伴侣</string>
     <string name="key_back">Zpět</string>
     <string name="playing_on_page">Přehrává se na stránce</string>
     <string name="settings_match_frame_rate">Přizpůsobit snímkovou frekvenci videím</string>
-    <string name="settings_match_frame_rate_summary">Přehrávač TV Bro přepne televizor na snímkovou frekvenci videa, aby se přehrávalo plynule. Při přepnutí obrazovka na okamžik zčerná.</string>
+    <string name="settings_match_frame_rate_summary">Přehrávač 网站TV伴侣 přepne televizor na snímkovou frekvenci videa, aby se přehrávalo plynule. Při přepnutí obrazovka na okamžik zčerná.</string>
     <string name="player_quality">Kvalita</string>
     <string name="player_audio">Zvuk</string>
     <string name="player_subtitles">Titulky</string>
@@ -464,7 +464,7 @@
     <string name="send_file_receiving">Přijímání %s</string>
     <string name="send_file_received">%s přijato</string>
     <string name="send_file_not_saved">%s nelze uložit</string>
-    <string name="send_page_title">Odeslat do TV Bro</string>
+    <string name="send_page_title">Odeslat do 网站TV伴侣</string>
     <string name="send_page_open_title">Otevřít v televizi</string>
     <string name="send_page_address_hint">Adresa nebo hledání</string>
     <string name="send_page_send">Odeslat</string>
@@ -474,7 +474,7 @@
     <string name="send_page_files_hint">Půjdou do stahování televize.</string>
     <string name="send_page_sending">Odesílání %1$s… %2$s</string>
     <string name="send_page_saved">%1$s je uloženo v televizi</string>
-    <string name="send_page_need_permission">Povolte TV Bro v televizi ukládat soubory a odešlete znovu</string>
+    <string name="send_page_need_permission">Povolte 网站TV伴侣 v televizi ukládat soubory a odešlete znovu</string>
     <string name="send_page_storage">Televize nemůže soubor uložit</string>
     <string name="send_page_cancelled">Soubor byl v televizi zrušen</string>
     <string name="send_page_failed">Něco se pokazilo</string>
@@ -498,7 +498,7 @@
     <string name="settings_summary_advanced">Webová mezipaměť, ladění jádra, proxy</string>
     <string name="settings_summary_proxy_s">Proxy %s</string>
     <string name="settings_after_restart">Po restartu</string>
-    <string name="settings_restart_message">Restartujte TV Bro, aby se změny projevily</string>
+    <string name="settings_restart_message">Restartujte 网站TV伴侣, aby se změny projevily</string>
     <string name="settings_restart_now">Restartovat</string>
     <string name="settings_turn_on">Zapnout</string>
     <string name="settings_on">Zapnuto</string>
@@ -551,7 +551,7 @@
     <string name="settings_autoplay_summary">Videa a zvuky se spustí bez kliknutí</string>
     <string name="settings_group_videos">Videa</string>
     <string name="settings_video_hint">Tip na nalezená videa</string>
-    <string name="settings_video_hint_summary">Když se takové video začne na stránce přehrávat, krátký tip oznámí, že ho umí přehrát přehrávač TV Bro</string>
+    <string name="settings_video_hint_summary">Když se takové video začne na stránce přehrávat, krátký tip oznámí, že ho umí přehrát přehrávač 网站TV伴侣</string>
     <string name="settings_group_ad_blocking">Blokování reklam</string>
     <string name="settings_block_ads">Blokovat reklamy</string>
     <string name="settings_block_ads_summary_tv">Pro každý web ho lze vypnout v jeho panelu</string>
@@ -684,15 +684,15 @@
     <string name="pin_repeat">Zadejte PIN ještě jednou</string>
     <string name="pin_mismatch">PIN se neshodují. Zvolte ho znovu.</string>
     <string name="pin_wait">Příliš mnoho chybných pokusů. Zkuste to znovu za %s</string>
-    <string name="pin_forgot">Zapomněli jste PIN? Odstraní ho jen vymazání dat TV Bro v nastavení zařízení, spolu se vším, co prohlížeč uchovává.</string>
+    <string name="pin_forgot">Zapomněli jste PIN? Odstraní ho jen vymazání dat 网站TV伴侣 v nastavení zařízení, spolu se vším, co prohlížeč uchovává.</string>
     <string name="settings_kids_on">Zapnuto, hlavní profil je za PIN</string>
     <string name="settings_kids_about">Co to je</string>
-    <string name="settings_kids_about_summary">Profil pro děti s vlastními záložkami, historií, kartami a přihlášeními. Co uchovává hlavní profil (weby, kde jste přihlášeni, vaše historie, nastavení), je za PINem. Dětský profil nemá nastavení, anonymní režim ani jiné aplikace a stahování jen tehdy, když je tady povolené.\n\nChrání jen TV Bro, ne jiné aplikace ani nastavení zařízení. Zapomenutý PIN odstraní jen vymazání dat TV Bro.</string>
-    <string name="settings_kids_enable_summary">TV Bro se bude otevírat v dětském profilu; hlavní profil se zeptá na PIN</string>
+    <string name="settings_kids_about_summary">Profil pro děti s vlastními záložkami, historií, kartami a přihlášeními. Co uchovává hlavní profil (weby, kde jste přihlášeni, vaše historie, nastavení), je za PINem. Dětský profil nemá nastavení, anonymní režim ani jiné aplikace a stahování jen tehdy, když je tady povolené.\n\nChrání jen 网站TV伴侣, ne jiné aplikace ani nastavení zařízení. Zapomenutý PIN odstraní jen vymazání dat 网站TV伴侣.</string>
+    <string name="settings_kids_enable_summary">网站TV伴侣 se bude otevírat v dětském profilu; hlavní profil se zeptá na PIN</string>
     <string name="settings_kids_open">Otevřít dětský profil</string>
     <string name="settings_kids_open_summary">Návrat do hlavního profilu (v nabídce lišty) se zeptá na PIN</string>
     <string name="settings_kids_lock">Zamknout hlavní profil</string>
-    <string name="settings_kids_lock_summary">Kdy se TV Bro vrátí do dětského profilu poté, co zmizí z obrazovky</string>
+    <string name="settings_kids_lock_summary">Kdy se 网站TV伴侣 vrátí do dětského profilu poté, co zmizí z obrazovky</string>
     <string name="settings_kids_lock_immediately">Hned</string>
     <string name="settings_kids_lock_5">Po 5 minutách</string>
     <string name="settings_kids_lock_30">Po 30 minutách</string>
@@ -703,8 +703,8 @@
     <string name="settings_kids_disable">Vypnout dětský profil</string>
     <string name="settings_kids_disable_summary">Nic pak nebude zamčené; jeho záložky, historie a přihlášení zůstanou v zařízení</string>
     <string name="settings_kids_disable_button">Vypnout</string>
-    <string name="settings_kids_disable_confirm">Vypnout dětský profil? TV Bro se už nebude ptát na PIN.</string>
-    <string name="settings_kids_enabled">Dětský profil je zapnutý: TV Bro se od teď otevírá v něm</string>
+    <string name="settings_kids_disable_confirm">Vypnout dětský profil? 网站TV伴侣 se už nebude ptát na PIN.</string>
+    <string name="settings_kids_enabled">Dětský profil je zapnutý: 网站TV伴侣 se od teď otevírá v něm</string>
     <string name="settings_kids_pin_changed">PIN změněn</string>
     <string name="settings_channels_kids">Kanály jsou vypnuté</string>
     <string name="settings_channels_kids_summary">Ukazovaly by, co uchovává hlavní profil, proto jsou vypnuté, dokud je zapnutý dětský profil</string>
@@ -745,7 +745,7 @@
         <item quantity="other">%s webů</item>
     </plurals>
     <string name="settings_kids_site_lists_source">Odkud seznamy jsou</string>
-    <string name="settings_kids_site_lists_source_summary">DNS blocklisty HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). TV Bro je stahuje z internetu a aktualizuje jednou měsíčně.</string>
+    <string name="settings_kids_site_lists_source_summary">DNS blocklisty HaGeZi (github.com/hagezi/dns-blocklists, GPL-3.0). 网站TV伴侣 je stahuje z internetu a aktualizuje jednou měsíčně.</string>
     <string name="settings_kids_sites">Weby</string>
     <string name="settings_kids_sites_filtered">Všechny kromě filtrovaných</string>
     <string name="settings_kids_sites_allowed">Jen povolené</string>

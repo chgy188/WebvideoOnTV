@@ -37,11 +37,12 @@ class HomeCardsView @JvmOverloads constructor(
         fun onCardMenu(link: HomePageLink, anchor: View)
         fun onAdd(anchor: View)
         fun onAddMenu(anchor: View)
+        fun onSettings(anchor: View)
     }
 
     var callback: Callback? = null
 
-    private data class Slot(val link: HomePageLink?, val view: View)
+    private data class Slot(val link: HomePageLink?, val view: View, val settings: Boolean = false)
 
     private val rows = arrayOfNulls<LinearLayout>(3)
     private var slots: List<Slot> = emptyList()
@@ -50,6 +51,7 @@ class HomeCardsView @JvmOverloads constructor(
     private var links: List<HomePageLink> = emptyList()
 
     private val addTile: View by lazy { buildAddTile() }
+    private val settingsTile: View by lazy { buildSettingsTile() }
     private val iconScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onDetachedFromWindow() {
@@ -133,7 +135,8 @@ class HomeCardsView @JvmOverloads constructor(
         val slot = slots.getOrNull(focusIndex) ?: return true
         val link = slot.link
         if (link == null) {
-            if (menu) callback?.onAddMenu(slot.view) else callback?.onAdd(slot.view)
+            if (slot.settings) callback?.onSettings(slot.view)
+            else if (menu) callback?.onAddMenu(slot.view) else callback?.onAdd(slot.view)
         } else {
             if (menu) callback?.onCardMenu(link, slot.view) else callback?.onOpen(link)
         }
@@ -160,12 +163,12 @@ class HomeCardsView @JvmOverloads constructor(
         return true
     }
 
-    private fun pageCount(): Int = ((links.size + 1) + SLOTS_PER_PAGE - 1) / SLOTS_PER_PAGE
+    private fun pageCount(): Int = ((links.size + 2) + SLOTS_PER_PAGE - 1) / SLOTS_PER_PAGE
 
     private fun paginate() {
         rows.forEach { it?.removeAllViews() }
         val start = page * SLOTS_PER_PAGE
-        val all = links.map { Slot(it, buildCard(it)) } + Slot(null, addTile)
+        val all = links.map { Slot(it, buildCard(it)) } + Slot(null, addTile) + Slot(null, settingsTile, settings = true)
         val visible = all.drop(start).take(SLOTS_PER_PAGE)
         slots = visible
         visible.forEachIndexed { i, slot ->
@@ -259,6 +262,35 @@ class HomeCardsView @JvmOverloads constructor(
                 }
             }
         }
+    }
+
+    /** 首页的“设置”入口：固定排在卡片后面，遥控器方向键可以走到 */
+    private fun buildSettingsTile(): View {
+        val cell = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            isFocusable = false
+            isClickable = true
+            setOnClickListener { callback?.onSettings(this) }
+        }
+        cell.addView(ImageView(context).apply {
+            setImageResource(R.drawable.ic_settings)
+            setColorFilter(COLOR_ACCENT)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = context.getString(R.string.settings)
+            setPadding(dp(24), dp(16), dp(24), dp(16))
+        }, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
+        cell.addView(TextView(context).apply {
+            text = context.getString(R.string.settings)
+            setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(6), 0, 0)
+        })
+        return cell
     }
 
     private fun buildAddTile(): View {

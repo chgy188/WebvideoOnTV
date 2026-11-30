@@ -11,7 +11,7 @@ var searchEngineUrlMap = {
     };
 var recommendationsToDisplay = [];
 
-//GeckoView shows this page as a page of TV Bro's extension, which talks to the app through the extension
+//GeckoView shows this page as a page of 网站TV伴侣's extension, which talks to the app through the extension
 //messaging (WebView adds TVBro to the page itself)
 if (!window.TVBro && typeof browser !== "undefined" && browser.runtime && browser.runtime.connectNative) {
     var appPort = browser.runtime.connectNative("tvbro");
@@ -283,7 +283,7 @@ function hideVoiceSearchUI() {
 var searchEngine = localStorage.getItem('search-engine') ? localStorage.getItem('search-engine') : "google";
 var searchEngineUrl = localStorage.getItem('search-engine-url') ? localStorage.getItem('search-engine-url') : searchEngineUrlMap[searchEngine];
 
-//the page has no inline handlers: TV Bro also shows it as a page of its GeckoView extension,
+//the page has no inline handlers: 网站TV伴侣 also shows it as a page of its GeckoView extension,
 //where only scripts from files run
 for (var i = 0; i < PAGE_SIZE; i++) {
     (function (index) {
