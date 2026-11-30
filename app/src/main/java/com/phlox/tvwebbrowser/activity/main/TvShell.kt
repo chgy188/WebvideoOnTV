@@ -1276,6 +1276,8 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     }
 
     private var renderedTabIdentity: Int? = null
+    /** tab + 去掉 fragment 的地址：变了就说明换页了 */
+    private var renderedPageKey: String? = null
 
     override fun render(state: CurrentTabState) {
         findInPage.onPage(state.tabIdentity, state.url, state.loading)
@@ -1293,6 +1295,11 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         //the seek bar of the video mode: the title of the tab, the player of the site
         vb.vVideoOsd.setInfo(state.title, PageVideoRowText.sitePlayerCaption(activity.getString(R.string.site_player), state.host))
         playerChoice.setPage(page)
+        if (page != renderedPageKey) {
+            //换页/换片：旧的媒体信息立刻作废，播放器列表面板只认当前页新报上来的
+            renderedPageKey = page
+            clearPageVideosForNewPage()
+        }
         if (tabChanged) {
             onRenderedTabChanged()
         }
@@ -1353,10 +1360,34 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     /** The videos of the shown page other apps can play: the badge of the bar and the panel */
     private var pageVideosList: List<PageVideo> = emptyList()
 
+    /** 换页瞬间清空播放器列表，避免上一页/上一集的码流还挂在面板里 */
+    private fun clearPageVideosForNewPage() {
+        pageVideosList = emptyList()
+        vb.vActionBar.setPageVideoCount(0)
+        vb.vVideosPanel.render(emptyList())
+    }
+
     private fun onPageVideosChanged(videos: List<PageVideo>) {
-        pageVideosList = videos
+        pageVideosList = videosOfCurrentPage(videos)
         vb.vActionBar.setPageVideoCount(videos.size)
         vb.vVideosPanel.render(videos)
+    }
+
+    /**
+     * 只留当前站点的码流：同一个引擎里，别的页/广告 iframe 报上来的旧码流会在 pageUrl 上留下痕迹。
+     * 若过滤后一个都不剩（站点把码流放在第三方 iframe 里），退回完整列表，免得误判成「没有可播放」。
+     */
+    private fun videosOfCurrentPage(videos: List<PageVideo>): List<PageVideo> {
+        if (videos.isEmpty()) return videos
+        val host = controller.currentTabState.value.host
+        if (host.isEmpty()) return videos
+        val same = videos.filter { v ->
+            val frameHost = v.pageUrl?.let {
+                try { android.net.Uri.parse(it).host } catch (e: Exception) { null }
+            }
+            frameHost == null || frameHost == host || frameHost.endsWith(".$host")
+        }
+        return if (same.isEmpty()) videos else same
     }
 
     private fun onCursorModesChanged(modes: CursorModes) {

@@ -3,7 +3,9 @@ package com.phlox.tvwebbrowser.activity.main.dialogs.favorites
 import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.KeyEvent
 import android.view.LayoutInflater
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -61,6 +63,37 @@ class FavoriteEditorDialog(
         dialog.show()
 
         val btnDone = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+        val btnCancel = dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+        //触摸模式下弹出按钮默认不可获焦：电视遥控器要能落到「取消 / 完成」
+        listOfNotNull(btnDone, btnCancel).forEach {
+            it.isFocusable = true
+            it.isFocusableInTouchMode = true
+        }
+        //输入框自己会吞方向键（移光标），手动把 DOWN 交给下一个控件
+        fun downGoesTo(from: View, to: View?) {
+            to ?: return
+            from.setOnKeyListener { _, keyCode, event ->
+                if (event.action == KeyEvent.ACTION_DOWN &&
+                    (keyCode == KeyEvent.KEYCODE_DPAD_DOWN || keyCode == KeyEvent.KEYCODE_DPAD_CENTER)) {
+                    to.requestFocus()
+                    true
+                } else false
+            }
+        }
+        downGoesTo(etTitle, etUrl)
+        downGoesTo(etUrl, btnDone)
+        //从按钮往上回到网址框，方便改完再确认
+        btnDone.setOnKeyListener { _, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                etUrl.requestFocus(); true
+            } else false
+        }
+        btnCancel.setOnKeyListener { _, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                etUrl.requestFocus(); true
+            } else false
+        }
+        etTitle.requestFocus()
         if (qrPanel != null) {
             //二维码直接长在弹窗顶部：扫码后自动填两个框，校验通过立即保存并关闭
             val qrView = qrPanel.createView { title, url ->

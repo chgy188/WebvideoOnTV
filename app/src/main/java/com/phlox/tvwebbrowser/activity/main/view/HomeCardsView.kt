@@ -9,10 +9,20 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.isVisible
+import com.phlox.tvwebbrowser.R
 import com.phlox.tvwebbrowser.model.HomePageLink
+import com.phlox.tvwebbrowser.singleton.FaviconsPool
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * 首页卡片墙：3×2 格子、纯原生控件（不是网页），遥控器方向键移动高亮，OK 打开/新增，菜单键开卡片菜单。
@@ -40,6 +50,12 @@ class HomeCardsView @JvmOverloads constructor(
     private var links: List<HomePageLink> = emptyList()
 
     private val addTile: View by lazy { buildAddTile() }
+    private val iconScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    override fun onDetachedFromWindow() {
+        iconScope.cancel()
+        super.onDetachedFromWindow()
+    }
 
     init {
         isFocusable = true
@@ -49,18 +65,21 @@ class HomeCardsView @JvmOverloads constructor(
             orientation = LinearLayout.VERTICAL
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
             gravity = Gravity.CENTER
-            setPadding(dp(40), dp(24), dp(40), dp(24))
+            setPadding(dp(72), dp(24), dp(72), dp(24))
         }
         for (r in 0..1) {
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
                 layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(CARD_HEIGHT_DP)
                 )
             }
             rows[r] = row
             column.addView(row)
+            if (r == 0) column.addView(View(context).apply {
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(14))
+            })
         }
         addView(column)
         visibility = GONE
@@ -152,7 +171,7 @@ class HomeCardsView @JvmOverloads constructor(
         visible.forEachIndexed { i, slot ->
             val row = rows[i / 3] ?: return@forEachIndexed
             row.addView(slot.view, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
-                val m = dp(8)
+                val m = dp(10)
                 setMargins(m, m, m, m)
             })
         }
@@ -181,7 +200,7 @@ class HomeCardsView @JvmOverloads constructor(
         }
         view.background = bg
         if (focused) {
-            view.animate().scaleX(1.03f).scaleY(1.03f).setDuration(120).start()
+            view.animate().scaleX(1.02f).scaleY(1.02f).setDuration(120).start()
         } else {
             view.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
         }
@@ -191,31 +210,48 @@ class HomeCardsView @JvmOverloads constructor(
         val cell = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(dp(16), dp(12), dp(16), dp(12))
+            setPadding(dp(12), dp(10), dp(12), dp(10))
             //遥控器走按键，触摸屏（平板/手机开电视界面）走点击与长按
             isFocusable = false
             isClickable = true
             setOnClickListener { callback?.onOpen(link) }
             setOnLongClickListener { callback?.onCardMenu(link, this); true }
         }
+        val icon = ImageView(context).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(ICON_DP), dp(ICON_DP))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setImageResource(R.drawable.ic_globe)
+            setColorFilter(COLOR_SUB)
+            contentDescription = link.title
+        }
+        cell.addView(icon)
         cell.addView(TextView(context).apply {
             text = link.title.ifEmpty { hostOf(link.url) }
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
             gravity = Gravity.CENTER
             maxLines = 2
             ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, dp(10), 0, 0)
         })
-        cell.addView(TextView(context).apply {
-            text = hostOf(link.url)
-            setTextColor(COLOR_SUB)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            gravity = Gravity.CENTER
-            maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-            setPadding(0, dp(6), 0, 0)
-        })
+        loadIcon(link, icon)
         return cell
+    }
+
+    /** 网站图标：优先用书签里记的 favicon 地址，没有就让 FaviconsPool 去站点找（有缓存，失败不反复请求） */
+    private fun loadIcon(link: HomePageLink, view: ImageView) {
+        val key = link.favicon?.takeIf { it.startsWith("http", ignoreCase = true) }?.takeIf { it.isNotBlank() }
+            ?: link.url.takeIf { it.isNotBlank() }
+        if (key == null) return
+        iconScope.launch {
+            val bmp = FaviconsPool.get(key) ?: FaviconsPool.get(link.url)
+            if (bmp != null) withContext(Dispatchers.Main) {
+                if (view.isAttachedToWindow) {
+                    view.clearColorFilter()
+                    view.setImageBitmap(bmp)
+                }
+            }
+        }
     }
 
     private fun buildAddTile(): View {
@@ -255,6 +291,8 @@ class HomeCardsView @JvmOverloads constructor(
 
     companion object {
         private const val SLOTS_PER_PAGE = 6
+        private const val CARD_HEIGHT_DP = 210
+        private const val ICON_DP = 56
         private val COLOR_BG = Color.parseColor("#101114")
         private val COLOR_CARD = Color.parseColor("#22262C")
         private val COLOR_CARD_FOCUS = Color.parseColor("#2E3642")
