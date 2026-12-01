@@ -42,20 +42,30 @@ class PageLoadingView @JvmOverloads constructor(
         })
         title = TextView(context).apply {
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
             gravity = Gravity.CENTER
             setPadding(0, dp(16), 0, 0)
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
         }
-        panel.addView(title)
+        panel.addView(title, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         subtitle = TextView(context).apply {
             setTextColor(Color.parseColor("#9AA3AD"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             gravity = Gravity.CENTER
             setPadding(0, dp(6), 0, 0)
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
             text = context.getString(com.phlox.tvwebbrowser.R.string.loading_page_subtitle)
         }
-        panel.addView(subtitle)
-        addView(panel, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        panel.addView(subtitle, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        // 固定一个足够宽的卡片，避免长域名/长标题把文字挤成「正在.. 请稍..」
+        val panelWidth = (resources.displayMetrics.widthPixels - dp(32))
+            .coerceAtMost(dp(560))
+            .coerceAtLeast(dp(260))
+        addView(panel, LayoutParams(panelWidth, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         alpha = 0f
         visibility = GONE
     }
