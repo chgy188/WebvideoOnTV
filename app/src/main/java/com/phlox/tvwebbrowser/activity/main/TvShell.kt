@@ -765,20 +765,26 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     /**
      * 页面已经在播放并且嗅探到了码流时，不再等用户按返回/下键：
      * 只有一个可播流就直接进内置 ExoPlayer；有多个候选流就自动弹出返回键控制面板（焦点落在「播放器」）。
-     * 每个“视频源 + 码流集合”只触发一次；短于 60 秒的广告/预览、DRM、站点选择自带播放器、用户已选择留
-     * 在网站播放器时都不抢。
+     * 每个“视频源 + 码流集合”只触发一次；DRM、站点选择自带播放器、用户已选择留在网站播放器时都不抢。
+     * 时长未知（很多网站的视频在播放初期 duration 是 NaN）不能当成短视频，否则会自动切换永远不触发；
+     * 只有明确已知且短于 60 秒的广告/预览才跳过。
      */
     private fun maybeAutoFlowVideo() {
         val media = media ?: return
-        if (!media.playing || media.drm) return
+        if (media.drm) return
+        if (!media.playing && !media.fullscreen) return
         if (playerChoice.playerOpen || vb.vPlayerScreen.isOpen || vb.vVideoChoice.isOpen || quickPanel.isOpen) return
         if (!playerChoice.prefersBuiltInPlayer || playerChoice.pageKeepsPlayer) return
-        if (!media.live && (media.duration ?: 0.0) < PlayerChoice.MIN_DURATION) return
+        val duration = media.duration
+        if (!media.live && duration != null && duration < PlayerChoice.MIN_DURATION) return
+        //媒体没有明确匹配到单一流时，只要本页只报上来一个可播流，也用它自动切
         val single = mediaVideoMatch.video
-        val choices = mediaVideoMatch.choices
-        if (single == null && choices.size < 2) return
+            ?: mediaVideoMatch.choices.singleOrNull()
+            ?: pageVideosList.singleOrNull()
+        val candidates = mediaVideoMatch.choices.ifEmpty { pageVideosList }
+        if (single == null && candidates.size < 2) return
         val key = (media.source ?: controller.currentTabState.value.url).orEmpty() + "#" +
-                (single?.url ?: choices.joinToString("|") { it.url })
+                (single?.url ?: candidates.joinToString("|") { it.url })
         if (key == autoFlowKey) return
         autoFlowKey = key
         if (single != null) {
@@ -1413,6 +1419,8 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         pageVideosList = videosOfCurrentPage(videos)
         vb.vActionBar.setPageVideoCount(videos.size)
         vb.vVideosPanel.render(videos)
+        //码流列表可能比媒体状态晚到：到了之后再判一次是否该自动切
+        maybeAutoFlowVideo()
     }
 
     /**
