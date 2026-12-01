@@ -73,7 +73,7 @@ class QuickPanelView @JvmOverloads constructor(
 
     val isOpen: Boolean get() = visibility == VISIBLE
 
-    fun show(canGoBack: Boolean, canBookmark: Boolean, videoCount: Int = 0) {
+    fun show(canGoBack: Boolean, canBookmark: Boolean, videoCount: Int = 0, focusPlayer: Boolean = false) {
         tvPlayerLabel.text = if (videoCount > 0) {
             context.getString(R.string.qp_player) + " ($videoCount)"
         } else {
@@ -83,10 +83,12 @@ class QuickPanelView @JvmOverloads constructor(
         llBookmark.alpha = if (canBookmark) 1f else DISABLED_ALPHA
         visibility = VISIBLE
         requestFocus()
-        //缺省焦点落在「页面返回」；等布局完成后再要一次，避免被面板容器抢走
-        llPageBack.post {
-            llPageBack.requestFocus()
-            llPageBack.isSelected = true
+        //缺省焦点落在「页面返回」；等布局完成后再要一次，避免被面板容器抢走。
+        //为选码流自动弹出时，焦点直接落在「播放器」，少按一次键
+        val target = if (focusPlayer) llPlayer else llPageBack
+        target.post {
+            target.requestFocus()
+            target.isSelected = true
         }
     }
 

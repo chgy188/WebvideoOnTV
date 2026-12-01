@@ -32,6 +32,7 @@ import com.phlox.tvwebbrowser.webengine.DataProfile
 import com.phlox.tvwebbrowser.webengine.DownloadRequest
 import com.phlox.tvwebbrowser.webengine.EngineUiHost
 import com.phlox.tvwebbrowser.webengine.SiteDataKind
+import com.phlox.tvwebbrowser.webengine.pageVideosSupport
 import com.phlox.tvwebbrowser.webengine.SiteView
 import com.phlox.tvwebbrowser.webengine.TabEngineEvents
 import com.phlox.tvwebbrowser.webengine.WebEngine
@@ -495,6 +496,8 @@ class BrowserController : ActiveModel() {
     fun goBack(): Boolean {
         val tab = currentTab.value ?: return false
         if (!tab.webEngine.canGoBack()) return false
+        //返回上一页前主动丢掉本页嗅探到的码流，避免上一页/上一集的流还留在播放器列表里
+        if (tab.isWebEngineCreated) tab.webEngine.pageVideosSupport?.resetPageVideos()
         tab.webEngine.goBack()
         return true
     }

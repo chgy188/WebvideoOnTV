@@ -747,6 +747,9 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     /** All of it, with the choices of the same length */
     private var mediaVideoMatch = PageVideoMatch.NONE
 
+    /** 当前视频已经自动接管/弹过面板，避免媒体状态每变一次就重复触发 */
+    private var autoFlowKey: String? = null
+
     private fun onMediaVideoChanged(match: PageVideoMatch) {
         val video = match.video
         mediaVideo = video
@@ -756,6 +759,33 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         updateDownHint()
         pageVideoHint.setMediaVideo(video)
         updatePlayingVideo()
+        maybeAutoFlowVideo()
+    }
+
+    /**
+     * 页面已经在播放并且嗅探到了码流时，不再等用户按返回/下键：
+     * 只有一个可播流就直接进内置 ExoPlayer；有多个候选流就自动弹出返回键控制面板（焦点落在「播放器」）。
+     * 每个“视频源 + 码流集合”只触发一次；短于 60 秒的广告/预览、DRM、站点选择自带播放器、用户已选择留
+     * 在网站播放器时都不抢。
+     */
+    private fun maybeAutoFlowVideo() {
+        val media = media ?: return
+        if (!media.playing || media.drm) return
+        if (playerChoice.playerOpen || vb.vPlayerScreen.isOpen || vb.vVideoChoice.isOpen || quickPanel.isOpen) return
+        if (!playerChoice.prefersBuiltInPlayer || playerChoice.pageKeepsPlayer) return
+        if (!media.live && (media.duration ?: 0.0) < PlayerChoice.MIN_DURATION) return
+        val single = mediaVideoMatch.video
+        val choices = mediaVideoMatch.choices
+        if (single == null && choices.size < 2) return
+        val key = (media.source ?: controller.currentTabState.value.url).orEmpty() + "#" +
+                (single?.url ?: choices.joinToString("|") { it.url })
+        if (key == autoFlowKey) return
+        autoFlowKey = key
+        if (single != null) {
+            openBuiltInPlayer(single, mediaPosition(), pageMedia = true, auto = true)
+        } else {
+            showQuickPanel(focusPlayer = true)
+        }
     }
 
     /** The seek bar of the video mode tells what Down does */
@@ -779,6 +809,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         updateDownHint()
         pageVideoHint.setMedia(media)
         updatePlayingVideo()
+        maybeAutoFlowVideo()
     }
 
     /** The row of the Videos panel of the video that plays in the page says so */
@@ -1300,6 +1331,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         if (page != renderedPageKey) {
             //换页/换片：旧的媒体信息立刻作废，播放器列表面板只认当前页新报上来的
             renderedPageKey = page
+            autoFlowKey = null
             clearPageVideosForNewPage()
         } else if (state.loading && !pageWasLoading) {
             //同一地址重新加载（站内换集常用这招）：也把上一集的码流清掉
@@ -1342,6 +1374,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
         mediaVideoJob = null
         onPageVideosChanged(emptyList())
         onMediaVideoChanged(PageVideoMatch.NONE)
+        autoFlowKey = null
         controller.currentTab.value?.webEngine?.pageVideosSupport?.let { videos ->
             pageVideosJob = lifecycleScope.launch { videos.pageVideos.collect { onPageVideosChanged(it) } }
             mediaVideoJob = lifecycleScope.launch { videos.mediaVideo.collect { onMediaVideoChanged(it) } }
@@ -1619,11 +1652,11 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     }
 
     /** 控制面板打开的时机：页面可见、地址栏没开 */
-    private fun showQuickPanel() {
+    private fun showQuickPanel(focusPlayer: Boolean = false) {
         val state = controller.currentTabState.value
         if (!state.hasTab) return
         quickPanel.backCallback.isEnabled = true
-        quickPanel.show(state.canGoBack, state.url.startsWith("http"), pageVideosList.size)
+        quickPanel.show(state.canGoBack, state.url.startsWith("http"), pageVideosList.size, focusPlayer)
         quickPanel.requestFocus()
     }
 

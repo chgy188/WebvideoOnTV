@@ -65,6 +65,11 @@ class PlayerChoice(private val host: Host, private val now: () -> Long) {
     /** The rules decided for this video: the built-in player opened, or the page plays it */
     private var decided = false
 
+    /** The site of the page leaves its videos to the built-in player */
+    val prefersBuiltInPlayer: Boolean get() = builtInPlayerPreferred
+    /** The page keeps its videos in its own player (Up, or the built-in player could not start) */
+    val pageKeepsPlayer: Boolean get() = keptByPage
+
     val down: Down
         get() = when {
             media?.drm == true -> Down.CURSOR
