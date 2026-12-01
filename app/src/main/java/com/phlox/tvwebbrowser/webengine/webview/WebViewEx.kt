@@ -184,6 +184,7 @@ open class WebViewEx(context: Context, val callback: Callback, val jsInterface: 
         fun onScrolled(scrollY: Int, dy: Int)
         fun onPageFinished(url: String?)
         fun onPageCertificateError(url: String?)
+        fun onPageLoadError(url: String, description: String)
         fun isDialogsBlockingEnabled(): Boolean
         fun onBlockedAd(url: Uri)
         fun onAskToAllowSite(url: String)
@@ -547,7 +548,9 @@ open class WebViewEx(context: Context, val callback: Callback, val jsInterface: 
                 } else {
                     error.description?.toString() ?: ""
                 }
-                pendingErrorPage = PendingErrorPage(url, LoadErrorPage.create(context, kind, url, errorCode))
+                //the UI tells the error and closes the page; the error page of WebView is not shown
+                pendingErrorPage = null
+                callback.onPageLoadError(url, errorCode)
             }
 
             @RequiresApi(Build.VERSION_CODES.O)

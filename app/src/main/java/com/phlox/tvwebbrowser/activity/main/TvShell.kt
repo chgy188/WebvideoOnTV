@@ -1469,8 +1469,55 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 }
             }
             BrowserUiEvent.TabClosedByPage -> hideMenuOverlay()
+            is BrowserUiEvent.PageLoadError -> showPageLoadError(event)
             else -> {}
         }
+    }
+
+    /** 网站打不开时只弹提示，不把 WebView 的错误页留给用户；OK 关闭这个页面 */
+    private fun showPageLoadError(event: BrowserUiEvent.PageLoadError) {
+        if (pageErrorDialog != null) return
+        if (event.tab != controller.currentTab.value) return
+        pageLoading.hide()
+        //盖住 WebView 自带的错误页
+        vb.flWebViewContainer.visibility = View.INVISIBLE
+        val detail = event.description.ifBlank {
+            activity.getString(android.R.string.unknownName)
+        }
+        fun closeFailedPage() {
+            pageErrorDialog = null
+            vb.flWebViewContainer.visibility = View.VISIBLE
+            if (event.tab == controller.currentTab.value) controller.closeTab(event.tab)
+        }
+        val dialog = AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.page_load_error_title))
+            .setMessage(activity.getString(R.string.page_load_error_message, event.url, detail))
+            .setPositiveButton(activity.getString(R.string.page_load_error_ok)) { _, _ ->
+                closeFailedPage()
+            }
+            .setCancelable(false)
+            .create()
+        //遥控器的 OK 是 DPAD_CENTER，AlertDialog 的按钮只默认吃 ENTER，这里统一吃掉
+        dialog.setOnKeyListener { d, keyCode, keyEvent ->
+            val okKey = keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                    keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+                    keyCode == android.view.KeyEvent.KEYCODE_NUMPAD_ENTER ||
+                    keyCode == android.view.KeyEvent.KEYCODE_BUTTON_A
+            if (okKey && keyEvent.action == android.view.KeyEvent.ACTION_UP) {
+                closeFailedPage()
+                d.dismiss()
+                true
+            } else {
+                false
+            }
+        }
+        pageErrorDialog = dialog
+        dialog.setOnDismissListener {
+            pageErrorDialog = null
+            vb.flWebViewContainer.visibility = View.VISIBLE
+        }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.requestFocus()
     }
 
     private fun showProgress(newProgress: Int) {
@@ -1496,6 +1543,7 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }
     }
+    private var pageErrorDialog: AlertDialog? = null
 
     private fun updatePageLoading(state: CurrentTabState) {
         val atHome = !state.hasTab || HomePageUrl.isHomePage(state.url, AppContext.provideConfig())

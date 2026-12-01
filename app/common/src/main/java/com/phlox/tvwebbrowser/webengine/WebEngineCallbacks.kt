@@ -21,6 +21,8 @@ interface TabEngineEvents {
     fun onPageStarted(url: String?)
     fun onPageFinished(url: String?)
     fun onPageCertificateError(url: String?)
+    /** The main frame of [url] failed to load: the engine shows no error page, the UI tells it */
+    fun onPageLoadError(url: String, description: String) {}
     fun onBlockedAd(uri: String)
     /**
      * The block page of the site filter asks to let [url] in (its link of [EngineSiteFilter.ASK_SCHEME]): a parent

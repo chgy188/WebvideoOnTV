@@ -78,4 +78,6 @@ sealed interface BrowserUiEvent {
     data class HomePageSearchBarLocated(val tab: BrowserTab, val x: Int, val y: Int) : BrowserUiEvent
     /** The block page of the site filter in [tab] asks a parent to let the site of [url] in */
     data class AskToAllowSite(val tab: BrowserTab, val url: String) : BrowserUiEvent
+    /** The main frame of [tab] failed to load; the UI tells it instead of the error page of the engine */
+    data class PageLoadError(val tab: BrowserTab, val url: String, val description: String) : BrowserUiEvent
 }

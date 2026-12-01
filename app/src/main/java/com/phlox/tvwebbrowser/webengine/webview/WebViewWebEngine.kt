@@ -563,6 +563,10 @@ class WebViewWebEngine(val tab: BrowserTab) : WebEngine, VirtualCursorSupport, S
             callback?.onPageCertificateError(url)
         }
 
+        override fun onPageLoadError(url: String, description: String) {
+            callback?.onPageLoadError(url, description)
+        }
+
         override fun isDialogsBlockingEnabled(): Boolean {
             return callback?.isDialogsBlockingEnabled() ?: false
         }

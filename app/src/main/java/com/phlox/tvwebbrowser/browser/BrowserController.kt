@@ -1129,6 +1129,13 @@ class BrowserController : ActiveModel() {
             publishState()
         }
 
+        override fun onPageLoadError(url: String, description: String) {
+            if (currentTab.value != tab) return
+            tab.loading = false
+            publishState()
+            sendUiEvent(BrowserUiEvent.PageLoadError(tab, url, description))
+        }
+
         override fun onEngineViewLost() {
             //only the current tab gets the callbacks; the others get a new view when they are shown
             val host = viewHost ?: return

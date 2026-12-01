@@ -833,4 +833,7 @@
     <string name="qp_no_stream">No playable stream found (the site may use blob/MSE; try playing the video fullscreen)</string>
     <string name="loading_page_subtitle">请稍候，页面加载中…</string>
     <string name="loading_page_opening">正在打开 %s</string>
+    <string name="page_load_error_title">网页打不开</string>
+    <string name="page_load_error_message">无法打开这个网站：\n%s\n\n错误信息：%s</string>
+    <string name="page_load_error_ok">OK</string>
 </resources>
