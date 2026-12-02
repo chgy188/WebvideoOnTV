@@ -10,45 +10,50 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.phlox.tvwebbrowser.AppContext
 import com.phlox.tvwebbrowser.R
-import com.phlox.tvwebbrowser.send.LocalSendPage
 import com.phlox.tvwebbrowser.send.LocalSendServer
+import com.phlox.tvwebbrowser.send.LocalSiteConfigPage
 import com.phlox.tvwebbrowser.send.QrBitmap
 import com.phlox.tvwebbrowser.send.SendException
 import com.phlox.tvwebbrowser.send.SendLinks
 import com.phlox.tvwebbrowser.send.SendRules
 import com.phlox.tvwebbrowser.send.SendSettings
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
- * 新增卡片弹窗里的「扫码输入」面板：本机起一个临时 HTTP 服务（复用 send/LocalSendServer），
- * 二维码 `http://<地址>:<端口>/#k=<key>`，手机打开的页面里一次填「网站名」和「网址」（两行），
- * 电视收到后按内容解析回调，由调用方自动填表并保存。面板随弹窗一起出现，关窗时调用 [stop]。
+ * 「手机配置网站」二维码：手机打开同一页面，页面列出电视首页的全部网站，可以改、可以加，
+ * 点「全部更新」后一次写回电视。面板随新增卡片弹窗出现，关窗时调用 [stop]。
  */
-class AddCardQrPanel(private val activity: AppCompatActivity) {
+class AddCardQrPanel(
+    private val activity: AppCompatActivity,
+    private val loadSites: suspend () -> List<Site>,
+    private val saveSites: suspend (List<Site>) -> List<Site>
+) {
+
+    /** 一个首页网站：id 为 0 表示新加 */
+    data class Site(val id: Long, val title: String, val url: String)
 
     private var server: LocalSendServer? = null
-    private var key: String = ""
 
-    /**
-     * @param onCard (title, url)，title 可能为空（用户只发了网址）
-     * @return 面板 View；没网络时返回一段提示文字（仍然可手动输入）
-     */
-    fun createView(onCard: (title: String, url: String) -> Unit): View {
+    fun createView(onSaved: () -> Unit): View {
         val key = SendLinks.newKey()
-        this.key = key
-        val page = LocalSendPage(activity, tvName(), cardMode = true)
+        val page = LocalSiteConfigPage(activity, tvName())
         val settings = SendSettings(activity, AppContext.provideConfig().prefs)
-
         val host = object : LocalSendServer.Host {
             override fun asset(path: String) = page.asset(path)
 
-            override fun onText(text: String, from: String) {
-                val parsed = parse(text) ?: return
-                activity.runOnUiThread { onCard(parsed.first, parsed.second) }
-            }
+            override fun onText(text: String, from: String) = Unit
 
             override suspend fun receiveFile(
                 name: String, mimeType: String?, size: Long, from: String
             ): LocalSendServer.IncomingFile = throw SendException(SendRules.FAILED)
+
+            override suspend fun config(): String = sitesJson(loadSites())
+
+            override suspend fun saveConfig(json: String): String {
+                val sites = parseSites(json)
+                return sitesJson(saveSites(sites)).also { activity.runOnUiThread(onSaved) }
+            }
         }
 
         val srv = LocalSendServer(key, host)
@@ -65,13 +70,13 @@ class AddCardQrPanel(private val activity: AppCompatActivity) {
             }
         }
 
-        val link = "http://$address:$port/#k=$key&m=card"
+        val link = "http://$address:$port${LocalSendServer.CONFIG_PAGE}#k=$key"
         val qr: Bitmap = QrBitmap.of(link, moduleSize = 8)
         return LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             addView(TextView(activity).apply {
-                text = activity.getString(R.string.qr_add_card_hint)
+                text = activity.getString(R.string.site_config_hint)
                 gravity = Gravity.CENTER
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             })
@@ -95,19 +100,30 @@ class AddCardQrPanel(private val activity: AppCompatActivity) {
         server = null
     }
 
-    /** 两行：第一行名字、第二行网址；也接受一行「名字 网址」或只有网址 */
-    private fun parse(text: String): Pair<String, String>? {
-        val lines = text.trim().lines().map { it.trim() }.filter { it.isNotEmpty() }
-        if (lines.isEmpty()) return null
-        if (lines.size >= 2) {
-            return lines[0] to lines[1].substringBefore(' ').ifEmpty { lines[1] }
+    private fun sitesJson(sites: List<Site>): String {
+        val array = JSONArray()
+        sites.forEach {
+            array.put(JSONObject().apply {
+                put("id", it.id)
+                put("title", it.title)
+                put("url", it.url)
+            })
         }
-        val line = lines[0]
-        if (line.contains(' ')) {
-            val parts = line.split(Regex("\\s+"), 2)
-            if (parts.size == 2) return parts[0] to parts[1].trim()
+        return JSONObject().put("sites", array).toString()
+    }
+
+    private fun parseSites(json: String): List<Site> {
+        val array = JSONObject(json).optJSONArray("sites") ?: JSONArray()
+        val sites = mutableListOf<Site>()
+        for (i in 0 until array.length()) {
+            val item = array.optJSONObject(i) ?: continue
+            var url = item.optString("url").trim()
+            if (url.isEmpty()) continue
+            if (!url.matches(Regex("^[A-Za-z]+://.*$"))) url = "https://$url"
+            sites += Site(item.optLong("id", 0), item.optString("title").trim(), url)
         }
-        return "" to line
+        if (sites.isEmpty()) throw SendException(SendRules.FAILED)
+        return sites
     }
 
     private fun tvName(): String = "${activity.getString(R.string.app_name)} TV"

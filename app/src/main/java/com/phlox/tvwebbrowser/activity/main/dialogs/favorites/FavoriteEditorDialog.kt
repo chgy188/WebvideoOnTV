@@ -10,7 +10,6 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import com.phlox.tvwebbrowser.R
 import com.phlox.tvwebbrowser.model.FavoriteItem
 
@@ -21,7 +20,8 @@ import com.phlox.tvwebbrowser.model.FavoriteItem
 class FavoriteEditorDialog(
     private val context: Context,
     private val callback: Callback,
-    private val item: FavoriteItem
+    private val item: FavoriteItem,
+    private val qrPanel: AddCardQrPanel? = null
 ) {
     interface Callback {
         fun onDone(item: FavoriteItem)
@@ -37,7 +37,7 @@ class FavoriteEditorDialog(
         etUrl.isFocusableInTouchMode = true
 
         val adding = item.id == 0L
-        val qrPanel = if (adding && context is AppCompatActivity) AddCardQrPanel(context) else null
+        val panel = if (adding) qrPanel else null
         val content = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             addView(form)
@@ -61,7 +61,7 @@ class FavoriteEditorDialog(
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.done) { _, _ -> commit() }
             .create()
-        dialog.setOnDismissListener { qrPanel?.stop() }
+        dialog.setOnDismissListener { panel?.stop() }
         dialog.show()
 
         val btnDone = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
@@ -95,15 +95,10 @@ class FavoriteEditorDialog(
                 etUrl.requestFocus(); true
             } else false
         }
-        if (qrPanel != null) {
-            //二维码直接长在弹窗顶部：扫码后自动填两个框，校验通过立即保存并关闭
-            val qrView = qrPanel.createView { title, url ->
-                if (title.isNotEmpty()) etTitle.setText(title)
-                etUrl.setText(url)
-                if (etUrl.text.isNotBlank()) {
-                    commit()
-                    dialog.dismiss()
-                }
+        if (panel != null) {
+            //扫码进入唯一配置页：列出全部网站，可改可加，最后一次写回，然后关窗
+            val qrView = panel.createView {
+                if (dialog.isShowing) dialog.dismiss()
             }
             content.addView(qrView, 0)
         }

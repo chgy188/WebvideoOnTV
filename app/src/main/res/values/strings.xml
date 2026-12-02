@@ -818,6 +818,16 @@
     <string name="qr_add_card_title">Add a card from your phone</string>
     <string name="qr_add_card_hint">Scan the QR code, then send two lines: the site name, then its URL. The card is saved and this window closes at once.</string>
     <string name="qr_add_card_no_network">The TV is not on a local network, so it can not show the code: type the card on the TV.</string>
+    <string name="site_config_title">Site settings</string>
+    <string name="site_config_hint">Scan the code with your phone: every home page site is listed here. Change their names or addresses, add new ones, then tap Save all to update the TV at once.</string>
+    <string name="site_config_name_hint">Site name</string>
+    <string name="site_config_url_hint">Address (https://…)</string>
+    <string name="site_config_add">Add a site</string>
+    <string name="site_config_save">Save all</string>
+    <string name="site_config_saved">All sites were updated on the TV.</string>
+    <string name="site_config_saving">Saving…</string>
+    <string name="site_config_empty">No sites yet: add the first one below.</string>
+    <string name="site_config_invalid">Every site needs an address.</string>
     <string name="qp_home">Home</string>
     <string name="qp_close_site">Close site</string>
     <string name="qp_page_back">Page back</string>

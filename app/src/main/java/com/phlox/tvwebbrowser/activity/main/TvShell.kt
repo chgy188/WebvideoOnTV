@@ -37,6 +37,7 @@ import com.phlox.tvwebbrowser.Config
 import com.phlox.tvwebbrowser.TVBro
 import com.phlox.tvwebbrowser.R
 import com.phlox.tvwebbrowser.activity.PictureInPictureActivity
+import com.phlox.tvwebbrowser.activity.main.dialogs.favorites.AddCardQrPanel
 import com.phlox.tvwebbrowser.activity.main.dialogs.favorites.FavoriteEditorDialog
 import com.phlox.tvwebbrowser.activity.main.view.ActionBar
 import com.phlox.tvwebbrowser.activity.main.view.HomeCardsView
@@ -1644,11 +1645,47 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
     }
 
     private fun showCardEditor(item: FavoriteItem) {
+        val panel = if (item.id == 0L) {
+            AddCardQrPanel(activity, ::loadHomeSites, ::saveHomeSites)
+        } else null
         FavoriteEditorDialog(activity, object : FavoriteEditorDialog.Callback {
             override fun onDone(item: FavoriteItem) {
                 controller.modelScope.launch { controller.homePageLinks.onBookmarkEdited(item) }
             }
-        }, item).show()
+        }, item, panel).show()
+    }
+
+    /** 手机配置页列出的全部首页网站 */
+    private suspend fun loadHomeSites(): List<AddCardQrPanel.Site> {
+        val favorites = TVBro.container.data.favorites
+        val folder = favorites.existingFolder(AppContext.provideConfig().homePageBookmarksFolder)
+        return favorites.homePageLinkBookmarks(folder).map {
+            AddCardQrPanel.Site(it.id, it.title.orEmpty(), it.url.orEmpty())
+        }
+    }
+
+    /** 手机点“全部更新”后一次写回：已有项就地改，id=0 的追加到末尾 */
+    private suspend fun saveHomeSites(sites: List<AddCardQrPanel.Site>): List<AddCardQrPanel.Site> {
+        val favorites = TVBro.container.data.favorites
+        val folder = favorites.existingFolder(AppContext.provideConfig().homePageBookmarksFolder)
+        val stored = favorites.homePageLinkBookmarks(folder).associateBy { it.id }
+        val changed = mutableListOf<FavoriteItem>()
+        sites.forEach { site ->
+            val current = stored[site.id]
+            if (current != null) {
+                current.title = site.title
+                current.url = site.url
+                changed += current
+            } else {
+                favorites.add(FavoriteItem().apply {
+                    title = site.title
+                    url = site.url
+                }, folder, last = true)
+            }
+        }
+        if (changed.isNotEmpty()) favorites.saveAll(changed)
+        controller.homePageLinks.load()
+        return loadHomeSites()
     }
 
     /** 首页是否该由卡片墙接管 */

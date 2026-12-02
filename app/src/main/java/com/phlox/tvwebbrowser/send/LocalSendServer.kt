@@ -53,6 +53,10 @@ class LocalSendServer(
         fun onText(text: String, from: String)
         /** On the main thread; @throws SendException */
         suspend fun receiveFile(name: String, mimeType: String?, size: Long, from: String): IncomingFile
+        /** The sites shown on the configuration page, as JSON; null when the page has no such page */
+        suspend fun config(): String? = null
+        /** Replaces the sites with the JSON sent by the configuration page, returning the saved JSON */
+        suspend fun saveConfig(json: String): String? = null
     }
 
     class Asset(val bytes: ByteArray, val contentType: String)
@@ -71,12 +75,17 @@ class LocalSendServer(
         private const val TAG = "LocalSendServer"
         const val PING = "/ping"
         const val KEY_HEADER = "X-TVBro-Key"
+        /** The configuration page and the JSON it reads and writes (with the key) */
+        const val CONFIG_PAGE = "/config"
+        const val CONFIG_DATA = "/config/data"
         /** The page of the site asks whether the TV is reachable */
         val PING_ORIGINS = setOf("https://tvbro.phlox.dev", "https://tv-bro-3546c.web.app", "https://tv-bro-3546c.firebaseapp.com")
         private const val READ_TIMEOUT = 30_000
         private const val MAX_CONNECTIONS = 8
         /** A JSON body of a text, far above [SendRules.MAX_TEXT_LENGTH] */
         private const val MAX_TEXT_BODY = 32 * 1024
+        /** A JSON body of the configuration page */
+        private const val MAX_CONFIG_BODY = 128 * 1024
         /** Read after an error before the bytes of a file, so the browser gets the answer instead of a reset */
         private const val MAX_DRAIN = 8L * 1024 * 1024
     }
@@ -196,12 +205,27 @@ class LocalSendServer(
                 if (request.method == "OPTIONS") respond(output, 204, null, headers)
                 else respond(output, 200, JSONObject().put("app", "tvbro"), headers)
             }
+            path == CONFIG_DATA && request.method == "GET" -> {
+                if (!hasKey(request)) {
+                    respond(output, 403, error("key"))
+                    return
+                }
+                val json = try {
+                    withContext(mainDispatcher) { host.config() }
+                } catch (e: Exception) {
+                    Log.e(TAG, "config", e)
+                    null
+                }
+                if (json == null) respond(output, 404, error("not_found"))
+                else respondBytes(output, 200, "application/json; charset=utf-8", json.toByteArray(), emptyMap())
+            }
             request.method == "GET" -> {
                 val asset = host.asset(if (path == "/") "/index.html" else path)
                 if (asset == null) respond(output, 404, error("not_found"))
                 else respondBytes(output, 200, asset.contentType, asset.bytes, emptyMap())
             }
             !hasKey(request) -> respond(output, 403, error("key"))
+            path == CONFIG_DATA && request.method == "POST" -> receiveConfig(request, output)
             path == "/text" && request.method == "POST" -> receiveText(request, output)
             path == "/file" && request.method == "PUT" -> receiveFile(request, output)
             else -> respond(output, 404, error("not_found"))
@@ -211,6 +235,30 @@ class LocalSendServer(
     private fun hasKey(request: HttpRequest): Boolean {
         val given = request.header(KEY_HEADER) ?: return false
         return MessageDigest.isEqual(given.toByteArray(), key.toByteArray())
+    }
+
+    private suspend fun receiveConfig(request: HttpRequest, output: OutputStream) {
+        if (request.contentLength !in 1..MAX_CONFIG_BODY) {
+            respond(output, 413, error(SendRules.FAILED))
+            return
+        }
+        val body = try {
+            String(request.body.readBytes(), Charsets.UTF_8)
+        } catch (e: IOException) {
+            respond(output, 400, error("bad_request"))
+            return
+        }
+        val saved = try {
+            withContext(mainDispatcher) { host.saveConfig(body) }
+        } catch (e: SendException) {
+            respond(output, 500, error(e.code))
+            return
+        } catch (e: Exception) {
+            Log.e(TAG, "save config", e)
+            null
+        }
+        if (saved == null) respond(output, 500, error(SendRules.FAILED))
+        else respondBytes(output, 200, "application/json; charset=utf-8", saved.toByteArray(), emptyMap())
     }
 
     private suspend fun receiveText(request: HttpRequest, output: OutputStream) {
