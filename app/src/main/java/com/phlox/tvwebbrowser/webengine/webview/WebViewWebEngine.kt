@@ -47,6 +47,7 @@ import com.phlox.tvwebbrowser.webengine.MediaPlaybackSupport
 import com.phlox.tvwebbrowser.webengine.MediaCommand
 import com.phlox.tvwebbrowser.webengine.MediaState
 import com.phlox.tvwebbrowser.webengine.PageVideo
+import com.phlox.tvwebbrowser.webengine.PageFullscreen
 import com.phlox.tvwebbrowser.webengine.PageVideoMatch
 import com.phlox.tvwebbrowser.webengine.PageVideosSupport
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -229,6 +230,87 @@ class WebViewWebEngine(val tab: BrowserTab) : WebEngine, VirtualCursorSupport, S
 
     override fun evaluateJavascript(script: String) {
         webView?.evaluateJavascript(script, null)
+    }
+
+    /**
+     * The script of the page tells where the fullscreen button of its player is (or that it left the fullscreen
+     * itself); the cursor clicks that point with the pointer of its mode, which is a real input event, so the
+     * player takes it for a gesture of the user as it does the clicks of the remote. The page is looked at again
+     * after each click: while it is not fullscreen the script says, with the control bar of the player showing
+     * by now, where its button is, and that is clicked. When the script keeps naming a place already clicked
+     * (its control bar hidden again, a frame of another site it cannot see into) the other points it gave are
+     * tried in turn, the usual places of the button at the bottom right corner of the player.
+     */
+    override fun togglePageVideoFullscreen(onDone: (Boolean) -> Unit) {
+        val webView = webView ?: return onDone(false)
+        val surface = cursorLayout ?: return onDone(false)
+        webView.evaluateJavascript(PageFullscreen.script(webView.context, PageFullscreen.ACTION_CALL)) { result ->
+            val target = PageFullscreen.parseResult(result) ?: return@evaluateJavascript onDone(false)
+            if (target.exit) return@evaluateJavascript onDone(true)
+            val first = target.points.first()
+            clickPagePoint(surface, first)
+            onDone(true)
+            webView.postDelayed(
+                { stepPageFullscreen(webView, surface, target.points, listOf(first), 1, target.url) },
+                RETRY_DELAY_MS
+            )
+        }
+    }
+
+    /**
+     * The page should be fullscreen by now: when it is not, a point not clicked yet is clicked (the one the
+     * script finds now first, since its control bar was woken up by the last click, else the one of [points]).
+     * A click of a page whose player is of another site can land on an ad or a link and take the page away: the
+     * address of [startUrl] is compared after each click, and a page that moved is brought back
+     * ([PageFullscreen.UNDO_CALL]). A page that does not go fullscreen at all gets its scroll back
+     * ([PageFullscreen.RESTORE_CALL]).
+     */
+    private fun stepPageFullscreen(
+        webView: WebViewEx,
+        surface: CursorLayout,
+        points: List<PageFullscreen.Point>,
+        clicked: List<PageFullscreen.Point>,
+        clicks: Int,
+        startUrl: String?,
+    ) {
+        if (clicks >= MAX_FULLSCREEN_CLICKS) {
+            webView.evaluateJavascript(PageFullscreen.script(webView.context, PageFullscreen.RESTORE_CALL), null)
+            return
+        }
+        webView.evaluateJavascript(PageFullscreen.script(webView.context, PageFullscreen.STATE_CALL)) { state ->
+            val now = PageFullscreen.parseState(state)
+            if (now?.fullscreen == true) return@evaluateJavascript
+            if (startUrl != null && now?.url != null && now.url != startUrl) {
+                webView.evaluateJavascript(PageFullscreen.script(webView.context, PageFullscreen.UNDO_CALL), null)
+                return@evaluateJavascript
+            }
+            webView.evaluateJavascript(PageFullscreen.script(webView.context, PageFullscreen.ACTION_CALL)) { result ->
+                val fresh = PageFullscreen.parseResult(result)
+                val freshPoints = if (fresh != null && !fresh.exit) fresh.points else null
+                val found = freshPoints?.first()?.takeIf { !isClicked(clicked, it) }
+                val free = points.indexOfFirst { !isClicked(clicked, it) }
+                val next = when {
+                    found != null -> Triple(found, freshPoints, 0)
+                    free >= 0 -> Triple(points[free], points, free)
+                    else -> null
+                } ?: return@evaluateJavascript
+                clickPagePoint(surface, next.first)
+                webView.postDelayed(
+                    { stepPageFullscreen(webView, surface, next.second, clicked + next.first, clicks + 1, startUrl) },
+                    RETRY_DELAY_MS
+                )
+            }
+        }
+    }
+
+    private fun isClicked(clicked: List<PageFullscreen.Point>, point: PageFullscreen.Point): Boolean =
+        clicked.any { kotlin.math.abs(it.x - point.x) < 0.01f && kotlin.math.abs(it.y - point.y) < 0.01f }
+
+    /** Clicks the point of the page (0..1 of its visible area) through the cursor surface */
+    private fun clickPagePoint(surface: CursorLayout, point: PageFullscreen.Point) {
+        val width = (surface.width - 1).coerceAtLeast(1).toFloat()
+        val height = (surface.height - 1).coerceAtLeast(1).toFloat()
+        surface.cursorDrawerDelegate?.clickAt(point.x * width, point.y * height)
     }
 
     override fun setNetworkAvailable(connected: Boolean) {
@@ -657,6 +739,12 @@ class WebViewWebEngine(val tab: BrowserTab) : WebEngine, VirtualCursorSupport, S
     companion object {
         /** How long a thumbnail waits for the renderer of the page to draw what it has */
         private const val THUMBNAIL_RENDERER_TIMEOUT_MS = 500L
+
+        /** The time a page has to go fullscreen before the next click is made */
+        private const val RETRY_DELAY_MS = 500L
+
+        /** How many clicks of the page a toggle of its fullscreen makes at most (one at each point of the grid) */
+        private const val MAX_FULLSCREEN_CLICKS = 10
 
         init {
             WebEngineFactory.registerProvider(WebEngineProvider("WebView", object : WebEngineProviderCallback {

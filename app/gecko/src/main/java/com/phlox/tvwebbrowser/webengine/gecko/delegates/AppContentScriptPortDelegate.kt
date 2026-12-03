@@ -43,6 +43,9 @@ class AppContentScriptPortDelegate(val port: WebExtension.Port, val webEngine: G
             //the background script blocked a request of this tab
             json.has("blockedUrl") -> webEngine.callback?.onBlockedAd(json.getString("blockedUrl"))
             json.has("videos") -> webEngine.onFrameVideos(port, PageVideoReports.parse(json))
+            //the top frame ran the script of the page: where the fullscreen button of its player is
+            json.has("fullscreenTarget") -> webEngine.onFullscreenTarget(json.optString("fullscreenTarget"))
+            json.has("fullscreenState") -> webEngine.onFullscreenState(json.optString("fullscreenState"))
             MediaReports.isReport(json) -> webEngine.onFrameMedia(port, MediaReports.parse(json, SystemClock.elapsedRealtime()),
                 MediaReports.source(json))
         }

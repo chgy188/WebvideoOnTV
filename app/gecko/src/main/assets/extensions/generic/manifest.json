@@ -18,6 +18,7 @@
         "media_controls.js",
         "element_hiding.js",
         "page_zoom.js",
+        "page_fullscreen.js",
         "content.js"
       ],
       "run_at": "document_start",

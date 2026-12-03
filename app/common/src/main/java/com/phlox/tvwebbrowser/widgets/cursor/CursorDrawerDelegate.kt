@@ -206,6 +206,27 @@ class CursorDrawerDelegate(val context: Context, val surface: View, private val 
     }
 
     /**
+     * Clicks the page at a point of the surface without a key of the user: a press and a release of the
+     * [pointer], as the click key makes them at the cursor. The page cannot tell it from the user's own input
+     * (it is the input the cursor gives it), which is what it takes for what only a user gesture allows, such as
+     * going fullscreen (see [com.phlox.tvwebbrowser.webengine.PageFullscreen]).
+     */
+    fun clickAt(x: Float, y: Float) {
+        val px = bound(x, 0f, (surface.width - 1).toFloat())
+        val py = bound(y, 0f, (surface.height - 1).toFloat())
+        // a press of the click key in flight belongs to it, not to this click
+        surface.removeCallbacks(longPressRunnable)
+        endPress(cancel = true)
+        cursorPosition.set(px, py)
+        pointer.move(px, py, false)
+        pointer.press(px, py)
+        pointer.release(px, py)
+        lastCursorUpdate = SystemClock.uptimeMillis()
+        scheduleCursorHide()
+        surface.postInvalidate()
+    }
+
+    /**
      * Ends everything the page still believes is in flight (the press, the scroll hack, the hover
      * of a mouse) and stops the movement. Called when the cursor is turned off or its [pointerMode]
      * changes: from then on the key up events can no longer reach the cursor, so without this the

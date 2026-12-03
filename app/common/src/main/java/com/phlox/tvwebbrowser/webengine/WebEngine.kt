@@ -38,6 +38,14 @@ interface WebEngine {
     fun zoomOut()
     fun zoomBy(zoomBy: Float)
     fun evaluateJavascript(script: String)
+
+    /**
+     * Toggles the playback of the video the page shows between inline and fullscreen, as the fullscreen button
+     * of the player of the site does (it is that button that is clicked, a page only goes fullscreen for a user
+     * gesture). [onDone] tells whether the page had a video: false when it has none, or when the engine has no
+     * view yet.
+     */
+    fun togglePageVideoFullscreen(onDone: (Boolean) -> Unit) = onDone(false)
     fun setNetworkAvailable(connected: Boolean)
     fun getView(): View?
     @Throws(Exception::class)

@@ -838,9 +838,11 @@
     <string name="exit_again">Press Back again to exit</string>
     <string name="tab_limit">%d pages at most: close one first</string>
     <string name="qp_bookmark">加到首页</string>
+    <string name="qp_fullscreen">Fullscreen</string>
     <string name="qp_player">Player</string>
     <string name="qp_add_card">Add</string>
     <string name="qp_no_stream">No playable stream found (the site may use blob/MSE; try playing the video fullscreen)</string>
+    <string name="qp_no_video_fullscreen">No video on the page: start one playing first</string>
     <string name="loading_page_subtitle">请稍候，页面加载中…</string>
     <string name="loading_page_opening">正在打开 %s</string>
     <string name="page_load_error_title">网页打不开</string>

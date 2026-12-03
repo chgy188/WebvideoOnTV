@@ -45,6 +45,7 @@ import com.phlox.tvwebbrowser.webengine.HlsPlaylists
 import com.phlox.tvwebbrowser.webengine.MediaSource
 import com.phlox.tvwebbrowser.webengine.PageVideo
 import com.phlox.tvwebbrowser.webengine.PageVideoList
+import com.phlox.tvwebbrowser.webengine.PageFullscreen
 import com.phlox.tvwebbrowser.webengine.PageVideosSupport
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -114,6 +115,12 @@ class GeckoWebEngine(val tab: BrowserTab): WebEngine, VirtualCursorSupport, Site
         private const val ZOOM_REPLY_TIMEOUT_MS = 500L
         /** The time GeckoView takes to settle the zoom after a pinch */
         private const val PINCH_SETTLE_MS = 300L
+        /** How long the top frame has to tell where the fullscreen button of its player is */
+        private const val FULLSCREEN_TIMEOUT_MS = 1_500L
+        /** The time a page has to go fullscreen before the next click is made */
+        private const val RETRY_DELAY_MS = 500L
+        /** How many clicks of the page a toggle of its fullscreen makes at most (one at each point of the grid) */
+        private const val MAX_FULLSCREEN_CLICKS = 10
 
         @UiThread
         fun initialize(context: Context, webViewContainer: ViewGroup) {
@@ -735,6 +742,117 @@ class GeckoWebEngine(val tab: BrowserTab): WebEngine, VirtualCursorSupport, Site
 
     override fun evaluateJavascript(script: String) {
         session.loadUri("javascript:$script")
+    }
+
+    /** The question of the fullscreen of the page waiting for its top frame (null: none) */
+    private var onFullscreenAction: ((String) -> Unit)? = null
+    /** The question whether the page went fullscreen waiting for its top frame (null: none) */
+    private var onFullscreenState: ((PageFullscreen.State?) -> Unit)? = null
+
+    /**
+     * GeckoView of this version has no JavaScript evaluation for the app, so the content script of the top frame
+     * runs the script of the page for us (page_fullscreen.js of the extension) and tells where the fullscreen
+     * button of its player is; the cursor clicks that point with the pointer of its mode, a real input event,
+     * which the player takes for a gesture of the user as it does the clicks of the remote. The page is looked
+     * at again after each click: while it is not fullscreen the script says, with the control bar of the player
+     * showing by now, where its button is, and that is clicked. When the script keeps naming a place already
+     * clicked (its control bar hidden again, a frame of another site it cannot see into) the other points it gave
+     * are tried, the usual places of the button at the bottom right corner of the player.
+     */
+    override fun togglePageVideoFullscreen(onDone: (Boolean) -> Unit) {
+        askFullscreenAction { result ->
+            val target = PageFullscreen.parseResult(result) ?: return@askFullscreenAction onDone(false)
+            val view = webView ?: return@askFullscreenAction onDone(false)
+            if (target.exit) {
+                onDone(true)
+                return@askFullscreenAction
+            }
+            val first = target.points.first()
+            clickPagePoint(view, first)
+            onDone(true)
+            uiHandler.postDelayed({ stepPageFullscreen(view, target.points, listOf(first), 1, target.url) }, RETRY_DELAY_MS)
+        }
+    }
+
+    /**
+     * The page should be fullscreen by now: when it is not, a point not clicked yet is clicked (the one the
+     * script finds now first, since its control bar was woken up by the last click, else the one of [points]).
+     * A click of a page whose player is of another site can land on an ad or a link and take the page away: the
+     * address of [startUrl] is compared after each click, and a page that moved is brought back. A page that does
+     * not go fullscreen at all gets its scroll back.
+     */
+    private fun stepPageFullscreen(
+        view: GeckoViewWithVirtualCursor,
+        points: List<PageFullscreen.Point>,
+        clicked: List<PageFullscreen.Point>,
+        clicks: Int,
+        startUrl: String?,
+    ) {
+        if (clicks >= MAX_FULLSCREEN_CLICKS) {
+            topFramePort?.postMessage(JSONObject().put("fullscreen", "restore"))
+            return
+        }
+        askFullscreenState { state ->
+            if (state?.fullscreen == true) return@askFullscreenState
+            if (startUrl != null && state?.url != null && state.url != startUrl) {
+                topFramePort?.postMessage(JSONObject().put("fullscreen", "undo"))
+                return@askFullscreenState
+            }
+            askFullscreenAction { result ->
+                val fresh = PageFullscreen.parseResult(result)
+                val freshPoints = if (fresh != null && !fresh.exit) fresh.points else null
+                val found = freshPoints?.first()?.takeIf { !isClicked(clicked, it) }
+                val free = points.indexOfFirst { !isClicked(clicked, it) }
+                val next = when {
+                    found != null -> Triple(found, freshPoints, 0)
+                    free >= 0 -> Triple(points[free], points, free)
+                    else -> null
+                } ?: return@askFullscreenAction
+                clickPagePoint(view, next.first)
+                uiHandler.postDelayed(
+                    { stepPageFullscreen(view, next.second, clicked + next.first, clicks + 1, startUrl) },
+                    RETRY_DELAY_MS
+                )
+            }
+        }
+    }
+
+    private fun isClicked(clicked: List<PageFullscreen.Point>, point: PageFullscreen.Point): Boolean =
+        clicked.any { kotlin.math.abs(it.x - point.x) < 0.01f && kotlin.math.abs(it.y - point.y) < 0.01f }
+
+    /** The top frame told the answer of the script of the page (empty: it did not answer in time) */
+    fun onFullscreenTarget(result: String) {
+        val callback = onFullscreenAction ?: return
+        onFullscreenAction = null
+        callback(result)
+    }
+
+    /** The top frame told whether the page is fullscreen and where it is (null: it did not answer in time) */
+    fun onFullscreenState(result: String) {
+        val callback = onFullscreenState ?: return
+        onFullscreenState = null
+        callback(PageFullscreen.parseState(result))
+    }
+
+    private fun askFullscreenAction(callback: (String) -> Unit) {
+        val port = topFramePort ?: return callback("")
+        onFullscreenAction = callback
+        port.postMessage(JSONObject().put("fullscreen", "action"))
+        uiHandler.postDelayed({ onFullscreenTarget("") }, FULLSCREEN_TIMEOUT_MS)
+    }
+
+    private fun askFullscreenState(callback: (PageFullscreen.State?) -> Unit) {
+        val port = topFramePort ?: return callback(null)
+        onFullscreenState = callback
+        port.postMessage(JSONObject().put("fullscreen", "state"))
+        uiHandler.postDelayed({ onFullscreenState("") }, FULLSCREEN_TIMEOUT_MS)
+    }
+
+    /** Clicks the point of the page (0..1 of its visible area) through the cursor of the view */
+    private fun clickPagePoint(view: GeckoViewWithVirtualCursor, point: PageFullscreen.Point) {
+        val width = (view.width - 1).coerceAtLeast(1).toFloat()
+        val height = (view.height - 1).coerceAtLeast(1).toFloat()
+        view.cursorDrawerDelegate?.clickAt(point.x * width, point.y * height)
     }
 
     override fun setNetworkAvailable(connected: Boolean) {

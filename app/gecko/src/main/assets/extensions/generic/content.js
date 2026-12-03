@@ -1,7 +1,8 @@
 // The content script of every frame. It reports to AppContentScriptPortDelegate the state of the media of
 // the frame (media_controls.js) and runs the commands of the app, reports the videos of the frame that
-// other apps can play (page_videos.js), hides the elements of ads (element_hiding.js) and gives the top frame
-// the zoom of its host (page_zoom.js); the build copies them here, they run before this script.
+// other apps can play (page_videos.js), hides the elements of ads (element_hiding.js), gives the top frame
+// the zoom of its host (page_zoom.js) and tells where the fullscreen button of the player of the page is
+// (page_fullscreen.js); the build copies them here, they run before this script.
 
 const communicatePort = browser.runtime.connectNative("tvbro_content");
 const send = message => communicatePort.postMessage(message);
@@ -41,6 +42,23 @@ communicatePort.onMessage.addListener(message => {
         const callback = hidingCallbacks.get(message.hidingReply);
         hidingCallbacks.delete(message.hidingReply);
         if (callback) callback(message);
+        return;
+    }
+    if (message.fullscreen) {
+        //where the fullscreen button of the player of the page is, or whether the page is fullscreen already
+        //(GeckoView has no JavaScript for the app)
+        if (message.fullscreen === 'state') {
+            //whether the page is fullscreen, and where it is (the app tells a click that took it away)
+            send(JSON.stringify({ fullscreenState: tvBroPageFullscreen('state') }));
+        } else if (message.fullscreen === 'restore') {
+            //the page of the failed attempts is scrolled back to where it was (no answer needed)
+            tvBroPageFullscreen('restore');
+        } else if (message.fullscreen === 'undo') {
+            //a click of a miss took the page somewhere else (an ad, a link): it is brought back
+            tvBroPageFullscreen('undo');
+        } else {
+            send(JSON.stringify({ fullscreenTarget: tvBroPageFullscreen() }));
+        }
         return;
     }
     if (message.command) mediaCommand(message.command);

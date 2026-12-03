@@ -1739,6 +1739,16 @@ class TvShell(private val host: BrowserShell.Host) : BrowserShell, ActionBar.Cal
                     }
                     showPlayerListDialog(pageVideosList)
                 }
+
+                override fun onToggleFullscreen() {
+                    hide()
+                    focusPage()
+                    //引擎让页面自己的播放器全屏（点它的全屏按钮），页面没有视频时给个提示
+                    currentEngine?.togglePageVideoFullscreen { found ->
+                        if (!found) NotificationView.show(vb.rlRoot, R.drawable.ic_fullscreen,
+                            activity.getString(R.string.qp_no_video_fullscreen))
+                    }
+                }
             }
             vb.rlRoot.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }

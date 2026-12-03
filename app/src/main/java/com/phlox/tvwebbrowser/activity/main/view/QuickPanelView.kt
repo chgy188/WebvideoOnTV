@@ -10,7 +10,7 @@ import androidx.activity.OnBackPressedCallback
 import com.phlox.tvwebbrowser.R
 
 /**
- * 网站页面的控制面板（返回键弹出）：主页 / 关闭本站 / 页面返回 / 其它页面。
+ * 网站页面的控制面板（返回键弹出）：主页 / 页面返回 / 切换全屏 / 播放器 / 加到首页。
  * 只负责显示、焦点与回调；具体动作由 TvShell 接。
  * 面板铺满全屏并吃掉点击，所以点“面板外”不会穿透到网页，也不会关闭面板。
  */
@@ -24,6 +24,8 @@ class QuickPanelView @JvmOverloads constructor(
         fun onPageBack(): Boolean
         /** 收藏本站：把当前页加进首页卡片 */
         fun onBookmark()
+        /** 切换全屏：让页面播放器进入/退出全屏播放（找不到视频时由实现提示） */
+        fun onToggleFullscreen()
         /** 播放器：列出本页嗅探到的视频流，选中即进内置播放器；[anchor] 是“播放器”这一格 */
         fun onPlayer(anchor: View)
     }
@@ -36,6 +38,7 @@ class QuickPanelView @JvmOverloads constructor(
     private val llHome: View
     private val llPageBack: View
     private val llBookmark: View
+    private val llFullscreen: View
     private val llPlayer: View
     private val tvPlayerLabel: TextView
 
@@ -44,6 +47,7 @@ class QuickPanelView @JvmOverloads constructor(
         llHome = findViewById(R.id.llHome)
         llPageBack = findViewById(R.id.llPageBack)
         llBookmark = findViewById(R.id.llBookmark)
+        llFullscreen = findViewById(R.id.llFullscreen)
         llPlayer = findViewById(R.id.llPlayer)
         tvPlayerLabel = findViewById(R.id.tvPlayerLabel)
 
@@ -68,6 +72,7 @@ class QuickPanelView @JvmOverloads constructor(
             if (callback?.onPageBack() == false) onPageStart?.invoke()
         }
         llBookmark.setOnClickListener { callback?.onBookmark() }
+        llFullscreen.setOnClickListener { callback?.onToggleFullscreen() }
         llPlayer.setOnClickListener { callback?.onPlayer(llPlayer) }
     }
 
@@ -96,7 +101,7 @@ class QuickPanelView @JvmOverloads constructor(
         visibility = GONE
     }
 
-    private fun panelItems(): List<View> = listOf(llHome, llPageBack, llPlayer, llBookmark)
+    private fun panelItems(): List<View> = listOf(llHome, llPageBack, llFullscreen, llPlayer, llBookmark)
 
     val backCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = hide()

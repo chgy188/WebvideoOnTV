@@ -28,6 +28,11 @@ interface VirtualCursorSupport {
     fun moveCursorTo(x: Float, y: Float) {
         getCursorDrawerDelegate()?.moveTo(x, y)
     }
+
+    /** Clicks the page at [x], [y] (pixels of the engine view), see [CursorDrawerDelegate.clickAt] */
+    fun clickAt(x: Float, y: Float) {
+        getCursorDrawerDelegate()?.clickAt(x, y)
+    }
 }
 
 /**
