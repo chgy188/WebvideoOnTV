@@ -14,6 +14,7 @@ import com.phlox.tvwebbrowser.webengine.LoadErrorKind
 import com.phlox.tvwebbrowser.webengine.LoadErrorPage
 import com.phlox.tvwebbrowser.webengine.WebEngineFactory
 import com.phlox.tvwebbrowser.webengine.gecko.GeckoWebEngine
+import com.phlox.tvwebbrowser.webengine.gecko.SameSiteWindow
 import org.mozilla.geckoview.AllowOrDeny
 import org.mozilla.geckoview.GeckoResult
 import org.mozilla.geckoview.GeckoSession
@@ -162,11 +163,14 @@ class MyNavigationDelegate(private val webEngine: GeckoWebEngine) : GeckoSession
     override fun onNewSession(session: GeckoSession, uri: String): GeckoResult<GeckoSession>? {
         Log.d(TAG, "onNewSession: $uri")
         val callback = webEngine.callback ?: return null
-        if (webEngine.callback?.shouldBlockNewWindow(dialog = false, userGesture = false) == true) {
+        val opener = webEngine.url
+        //GeckoView reports no gesture with a new window: a window of the same host is the site's own
+        //player/detail page the user asked for, a cross-site one is still an ad popup.
+        val sameSiteWindow = SameSiteWindow.isSameHost(uri, opener)
+        if (webEngine.callback?.shouldBlockNewWindow(dialog = false, userGesture = sameSiteWindow) == true) {
             callback.onBlockedDialog(true)
             return null
         }
-        val opener = webEngine.url
         if (isWebUrl(uri) && shouldBlockPopup(uri, opener)) {
             callback.onBlockedDialog(true)
             return null

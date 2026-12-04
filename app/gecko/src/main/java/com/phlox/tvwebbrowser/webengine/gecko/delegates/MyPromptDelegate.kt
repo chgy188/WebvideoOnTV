@@ -20,6 +20,7 @@ import android.widget.AdapterView.OnItemClickListener
 import androidx.appcompat.app.AlertDialog
 import com.phlox.tvwebbrowser.net.AppProxy
 import com.phlox.tvwebbrowser.webengine.gecko.GeckoWebEngine
+import com.phlox.tvwebbrowser.webengine.gecko.SameSiteWindow
 import com.phlox.tvwebbrowser.webengine.gecko.R
 import org.mozilla.geckoview.AllowOrDeny
 import org.mozilla.geckoview.Autocomplete
@@ -530,7 +531,9 @@ class MyPromptDelegate(private val webEngine: GeckoWebEngine): GeckoSession.Prom
         session: GeckoSession,
         prompt: GeckoSession.PromptDelegate.PopupPrompt
     ): GeckoResult<GeckoSession.PromptDelegate.PromptResponse>? {
-        if (webEngine.callback?.shouldBlockNewWindow(dialog = false, userGesture = false) == true) {
+        //a popup of the page's own host (the player page LibreTV opens) is not an ad popup
+        val sameSiteWindow = SameSiteWindow.isSameHost(prompt.targetUri, webEngine.url)
+        if (webEngine.callback?.shouldBlockNewWindow(dialog = false, userGesture = sameSiteWindow) == true) {
             webEngine.callback?.onBlockedDialog(true)
             return GeckoResult.fromValue(prompt.dismiss())
         }
